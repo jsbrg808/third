@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: layout('포고 ' + ${tbl} + ' (' + ${#lists.size(pogo5TableList)} + ')', ~{::body})}">
+<head>
+  <meta charset="utf-8" />
+  <title th:text="'포고 ' + ${tbl} + ' (' + ${#lists.size(pogo5TableList)} + ')'">포고</title>
+  <link rel="stylesheet" th:href="@{/css/list.css}" />
+</head>
+<body>
+
+<form name="listForm" method="post">
+  <input type="hidden" name="srlNo" />
+  <input type="hidden" name="als" />
+  <input type="hidden" name="formNo" />
+  <input type="hidden" name="alph" />
+
+  <table class="pogo5">
+    <thead>
+      <tr>
+        <th>
+          <input type="text" name="srchNm" th:value="${srchNm}" class="inp-srch"
+                 onkeydown="if(event.keyCode==13){fnSrch();}" />
+          <br/>
+          <a onclick="fnSrch();">확인</a>
+        </th>
+        <th>
+          <input type="text" id="inpDefault" class="inp-als" />
+          / <input type="text" id="inpFor" class="inp-for" />
+          / <input type="text" id="inpAlp" class="inp-alp" />
+          <br/>
+          <a onclick="fnAppend();">추가</a> / <a onclick="fnUpdate();">변경</a>
+        </th>
+        <th></th>
+        <th></th>
+        <th></th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr th:each="rowStart : ${#numbers.sequence(0, pogo5TableList.size() - 1, 3)}">
+        <th:block th:each="offset : ${#numbers.sequence(0, 2)}">
+          <th:block th:with="idx=${rowStart + offset}">
+            <th:block th:if="${idx < pogo5TableList.size()}" th:with="pogo5Table=${pogo5TableList[idx]}">
+              <td th:id="'srlNo' + ${pogo5Table.srlNo}"
+                  th:data-default="${pogo5Table.als}"
+                  th:data-for="${pogo5Table.formNo}"
+                  th:data-alp="${pogo5Table.alph}"
+                  th:onclick="|fnSelect(${pogo5Table.srlNo}, this)|">
+                <span th:if="${#strings.isEmpty(pogo5Table.imgSrc)}" class="img-placeholder"
+                      th:text="'대체 ' + ${pogo5Table.imgAlt}"></span>
+                <img th:unless="${#strings.isEmpty(pogo5Table.imgSrc)}"
+                     th:src="${pogo5Table.imgSrc}" th:alt="${pogo5Table.imgAlt}" />
+                <br/>
+                <input type="text" th:value="${pogo5Table.als}" class="inp-als" disabled />
+                / <input type="text" th:value="${pogo5Table.formNo}" class="inp-for" disabled />
+                / <input type="text" th:value="${pogo5Table.alph}" class="inp-alp" disabled />
+                <br/>
+                <a th:onclick="|fnDelete(${pogo5Table.srlNo})|">삭제</a>
+              </td>
+              <td>
+                <input type="text" th:id="'als' + ${pogo5Table.srlNo}" class="inp-als" />
+                / <input type="text" th:id="'formNo' + ${pogo5Table.srlNo}" class="inp-for" />
+                / <input type="text" th:id="'alph' + ${pogo5Table.srlNo}" class="inp-alp" />
+                <br/>
+                <a th:onclick="|fnInsert(${pogo5Table.srlNo})|">삽입</a>
+              </td>
+            </th:block>
+            <th:block th:unless="${idx < pogo5TableList.size()}">
+              <td></td>
+              <td></td>
+            </th:block>
+          </th:block>
+        </th:block>
+      </tr>
+    </tbody>
+  </table>
+</form>
+
+<script th:inline="javascript">
+const tbl  = /*[[${tbl}]]*/ '5f';
+const base = '/pogo/' + tbl;
+const form = document.listForm;
+
+// als 포맷: X<gender(1)><lvl(2)><name>[ <iv>]
+function fnSrch()   { form.method = 'get'; form.action = base; form.submit(); }
+function fnAppend() {
+  form.querySelector('[name=als]').value    = document.getElementById('inpDefault').value;
+  form.querySelector('[name=formNo]').value = document.getElementById('inpFor').value;
+  form.querySelector('[name=alph]').value   = document.getElementById('inpAlp').value;
+  form.action = base + '/append'; form.submit();
+}
+function fnUpdate() {
+  form.querySelector('[name=als]').value    = document.getElementById('inpDefault').value;
+  form.querySelector('[name=formNo]').value = document.getElementById('inpFor').value;
+  form.querySelector('[name=alph]').value   = document.getElementById('inpAlp').value;
+  form.action = base + '/update'; form.submit();
+}
+function fnDelete(srlNo) {
+  form.querySelector('[name=srlNo]').value = srlNo;
+  form.action = base + '/delete'; form.submit();
+}
+function fnInsert(srlNo) {
+  form.querySelector('[name=srlNo]').value  = srlNo;
+  form.querySelector('[name=als]').value    = document.getElementById('als'    + srlNo).value;
+  form.querySelector('[name=formNo]').value = document.getElementById('formNo' + srlNo).value;
+  form.querySelector('[name=alph]').value   = document.getElementById('alph'   + srlNo).value;
+  form.action = base + '/insert'; form.submit();
+}
+function fnSelect(srlNo, el) {
+  form.querySelector('[name=srlNo]').value      = srlNo;
+  document.getElementById('inpDefault').value  = el.getAttribute('data-default') || '';
+  document.getElementById('inpFor').value      = el.getAttribute('data-for')     || '';
+  document.getElementById('inpAlp').value      = el.getAttribute('data-alp')     || '';
+  document.getElementById('inpDefault').focus();
+}
+</script>
+</body>
+</html>

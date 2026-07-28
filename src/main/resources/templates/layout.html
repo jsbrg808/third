@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org" th:fragment="layout(titleText, content)">
+<head>
+  <meta charset="utf-8" />
+  <title th:text="${titleText}">Third</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" th:href="@{/css/list.css}" />
+  <style>
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      font-size: 15px;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      height: 100vh;
+      color: #334155;
+    }
+    
+    /* 사이드바 스타일 */
+    .sidebar {
+      width: 200px;
+      background-color: #f8f9fa;
+      border-right: 1px solid #e5e7eb;
+      padding: 30px 15px;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      flex-shrink: 0;
+    }
+    
+    .sidebar h2 {
+      font-size: 18px;
+      margin: 0 0 10px 5px;
+      color: #333;
+    }
+    
+    /* 세로형 1렬 메뉴 정렬 */
+    .sidebar-menu {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+    }
+    
+    .sidebar-item {
+      padding: 12px 8px;
+      border-bottom: 1px solid #e5e7eb;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+    }
+    
+    .sidebar-item a {
+      color: #3A5870;
+      text-decoration: none;
+      display: block;
+      width: 100%;
+      transition: color 0.15s ease;
+    }
+    
+    .sidebar-item a:hover {
+      color: #339999;
+    }
+    
+    .sidebar-item a.active {
+      font-weight: bold;
+      color: #339999;
+    }
+    
+    .sidebar-item.disabled {
+      color: #999;
+      cursor: not-allowed;
+    }
+    
+    /* 콘텐츠 영역 */
+    .main-content {
+      flex: 1;
+      padding: 40px;
+      overflow-y: auto;
+      box-sizing: border-box;
+    }
+    
+
+  </style>
+</head>
+<body>
+  <div class="sidebar">
+    <h2>메뉴</h2>
+    <div class="sidebar-menu">
+      <div class="sidebar-item">
+        <a href="/coin">동전</a>
+      </div>
+      <div class="sidebar-item">
+        <a href="/pogo/1y">포고 1y (엑셀)</a>
+      </div>
+      <div class="sidebar-item">
+        <a href="/pogo/5f">포고 5f</a>
+      </div>
+      <div class="sidebar-item">
+        <a href="/pogo/5s">포고 5s</a>
+      </div>
+      <div class="sidebar-item">
+        <a href="/pogo/5t">포고 5t</a>
+      </div>
+      <div class="sidebar-item">
+        <a href="/pogo/5pc">포고 5pc (엑셀)</a>
+      </div>
+      <div class="sidebar-item">
+        <a href="/pogo/5de">포고 5de</a>
+      </div>
+      <div class="sidebar-item">
+        <a href="/pokedex">도감</a>
+      </div>
+    </div>
+  </div>
+  
+  <div class="main-content">
+    <th:block th:replace="${content}"></th:block>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function() {
+      const currentPath = window.location.pathname;
+      const menuLinks = document.querySelectorAll('.sidebar a');
+      menuLinks.forEach(link => {
+        const href = link.getAttribute('href');
+        if (href && href !== '#' && (currentPath === href || currentPath.startsWith(href + '/'))) {
+          link.classList.add('active');
+        }
+      });
+    });
+
+
+  </script>
+</body>
+</html>

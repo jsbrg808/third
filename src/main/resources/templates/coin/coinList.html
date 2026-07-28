@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: layout('동전', ~{::body})}">
+<head>
+<meta charset="utf-8" />
+<title>동전</title>
+<link rel="stylesheet" th:href="@{/css/list.css}" />
+</head>
+<body>
+<table width="100%" border="0" cellpadding="0" cellspacing="0">
+    <colgroup>
+        <col width="20%" />
+        <col width="40%" />
+        <col width="10%" />
+        <col width="10%" />
+        <col width="10%" />
+        <col width="10%" />
+    </colgroup>
+
+    <th:block th:each="group : ${coinGroups}">
+        <tr>
+            <th align="center" colspan="6" th:text="${group.grp2Name}"></th>
+        </tr>
+        <th:block th:each="cntr : ${group.cntrs}">
+            <th:block th:each="coin, cStat : ${cntr.coins}">
+                <th:block th:each="yearRow, rStat : ${coin.coinYearRows}">
+                    <tr>
+                        <td th:if="${cStat.first and rStat.first}"
+                            th:attr="rowspan=${cntr.totalYearRowCount}"
+                            align="left" class="listtd"
+                            th:text="${cntr.cntrName}"></td>
+                        <td th:if="${rStat.first}"
+                            th:attr="rowspan=${coin.yearRowCount}"
+                            align="left" class="listtd">
+                            <span th:text="${coin.coinName}"></span>
+                            <th:block th:if="${not #strings.isEmpty(coin.coinEtc)}">
+                                <br /><em th:text="${coin.coinEtc}"></em>
+                            </th:block>
+                        </td>
+                        <th:block th:each="i : ${#numbers.sequence(0, 3)}">
+                            <td class="listtd" align="center">
+                                <th:block th:if="${i < yearRow.size()}">
+                                    <span th:text="${yearRow[i][0]}"></span>
+                                    <th:block th:if="${not #strings.isEmpty(yearRow[i][1])}">
+                                        <br /><em th:text="${yearRow[i][1]}"></em>
+                                    </th:block>
+                                </th:block>
+                            </td>
+                        </th:block>
+                    </tr>
+                </th:block>
+            </th:block>
+        </th:block>
+        <tr>
+            <td align="center" class="listtd"><b th:text="${group.cntrCount}"></b></td>
+            <td align="center" class="listtd"><b th:text="${group.coinCount}"></b></td>
+            <td align="center" class="listtd" colspan="4"><b th:text="${group.yearCount}"></b></td>
+        </tr>
+    </th:block>
+
+    <tr>
+        <th align="center" colspan="6">총</th>
+    </tr>
+    <tr>
+        <td align="center" class="listtd"><b th:text="${totalCntrs}"></b></td>
+        <td align="center" class="listtd"><b th:text="${totalCoins}"></b></td>
+        <td align="center" class="listtd" colspan="4"><b th:text="${totalYears}"></b></td>
+    </tr>
+</table>
+</body>
+</html>

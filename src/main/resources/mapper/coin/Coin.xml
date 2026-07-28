@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="ordinal.third.coin.mapper.CoinMapper">
+
+    <select id="list" parameterType="CoinVO" resultType="CoinVO">
+        SELECT C.COIN_VOL            AS coinVol
+             , C.GRP2_NO             AS grp2No
+             , C.CNTR_NO             AS cntrNo
+             , C.COIN_NO             AS coinNo
+             , C.COIN_YEARS          AS coinYears
+             , C.COIN_YEAR2S         AS coinYear2s
+             , CG.CODE_NAME          AS grp2Name
+             , CC.CODE_NAME          AS cntrName
+             , CN.CODE_NAME          AS coinName
+             , CN.CODE_ETC           AS coinEtc
+             , COALESCE(CT.cnt, 0)   AS cntrCnt
+          FROM COIN C
+          LEFT JOIN CODE CG ON CG.CODE_DIV = 'GRP2' AND CG.CODE_NO = C.GRP2_NO
+          LEFT JOIN CODE CC ON CC.CODE_DIV = 'CNTR' AND CC.CODE_NO = C.CNTR_NO
+          LEFT JOIN CODE CN ON CN.CODE_DIV = 'COIN' AND CN.CODE_NO = C.COIN_NO
+          LEFT JOIN (SELECT CNTR_NO, COUNT(*) AS cnt FROM COIN GROUP BY CNTR_NO) CT ON CT.CNTR_NO = C.CNTR_NO
+         ORDER BY C.COIN_VOL, C.GRP2_NO, C.CNTR_NO, C.COIN_NO
+    </select>
+
+</mapper>

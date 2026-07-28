@@ -1,0 +1,39 @@
+table, input, select, textarea { font-family: 'Noto Sans KR', sans-serif; color: #334155; }
+table { border-collapse: collapse; width: 100%; }
+th, td { border: 1px solid #ccc; padding: 4px 6px; }
+th { background: #eee; }
+input[type=text] { box-sizing: border-box; }
+
+.c-name    { width: 160px; }
+.c-data    { width: 60px; text-align: center; }
+.c-data-15 { width: 80px; text-align: center; }
+
+.name { text-align: left; }
+
+.bg-f { background-color: #fff8cc; }
+.bg-s { background-color: #cce8ff; }
+.bg-t { background-color: #ffd9d9; }
+
+.diff { color: red; font-weight: bold; }
+
+.listtd { border: 1px solid #ccc; }
+
+.pogo5 { table-layout: fixed; }
+.pogo5 thead th { width: 16.67%; }
+.pogo5 td { text-align: center; vertical-align: bottom; }
+.pogo5 td img,
+.pogo5 td span.img-placeholder { display: block; margin: 0 auto; }
+.pogo5 td img { width: 128px; height: 128px; }
+.img-placeholder {
+    width: 128px;
+    height: 128px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #999;
+    font-size: 12px;
+}
+.inp-srch { width: 100px; }
+.inp-als  { width: 120px; }
+.inp-for  { width: 30px; }
+.inp-alp  { width: 20px; }

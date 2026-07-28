@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: layout(${preview.title}, ~{::body})}">
+<head>
+<meta charset="utf-8" />
+<title th:text="${preview.title}">Excel Preview</title>
+</head>
+<body>
+<link rel="stylesheet" th:href="@{/css/toolbar.css}" />
+<link rel="stylesheet" th:href="@{/css/pogoExcelPreview.css}" />
+
+<div class="toolbar">
+    <a class="download" th:href="${preview.downloadPath}">&#50641;&#49472; &#45796;&#50868;&#47196;&#46300;</a>
+</div>
+<div class="preview-wrap">
+    <table class="excel-preview">
+        <colgroup>
+            <col th:each="width : ${preview.columnWidths}" th:style="'width:' + ${width} + 'px'" />
+        </colgroup>
+        <tbody>
+            <tr th:each="row : ${preview.rows}">
+                <td th:each="cell : ${row.cells}"
+                    th:colspan="${cell.colSpan}"
+                    th:rowspan="${cell.rowSpan}"
+                    th:classappend="${cell.editable} ? 'editable' : ''"
+                    th:attr="contenteditable=${cell.editable},data-save-path=${cell.savePath},data-no=${cell.no},data-dv=${cell.dv},data-field=${cell.field}"
+                    th:style="${cell.style}"
+                    th:text="${cell.value}"></td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+<script>
+document.querySelectorAll('td.editable').forEach((cell) => {
+    cell.dataset.original = cell.innerText.trim();
+
+    cell.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter') {
+            event.preventDefault();
+            cell.blur();
+        }
+        if (event.key === 'Escape') {
+            event.preventDefault();
+            cell.innerText = cell.dataset.original || '';
+            cell.blur();
+        }
+    });
+
+    cell.addEventListener('focus', () => {
+        cell.classList.remove('saved', 'error');
+        cell.classList.add('editing');
+        cell.dataset.original = cell.innerText.trim();
+    });
+
+    cell.addEventListener('blur', async () => {
+        cell.classList.remove('editing');
+        const value = cell.innerText.trim();
+        if (value === (cell.dataset.original || '')) {
+            return;
+        }
+
+        cell.classList.remove('saved', 'error');
+        cell.classList.add('saving');
+        try {
+            const response = await fetch(cell.dataset.savePath, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    no: Number(cell.dataset.no),
+                    dv: cell.dataset.dv,
+                    field: cell.dataset.field,
+                    value
+                })
+            });
+            if (!response.ok) {
+                const error = await response.json().catch(() => ({}));
+                throw new Error(error.message || 'save failed');
+            }
+            cell.dataset.original = value;
+            cell.classList.add('saved');
+            cell.title = '';
+        } catch (error) {
+            cell.classList.add('error');
+            cell.title = error.message;
+        } finally {
+            cell.classList.remove('saving');
+        }
+    });
+});
+</script>
+</body>
+</html>

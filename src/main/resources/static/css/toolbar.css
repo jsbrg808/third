@@ -1,0 +1,39 @@
+/* toolbar.css — toolbar / download 버튼 공통 스타일 */
+body {
+    margin: 0;
+    color: #334155;
+    font-size: 12px;
+}
+.toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    background: #fff;
+    border-bottom: 1px solid #d9d9d9;
+}
+.download {
+    display: inline-block;
+    padding: 6px 10px;
+    border: 1px solid #7890a0;
+    border-radius: 4px;
+    color: #17364a;
+    background: #eef5f8;
+    text-decoration: none;
+    font-family: sans-serif;
+    font-size: 13px;
+    cursor: pointer;
+}
+.download:hover {
+    background: #def0f8;
+}
+.download.disabled {
+    background: #f1f5f9;
+    color: #94a3b8;
+    border-color: #cbd5e1;
+    cursor: not-allowed;
+    pointer-events: none;
+}

@@ -1,0 +1,28 @@
+# Maven build output
+target/
+
+# IntelliJ IDEA
+.idea/
+*.iml
+*.iws
+*.ipr
+
+# Compiled
+*.class
+
+# Archives
+*.jar
+*.war
+*.ear
+
+# Logs
+*.log
+
+# Claude Code
+.claude/
+
+# macOS
+.DS_Store
+
+# Spring
+.springBeans
