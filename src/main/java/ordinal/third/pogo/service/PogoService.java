@@ -47,6 +47,20 @@ public class PogoService {
         if (srch == null || srch.isBlank()) {
             return pogo5TableMapper.list(tblName);
         }
+        switch (srch) {
+            case "y":
+                return pogo5TableMapper.listByAlsChar(tblName, 1, "y");
+            case "n":
+                return pogo5TableMapper.listByAlsChar(tblName, 1, "n");
+            case "수컷":
+                return pogo5TableMapper.listByAlsChar(tblName, 2, "m");
+            case "암컷":
+                return pogo5TableMapper.listByAlsChar(tblName, 2, "f");
+            case "성별불명":
+                return pogo5TableMapper.listByAlsChar(tblName, 2, "g");
+            default:
+                break;
+        }
         if (srch.startsWith("+")) {
             vo.setSrchNm(srch.substring(1));
             return pogo5TableMapper.listByBasNm(tblName, vo);

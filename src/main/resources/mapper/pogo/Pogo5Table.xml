@@ -65,6 +65,23 @@
          ORDER BY SRL_NO DESC
     </select>
 
+    <select id="listByAlsChar" resultType="Pogo5TableVO">
+        SELECT SRL_NO
+             , ALS
+             , FORM_NO
+             , ALPH
+             , (SELECT CASE
+                         WHEN P.GNDR = 'f' THEN COALESCE(NULLIF(TI.IMAGE_G2, ''), TI.IMAGE)
+                         ELSE TI.IMAGE
+                       END
+                  FROM pokedex_json TI
+                 WHERE TI.DEX_NR = P.NO AND TI.DEX_FORM_NR = P.FORM_NO) AS imgSrc
+             , CONCAT(NO, '_', FORM_NO, '_', GNDR) AS imgAlt
+          FROM ${tableName} P
+         WHERE SUBSTRING(ALS, #{position}, 1) = #{value}
+         ORDER BY SRL_NO DESC
+    </select>
+
     <insert id="append">
         INSERT INTO ${tableName} (SRL_NO, ALS, FORM_NO, ALPH, GNDR, LVL, NO, IV)
         VALUES (
