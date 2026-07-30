@@ -59201,7 +59201,41 @@
                 }
             }
         },
-        "eliteQuickMoves": [],
+        "eliteQuickMoves": {
+            "COUNTER_FAST": {
+                "id": "COUNTER_FAST",
+                "power": 13,
+                "energy": 9,
+                "durationMs": 1000,
+                "type": {
+                    "type": "POKEMON_TYPE_FIGHTING",
+                    "names": {
+                        "English": "Fighting",
+                        "German": "Kampf",
+                        "French": "Combat",
+                        "Italian": "Lotta",
+                        "Japanese": "\u304b\u304f\u3068\u3046",
+                        "Korean": "\uaca9\ud22c",
+                        "Spanish": "Lucha"
+                    }
+                },
+                "names": {
+                    "English": "Counter",
+                    "German": "Konter",
+                    "French": "Riposte",
+                    "Italian": "Contrattacco",
+                    "Japanese": "\u30ab\u30a6\u30f3\u30bf\u30fc",
+                    "Korean": "\uce74\uc6b4\ud130",
+                    "Spanish": "Contraataque"
+                },
+                "combat": {
+                    "energy": 6,
+                    "power": 8,
+                    "turns": 2,
+                    "buffs": null
+                }
+            }
+        },
         "eliteCinematicMoves": {
             "PSYSTRIKE": {
                 "id": "PSYSTRIKE",
@@ -174918,7 +174952,41 @@
                     }
                 },
                 "eliteQuickMoves": [],
-                "eliteCinematicMoves": [],
+                "eliteCinematicMoves": {
+                    "ROAR_OF_TIME": {
+                        "id": "ROAR_OF_TIME",
+                        "power": 160,
+                        "energy": -100,
+                        "durationMs": 2000,
+                        "type": {
+                            "type": "POKEMON_TYPE_DRAGON",
+                            "names": {
+                                "English": "Dragon",
+                                "German": "Drache",
+                                "French": "Dragon",
+                                "Italian": "Drago",
+                                "Japanese": "\u30c9\u30e9\u30b4\u30f3",
+                                "Korean": "\ub4dc\ub798\uace4",
+                                "Spanish": "Drag\u00f3n"
+                            }
+                        },
+                        "names": {
+                            "English": "Roar of Time",
+                            "German": "Zeitenl\u00e4rm",
+                            "French": "Hurle-Temps",
+                            "Italian": "Fragortempo",
+                            "Japanese": "\u3068\u304d\u306e\u307b\u3046\u3053\u3046",
+                            "Korean": "\uc2dc\uac04\uc758\ud3ec\ud6a8",
+                            "Spanish": "Distorsi\u00f3n"
+                        },
+                        "combat": {
+                            "energy": -65,
+                            "power": 150,
+                            "turns": 1,
+                            "buffs": null
+                        }
+                    }
+                },
                 "assets": {
                     "image": "https://raw.githubusercontent.com/pokemon-go-api/assets/main/Pokemon/pm483.fORIGIN.icon.png",
                     "shinyImage": "https://raw.githubusercontent.com/pokemon-go-api/assets/main/Pokemon/pm483.fORIGIN.s.icon.png"
@@ -175463,7 +175531,41 @@
                     }
                 },
                 "eliteQuickMoves": [],
-                "eliteCinematicMoves": [],
+                "eliteCinematicMoves": {
+                    "SPACIAL_REND": {
+                        "id": "SPACIAL_REND",
+                        "power": 160,
+                        "energy": -100,
+                        "durationMs": 2500,
+                        "type": {
+                            "type": "POKEMON_TYPE_DRAGON",
+                            "names": {
+                                "English": "Dragon",
+                                "German": "Drache",
+                                "French": "Dragon",
+                                "Italian": "Drago",
+                                "Japanese": "\u30c9\u30e9\u30b4\u30f3",
+                                "Korean": "\ub4dc\ub798\uace4",
+                                "Spanish": "Drag\u00f3n"
+                            }
+                        },
+                        "names": {
+                            "English": "Spacial Rend",
+                            "German": "Raumschlag",
+                            "French": "Spatio-Rift",
+                            "Italian": "Fendispazio",
+                            "Japanese": "\u3042\u304f\u3046\u305b\u3064\u3060\u3093",
+                            "Korean": "\uacf5\uac04\uc808\ub2e8",
+                            "Spanish": "Corte Vac\u00edo"
+                        },
+                        "combat": {
+                            "energy": -55,
+                            "power": 95,
+                            "turns": 1,
+                            "buffs": null
+                        }
+                    }
+                },
                 "assets": {
                     "image": "https://raw.githubusercontent.com/pokemon-go-api/assets/main/Pokemon/pm484.fORIGIN.icon.png",
                     "shinyImage": "https://raw.githubusercontent.com/pokemon-go-api/assets/main/Pokemon/pm484.fORIGIN.s.icon.png"
@@ -323718,35 +323820,35 @@
             }
         },
         "cinematicMoves": {
-            "DRILL_PECK": {
-                "id": "DRILL_PECK",
+            "DIVE": {
+                "id": "DIVE",
                 "power": 70,
                 "energy": -33,
-                "durationMs": 2500,
+                "durationMs": 3300,
                 "type": {
-                    "type": "POKEMON_TYPE_FLYING",
+                    "type": "POKEMON_TYPE_WATER",
                     "names": {
-                        "English": "Flying",
-                        "German": "Flug",
-                        "French": "Vol",
-                        "Italian": "Volante",
-                        "Japanese": "\u3072\u3053\u3046",
-                        "Korean": "\ube44\ud589",
-                        "Spanish": "Volador"
+                        "English": "Water",
+                        "German": "Wasser",
+                        "French": "Eau",
+                        "Italian": "Acqua",
+                        "Japanese": "\u307f\u305a",
+                        "Korean": "\ubb3c",
+                        "Spanish": "Agua"
                     }
                 },
                 "names": {
-                    "English": "Drill Peck",
-                    "German": "Bohrschnabel",
-                    "French": "Bec Vrille",
-                    "Italian": "Perforbecco",
-                    "Japanese": "\u30c9\u30ea\u30eb\u304f\u3061\u3070\u3057",
-                    "Korean": "\ud68c\uc804\ubd80\ub9ac",
-                    "Spanish": "Pico Taladro"
+                    "English": "Dive",
+                    "German": "Taucher",
+                    "French": "Plong\u00e9e",
+                    "Italian": "Sub",
+                    "Japanese": "\u30c0\u30a4\u30d3\u30f3\u30b0",
+                    "Korean": "\ub2e4\uc774\ube59",
+                    "Spanish": "Buceo"
                 },
                 "combat": {
                     "energy": -40,
-                    "power": 70,
+                    "power": 50,
                     "turns": 1,
                     "buffs": null
                 }
@@ -323816,12 +323918,556 @@
                     "turns": 1,
                     "buffs": null
                 }
+            },
+            "SURF": {
+                "id": "SURF",
+                "power": 60,
+                "energy": -50,
+                "durationMs": 1500,
+                "type": {
+                    "type": "POKEMON_TYPE_WATER",
+                    "names": {
+                        "English": "Water",
+                        "German": "Wasser",
+                        "French": "Eau",
+                        "Italian": "Acqua",
+                        "Japanese": "\u307f\u305a",
+                        "Korean": "\ubb3c",
+                        "Spanish": "Agua"
+                    }
+                },
+                "names": {
+                    "English": "Surf",
+                    "German": "Surfer",
+                    "French": "Surf",
+                    "Italian": "Surf",
+                    "Japanese": "\u306a\u307f\u306e\u308a",
+                    "Korean": "\ud30c\ub3c4\ud0c0\uae30",
+                    "Spanish": "Surf"
+                },
+                "combat": {
+                    "energy": -45,
+                    "power": 75,
+                    "turns": 1,
+                    "buffs": null
+                }
             }
         },
         "eliteQuickMoves": [],
         "eliteCinematicMoves": [],
         "assets": null,
-        "regionForms": [],
+        "regionForms": {
+            "CRAMORANT_GORGING": {
+                "id": "CRAMORANT",
+                "formId": "CRAMORANT_GORGING",
+                "dexNr": 845,
+                "generation": 8,
+                "names": {
+                    "English": "Cramorant (Gorging Form)",
+                    "German": "Urgl (Stopfform)",
+                    "French": "Nigosier (Gorging Form)",
+                    "Italian": "Cramorant (Forma Inghiottintero)",
+                    "Japanese": "\u30a6\u30c3\u30a6 (\u307e\u308b\u306e\u307f\u306e\u3059\u304c\u305f)",
+                    "Korean": "\uc73d\uc6b0\uc9c0 (Gorging Form)",
+                    "Spanish": "Cramorant (Forma Engulletodo)"
+                },
+                "stats": {
+                    "stamina": 172,
+                    "attack": 173,
+                    "defense": 163
+                },
+                "primaryType": {
+                    "type": "POKEMON_TYPE_FLYING",
+                    "names": {
+                        "English": "Flying",
+                        "German": "Flug",
+                        "French": "Vol",
+                        "Italian": "Volante",
+                        "Japanese": "\u3072\u3053\u3046",
+                        "Korean": "\ube44\ud589",
+                        "Spanish": "Volador"
+                    }
+                },
+                "secondaryType": {
+                    "type": "POKEMON_TYPE_WATER",
+                    "names": {
+                        "English": "Water",
+                        "German": "Wasser",
+                        "French": "Eau",
+                        "Italian": "Acqua",
+                        "Japanese": "\u307f\u305a",
+                        "Korean": "\ubb3c",
+                        "Spanish": "Agua"
+                    }
+                },
+                "pokemonClass": null,
+                "quickMoves": {
+                    "PECK_FAST": {
+                        "id": "PECK_FAST",
+                        "power": 10,
+                        "energy": 10,
+                        "durationMs": 1000,
+                        "type": {
+                            "type": "POKEMON_TYPE_FLYING",
+                            "names": {
+                                "English": "Flying",
+                                "German": "Flug",
+                                "French": "Vol",
+                                "Italian": "Volante",
+                                "Japanese": "\u3072\u3053\u3046",
+                                "Korean": "\ube44\ud589",
+                                "Spanish": "Volador"
+                            }
+                        },
+                        "names": {
+                            "English": "Peck",
+                            "German": "Pikser",
+                            "French": "Picpic",
+                            "Italian": "Beccata",
+                            "Japanese": "\u3064\u3064\u304f",
+                            "Korean": "\ucabc\uae30",
+                            "Spanish": "Picotazo"
+                        },
+                        "combat": {
+                            "energy": 8,
+                            "power": 6,
+                            "turns": 2,
+                            "buffs": null
+                        }
+                    },
+                    "WATER_GUN_FAST": {
+                        "id": "WATER_GUN_FAST",
+                        "power": 5,
+                        "energy": 5,
+                        "durationMs": 500,
+                        "type": {
+                            "type": "POKEMON_TYPE_WATER",
+                            "names": {
+                                "English": "Water",
+                                "German": "Wasser",
+                                "French": "Eau",
+                                "Italian": "Acqua",
+                                "Japanese": "\u307f\u305a",
+                                "Korean": "\ubb3c",
+                                "Spanish": "Agua"
+                            }
+                        },
+                        "names": {
+                            "English": "Water Gun",
+                            "German": "Aquaknarre",
+                            "French": "Pistolet \u00e0 O",
+                            "Italian": "Pistolacqua",
+                            "Japanese": "\u307f\u305a\u3067\u3063\u307d\u3046",
+                            "Korean": "\ubb3c\ub300\ud3ec",
+                            "Spanish": "Pistola Agua"
+                        },
+                        "combat": {
+                            "energy": 3,
+                            "power": 3,
+                            "turns": 1,
+                            "buffs": null
+                        }
+                    }
+                },
+                "cinematicMoves": {
+                    "DIVE": {
+                        "id": "DIVE",
+                        "power": 70,
+                        "energy": -33,
+                        "durationMs": 3300,
+                        "type": {
+                            "type": "POKEMON_TYPE_WATER",
+                            "names": {
+                                "English": "Water",
+                                "German": "Wasser",
+                                "French": "Eau",
+                                "Italian": "Acqua",
+                                "Japanese": "\u307f\u305a",
+                                "Korean": "\ubb3c",
+                                "Spanish": "Agua"
+                            }
+                        },
+                        "names": {
+                            "English": "Dive",
+                            "German": "Taucher",
+                            "French": "Plong\u00e9e",
+                            "Italian": "Sub",
+                            "Japanese": "\u30c0\u30a4\u30d3\u30f3\u30b0",
+                            "Korean": "\ub2e4\uc774\ube59",
+                            "Spanish": "Buceo"
+                        },
+                        "combat": {
+                            "energy": -40,
+                            "power": 50,
+                            "turns": 1,
+                            "buffs": null
+                        }
+                    },
+                    "FLY": {
+                        "id": "FLY",
+                        "power": 90,
+                        "energy": -50,
+                        "durationMs": 2000,
+                        "type": {
+                            "type": "POKEMON_TYPE_FLYING",
+                            "names": {
+                                "English": "Flying",
+                                "German": "Flug",
+                                "French": "Vol",
+                                "Italian": "Volante",
+                                "Japanese": "\u3072\u3053\u3046",
+                                "Korean": "\ube44\ud589",
+                                "Spanish": "Volador"
+                            }
+                        },
+                        "names": {
+                            "English": "Fly",
+                            "German": "Fliegen",
+                            "French": "Vol",
+                            "Italian": "Volo",
+                            "Japanese": "\u305d\u3089\u3092\u3068\u3076",
+                            "Korean": "\uacf5\uc911\ub0a0\uae30",
+                            "Spanish": "Vuelo"
+                        },
+                        "combat": {
+                            "energy": -45,
+                            "power": 80,
+                            "turns": 1,
+                            "buffs": null
+                        }
+                    },
+                    "HYDRO_PUMP": {
+                        "id": "HYDRO_PUMP",
+                        "power": 135,
+                        "energy": -100,
+                        "durationMs": 3500,
+                        "type": {
+                            "type": "POKEMON_TYPE_WATER",
+                            "names": {
+                                "English": "Water",
+                                "German": "Wasser",
+                                "French": "Eau",
+                                "Italian": "Acqua",
+                                "Japanese": "\u307f\u305a",
+                                "Korean": "\ubb3c",
+                                "Spanish": "Agua"
+                            }
+                        },
+                        "names": {
+                            "English": "Hydro Pump",
+                            "German": "Hydropumpe",
+                            "French": "Hydrocanon",
+                            "Italian": "Idropompa",
+                            "Japanese": "\u30cf\u30a4\u30c9\u30ed\u30dd\u30f3\u30d7",
+                            "Korean": "\ud558\uc774\ub4dc\ub85c\ud38c\ud504",
+                            "Spanish": "Hidrobomba"
+                        },
+                        "combat": {
+                            "energy": -75,
+                            "power": 130,
+                            "turns": 1,
+                            "buffs": null
+                        }
+                    },
+                    "SURF": {
+                        "id": "SURF",
+                        "power": 60,
+                        "energy": -50,
+                        "durationMs": 1500,
+                        "type": {
+                            "type": "POKEMON_TYPE_WATER",
+                            "names": {
+                                "English": "Water",
+                                "German": "Wasser",
+                                "French": "Eau",
+                                "Italian": "Acqua",
+                                "Japanese": "\u307f\u305a",
+                                "Korean": "\ubb3c",
+                                "Spanish": "Agua"
+                            }
+                        },
+                        "names": {
+                            "English": "Surf",
+                            "German": "Surfer",
+                            "French": "Surf",
+                            "Italian": "Surf",
+                            "Japanese": "\u306a\u307f\u306e\u308a",
+                            "Korean": "\ud30c\ub3c4\ud0c0\uae30",
+                            "Spanish": "Surf"
+                        },
+                        "combat": {
+                            "energy": -45,
+                            "power": 75,
+                            "turns": 1,
+                            "buffs": null
+                        }
+                    }
+                },
+                "eliteQuickMoves": [],
+                "eliteCinematicMoves": [],
+                "assets": null,
+                "regionForms": [],
+                "evolutions": [],
+                "hasMegaEvolution": false,
+                "megaEvolutions": [],
+                "hasGigantamaxEvolution": false
+            },
+            "CRAMORANT_GULPING": {
+                "id": "CRAMORANT",
+                "formId": "CRAMORANT_GULPING",
+                "dexNr": 845,
+                "generation": 8,
+                "names": {
+                    "English": "Cramorant (Gulping Form)",
+                    "German": "Urgl (Schlingform)",
+                    "French": "Nigosier (Gulping Form)",
+                    "Italian": "Cramorant (Forma Inghiottitutto)",
+                    "Japanese": "\u30a6\u30c3\u30a6 (\u3046\u306e\u307f\u306e\u3059\u304c\u305f)",
+                    "Korean": "\uc73d\uc6b0\uc9c0 (Gulping Form)",
+                    "Spanish": "Cramorant (Forma Tragatodo)"
+                },
+                "stats": {
+                    "stamina": 172,
+                    "attack": 173,
+                    "defense": 163
+                },
+                "primaryType": {
+                    "type": "POKEMON_TYPE_FLYING",
+                    "names": {
+                        "English": "Flying",
+                        "German": "Flug",
+                        "French": "Vol",
+                        "Italian": "Volante",
+                        "Japanese": "\u3072\u3053\u3046",
+                        "Korean": "\ube44\ud589",
+                        "Spanish": "Volador"
+                    }
+                },
+                "secondaryType": {
+                    "type": "POKEMON_TYPE_WATER",
+                    "names": {
+                        "English": "Water",
+                        "German": "Wasser",
+                        "French": "Eau",
+                        "Italian": "Acqua",
+                        "Japanese": "\u307f\u305a",
+                        "Korean": "\ubb3c",
+                        "Spanish": "Agua"
+                    }
+                },
+                "pokemonClass": null,
+                "quickMoves": {
+                    "PECK_FAST": {
+                        "id": "PECK_FAST",
+                        "power": 10,
+                        "energy": 10,
+                        "durationMs": 1000,
+                        "type": {
+                            "type": "POKEMON_TYPE_FLYING",
+                            "names": {
+                                "English": "Flying",
+                                "German": "Flug",
+                                "French": "Vol",
+                                "Italian": "Volante",
+                                "Japanese": "\u3072\u3053\u3046",
+                                "Korean": "\ube44\ud589",
+                                "Spanish": "Volador"
+                            }
+                        },
+                        "names": {
+                            "English": "Peck",
+                            "German": "Pikser",
+                            "French": "Picpic",
+                            "Italian": "Beccata",
+                            "Japanese": "\u3064\u3064\u304f",
+                            "Korean": "\ucabc\uae30",
+                            "Spanish": "Picotazo"
+                        },
+                        "combat": {
+                            "energy": 8,
+                            "power": 6,
+                            "turns": 2,
+                            "buffs": null
+                        }
+                    },
+                    "WATER_GUN_FAST": {
+                        "id": "WATER_GUN_FAST",
+                        "power": 5,
+                        "energy": 5,
+                        "durationMs": 500,
+                        "type": {
+                            "type": "POKEMON_TYPE_WATER",
+                            "names": {
+                                "English": "Water",
+                                "German": "Wasser",
+                                "French": "Eau",
+                                "Italian": "Acqua",
+                                "Japanese": "\u307f\u305a",
+                                "Korean": "\ubb3c",
+                                "Spanish": "Agua"
+                            }
+                        },
+                        "names": {
+                            "English": "Water Gun",
+                            "German": "Aquaknarre",
+                            "French": "Pistolet \u00e0 O",
+                            "Italian": "Pistolacqua",
+                            "Japanese": "\u307f\u305a\u3067\u3063\u307d\u3046",
+                            "Korean": "\ubb3c\ub300\ud3ec",
+                            "Spanish": "Pistola Agua"
+                        },
+                        "combat": {
+                            "energy": 3,
+                            "power": 3,
+                            "turns": 1,
+                            "buffs": null
+                        }
+                    }
+                },
+                "cinematicMoves": {
+                    "DIVE": {
+                        "id": "DIVE",
+                        "power": 70,
+                        "energy": -33,
+                        "durationMs": 3300,
+                        "type": {
+                            "type": "POKEMON_TYPE_WATER",
+                            "names": {
+                                "English": "Water",
+                                "German": "Wasser",
+                                "French": "Eau",
+                                "Italian": "Acqua",
+                                "Japanese": "\u307f\u305a",
+                                "Korean": "\ubb3c",
+                                "Spanish": "Agua"
+                            }
+                        },
+                        "names": {
+                            "English": "Dive",
+                            "German": "Taucher",
+                            "French": "Plong\u00e9e",
+                            "Italian": "Sub",
+                            "Japanese": "\u30c0\u30a4\u30d3\u30f3\u30b0",
+                            "Korean": "\ub2e4\uc774\ube59",
+                            "Spanish": "Buceo"
+                        },
+                        "combat": {
+                            "energy": -40,
+                            "power": 50,
+                            "turns": 1,
+                            "buffs": null
+                        }
+                    },
+                    "FLY": {
+                        "id": "FLY",
+                        "power": 90,
+                        "energy": -50,
+                        "durationMs": 2000,
+                        "type": {
+                            "type": "POKEMON_TYPE_FLYING",
+                            "names": {
+                                "English": "Flying",
+                                "German": "Flug",
+                                "French": "Vol",
+                                "Italian": "Volante",
+                                "Japanese": "\u3072\u3053\u3046",
+                                "Korean": "\ube44\ud589",
+                                "Spanish": "Volador"
+                            }
+                        },
+                        "names": {
+                            "English": "Fly",
+                            "German": "Fliegen",
+                            "French": "Vol",
+                            "Italian": "Volo",
+                            "Japanese": "\u305d\u3089\u3092\u3068\u3076",
+                            "Korean": "\uacf5\uc911\ub0a0\uae30",
+                            "Spanish": "Vuelo"
+                        },
+                        "combat": {
+                            "energy": -45,
+                            "power": 80,
+                            "turns": 1,
+                            "buffs": null
+                        }
+                    },
+                    "HYDRO_PUMP": {
+                        "id": "HYDRO_PUMP",
+                        "power": 135,
+                        "energy": -100,
+                        "durationMs": 3500,
+                        "type": {
+                            "type": "POKEMON_TYPE_WATER",
+                            "names": {
+                                "English": "Water",
+                                "German": "Wasser",
+                                "French": "Eau",
+                                "Italian": "Acqua",
+                                "Japanese": "\u307f\u305a",
+                                "Korean": "\ubb3c",
+                                "Spanish": "Agua"
+                            }
+                        },
+                        "names": {
+                            "English": "Hydro Pump",
+                            "German": "Hydropumpe",
+                            "French": "Hydrocanon",
+                            "Italian": "Idropompa",
+                            "Japanese": "\u30cf\u30a4\u30c9\u30ed\u30dd\u30f3\u30d7",
+                            "Korean": "\ud558\uc774\ub4dc\ub85c\ud38c\ud504",
+                            "Spanish": "Hidrobomba"
+                        },
+                        "combat": {
+                            "energy": -75,
+                            "power": 130,
+                            "turns": 1,
+                            "buffs": null
+                        }
+                    },
+                    "SURF": {
+                        "id": "SURF",
+                        "power": 60,
+                        "energy": -50,
+                        "durationMs": 1500,
+                        "type": {
+                            "type": "POKEMON_TYPE_WATER",
+                            "names": {
+                                "English": "Water",
+                                "German": "Wasser",
+                                "French": "Eau",
+                                "Italian": "Acqua",
+                                "Japanese": "\u307f\u305a",
+                                "Korean": "\ubb3c",
+                                "Spanish": "Agua"
+                            }
+                        },
+                        "names": {
+                            "English": "Surf",
+                            "German": "Surfer",
+                            "French": "Surf",
+                            "Italian": "Surf",
+                            "Japanese": "\u306a\u307f\u306e\u308a",
+                            "Korean": "\ud30c\ub3c4\ud0c0\uae30",
+                            "Spanish": "Surf"
+                        },
+                        "combat": {
+                            "energy": -45,
+                            "power": 75,
+                            "turns": 1,
+                            "buffs": null
+                        }
+                    }
+                },
+                "eliteQuickMoves": [],
+                "eliteCinematicMoves": [],
+                "assets": null,
+                "regionForms": [],
+                "evolutions": [],
+                "hasMegaEvolution": false,
+                "megaEvolutions": [],
+                "hasGigantamaxEvolution": false
+            }
+        },
         "evolutions": [],
         "hasMegaEvolution": false,
         "megaEvolutions": [],
