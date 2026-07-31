@@ -16,30 +16,36 @@ tbody td:not(.name) { text-align: center; }
 <table>
     <colgroup>
         <col width="10%" />
-        <col width="15%" /><col width="15%" />
-        <col width="15%" /><col width="15%" />
-        <col width="15%" /><col width="15%" />
+        <col width="15%" /><col width="5%" /><col width="5%" /><col width="5%" />
+        <col width="15%" /><col width="5%" /><col width="5%" /><col width="5%" />
+        <col width="15%" /><col width="5%" /><col width="5%" /><col width="5%" />
     </colgroup>
     <thead>
         <tr>
             <th>name</th>
             <th>5f dup</th>
-            <th>5f evo</th>
+            <th colspan="3">5f evo</th>
             <th>5s dup</th>
-            <th>5s evo</th>
+            <th colspan="3">5s evo</th>
             <th>5t dup</th>
-            <th>5t evo</th>
+            <th colspan="3">5t evo</th>
         </tr>
     </thead>
     <tbody>
         <tr th:each="row : ${pogo5deList}">
             <td class="name" th:text="${row.name}"></td>
             <td class="bg-f" th:text="${row.pogo5fDup}"></td>
-            <td class="bg-f" th:text="${row.pogo5fEvo}"></td>
+            <td class="bg-f" th:text="${row.pogo5fEvoByGender[0]}"></td>
+            <td class="bg-f" th:text="${row.pogo5fEvoByGender[1]}"></td>
+            <td class="bg-f" th:text="${row.pogo5fEvoByGender[2]}"></td>
             <td class="bg-s" th:text="${row.pogo5sDup}"></td>
-            <td class="bg-s" th:text="${row.pogo5sEvo}"></td>
+            <td class="bg-s" th:text="${row.pogo5sEvoByGender[0]}"></td>
+            <td class="bg-s" th:text="${row.pogo5sEvoByGender[1]}"></td>
+            <td class="bg-s" th:text="${row.pogo5sEvoByGender[2]}"></td>
             <td class="bg-t" th:text="${row.pogo5tDup}"></td>
-            <td class="bg-t" th:text="${row.pogo5tEvo}"></td>
+            <td class="bg-t" th:text="${row.pogo5tEvoByGender[0]}"></td>
+            <td class="bg-t" th:text="${row.pogo5tEvoByGender[1]}"></td>
+            <td class="bg-t" th:text="${row.pogo5tEvoByGender[2]}"></td>
         </tr>
     </tbody>
 </table>
