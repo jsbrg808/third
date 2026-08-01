@@ -1,7 +1,12 @@
-# Repository Instructions
+# 저장소 지침
 
-## Commit policy
+## 커밋 정책
 
-- Do not commit design documents, specifications, or implementation plans separately.
-- Commit those documents together with the related source-code changes in a single commit.
-- Apply this policy to documents under `docs/superpowers/` and to any similar task-specific documentation.
+- 설계 문서, 명세서 또는 구현 계획을 별도로 커밋하지 않는다.
+- 해당 문서는 관련 소스 코드 변경과 함께 하나의 커밋으로 커밋한다.
+- 이 정책은 `docs/superpowers/` 아래의 문서와 그 밖의 유사한 작업별 문서에 적용한다.
+
+## 문서 언어
+
+- 모든 Markdown 문서는 한글로 작성한다.
+- 코드, 명령어, 파일 경로, API 이름, 식별자 및 번역하면 의미가 달라지는 고유명사는 원문을 유지할 수 있다.
