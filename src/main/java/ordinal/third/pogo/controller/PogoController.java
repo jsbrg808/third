@@ -146,14 +146,18 @@ public class PogoController {
             @RequestParam(value = "step2", required = false) Boolean runStep2,
             @RequestParam(value = "step2_5", required = false) Boolean runStep2_5,
             @RequestParam(value = "step3", required = false) Boolean runStep3,
-            @RequestParam(value = "step3_5", required = false) Boolean runStep3_5) {
+            @RequestParam(value = "step3_5", required = false) Boolean runStep3_5,
+            @RequestParam(value = "step4", required = false) Boolean runStep4) {
         
-        boolean doStep1 = (runStep1 == null && runStep1_5 == null && runStep2 == null && runStep2_5 == null && runStep3 == null && runStep3_5 == null) || Boolean.TRUE.equals(runStep1);
-        boolean doStep1_5 = (runStep1 == null && runStep1_5 == null && runStep2 == null && runStep2_5 == null && runStep3 == null && runStep3_5 == null) || Boolean.TRUE.equals(runStep1_5);
-        boolean doStep2 = (runStep1 == null && runStep1_5 == null && runStep2 == null && runStep2_5 == null && runStep3 == null && runStep3_5 == null) || Boolean.TRUE.equals(runStep2);
-        boolean doStep2_5 = (runStep1 == null && runStep1_5 == null && runStep2 == null && runStep2_5 == null && runStep3 == null && runStep3_5 == null) || Boolean.TRUE.equals(runStep2_5);
-        boolean doStep3 = (runStep1 == null && runStep1_5 == null && runStep2 == null && runStep2_5 == null && runStep3 == null && runStep3_5 == null) || Boolean.TRUE.equals(runStep3);
-        boolean doStep3_5 = (runStep1 == null && runStep1_5 == null && runStep2 == null && runStep2_5 == null && runStep3 == null && runStep3_5 == null) || Boolean.TRUE.equals(runStep3_5);
+        boolean noStepSpecified = runStep1 == null && runStep1_5 == null && runStep2 == null
+                && runStep2_5 == null && runStep3 == null && runStep3_5 == null && runStep4 == null;
+        boolean doStep1 = noStepSpecified || Boolean.TRUE.equals(runStep1);
+        boolean doStep1_5 = noStepSpecified || Boolean.TRUE.equals(runStep1_5);
+        boolean doStep2 = noStepSpecified || Boolean.TRUE.equals(runStep2);
+        boolean doStep2_5 = noStepSpecified || Boolean.TRUE.equals(runStep2_5);
+        boolean doStep3 = noStepSpecified || Boolean.TRUE.equals(runStep3);
+        boolean doStep3_5 = noStepSpecified || Boolean.TRUE.equals(runStep3_5);
+        boolean doStep4 = noStepSpecified || Boolean.TRUE.equals(runStep4);
         
         Map<String, Object> response = new HashMap<>();
         
@@ -212,9 +216,18 @@ public class PogoController {
                     return ResponseEntity.status(500).body(response);
                 }
             }
+            if (doStep4) {
+                Map<String, Object> step4Res = pokedexService.processPokedexStep4();
+                response.put("step4", step4Res);
+                if (Boolean.FALSE.equals(step4Res.get("ok"))) {
+                    response.put("ok", false);
+                    response.put("message", step4Res.get("message"));
+                    return ResponseEntity.status(500).body(response);
+                }
+            }
             
             // For backward compatibility (so old UI still shows alert with 'LATEST' / 'UPDATED')
-            if (runStep1 == null && runStep1_5 == null && runStep2 == null && runStep2_5 == null && runStep3 == null && runStep3_5 == null) {
+            if (noStepSpecified) {
                 @SuppressWarnings("unchecked")
                 Map<String, Object> step1Res = (Map<String, Object>) response.get("step1");
                 if (step1Res != null) {

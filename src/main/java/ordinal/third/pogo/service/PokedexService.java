@@ -10,11 +10,17 @@ import ordinal.third.pogo.vo.PokedexJsonVO;
 import ordinal.third.pogo.vo.PokemonSpeciesCsvVO;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.core.io.ClassPathResource;
+import org.springframework.jdbc.datasource.init.DatabasePopulatorUtils;
+import org.springframework.jdbc.datasource.init.ResourceDatabasePopulator;
+
+import javax.sql.DataSource;
 
 import java.io.File;
 import java.io.InputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.StandardCopyOption;
 import java.util.*;
@@ -26,12 +32,14 @@ public class PokedexService {
 
     private final PokedexJsonMapper pokedexJsonMapper;
     private final PokemonSpeciesCsvMapper pokemonSpeciesCsvMapper;
+    private final DataSource dataSource;
     private final ReentrantLock lock = new ReentrantLock();
 
     private static final String LOCAL_PATH = "src/main/resources/pokedex.json";
     private static final String REMOTE_URL = "https://pokemon-go-api.github.io/pokemon-go-api/api/pokedex.json";
     private static final String GENDER_RATIO_LOCAL_PATH = "src/main/resources/pokemon_species.csv";
     private static final String GENDER_RATIO_REMOTE_URL = "https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/pokemon_species.csv";
+    private static final String STEP4_SCRIPT_PATH = "sql/Script-4.sql";
 
     @Transactional
     public Map<String, Object> downloadPokedexJson() {
@@ -428,6 +436,25 @@ public class PokedexService {
             details.add(String.format("베이스 정보 및 성비 업데이트 완료: 총 %d건", updatedCount));
 
             return Map.of("ok", true, "updatedCount", updatedCount, "status", "SUCCESS", "details", details);
+        } finally {
+            lock.unlock();
+        }
+    }
+
+    @Transactional
+    public Map<String, Object> processPokedexStep4() {
+        lock.lock();
+        List<String> details = new ArrayList<>();
+        try {
+            details.add("Script-4.sql 실행 시작...");
+
+            ResourceDatabasePopulator populator = new ResourceDatabasePopulator();
+            populator.setSqlScriptEncoding(StandardCharsets.UTF_8.name());
+            populator.addScript(new ClassPathResource(STEP4_SCRIPT_PATH));
+            DatabasePopulatorUtils.execute(populator, dataSource);
+
+            details.add("Script-4.sql 실행 완료");
+            return Map.of("ok", true, "status", "SUCCESS", "details", details);
         } finally {
             lock.unlock();
         }
