@@ -41,6 +41,14 @@ class PokedexTemplateTest {
         assertFalse(mapper.matches("(?s).*\\bcalcydex_move_set\\b.*"));
     }
 
+    @Test
+    void moveSetNamesAreLimitedToFiveCharactersWhenInserted() throws IOException {
+        String mapper = readClasspathResource("mapper/pogo/CalcyDexMoveSet.xml");
+
+        assertTrue(mapper.contains("LEFT(#{item.nrmlMove}, 5)"));
+        assertTrue(mapper.contains("LEFT(#{item.spclMove}, 5)"));
+    }
+
     private String readClasspathResource(String path) throws IOException {
         try (var input = getClass().getClassLoader().getResourceAsStream(path)) {
             assertNotNull(input, path + " 리소스가 존재해야 합니다.");

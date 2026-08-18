@@ -20,8 +20,8 @@
         ) VALUES
         <foreach collection="list" item="item" separator=",">
             (
-                #{item.no}, #{item.moveSetNo}, #{item.nrmlMove}, #{item.nrmlDv},
-                #{item.spclMove}, #{item.spclDv}, #{item.dps}, #{item.percent}
+                #{item.no}, #{item.moveSetNo}, LEFT(#{item.nrmlMove}, 5), #{item.nrmlDv},
+                LEFT(#{item.spclMove}, 5), #{item.spclDv}, #{item.dps}, #{item.percent}
             )
         </foreach>
     </insert>
