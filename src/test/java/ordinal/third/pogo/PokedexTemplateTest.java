@@ -6,6 +6,7 @@ import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class PokedexTemplateTest {
@@ -18,6 +19,26 @@ class PokedexTemplateTest {
         assertTrue(template.contains("id=\"chkStep4\""));
         assertTrue(template.contains("key:      'step4'"));
         assertTrue(script.contains("update pokedex_json set dex_form_nr"));
+    }
+
+    @Test
+    void moveSetsButtonBelongsOnlyToThePogo1yPreview() throws IOException {
+        String pokedex = readClasspathResource("templates/pogo/pokedex.html");
+        String preview = readClasspathResource("templates/pogo/pogoExcelPreview.html");
+
+        assertFalse(pokedex.contains("chkMoveSets"));
+        assertFalse(pokedex.contains("key:      'moveSets'"));
+        assertTrue(preview.contains("id=\"btnMoveSets\""));
+        assertTrue(preview.contains("moveSetsEnabled == true"));
+        assertTrue(preview.contains("/pokedex/update?moveSets=true"));
+    }
+
+    @Test
+    void pogo1yUsesThePluralMoveSetsTable() throws IOException {
+        String mapper = readClasspathResource("mapper/pogo/Pogo1y.xml");
+
+        assertTrue(mapper.contains("LEFT JOIN calcydex_move_sets m1"));
+        assertFalse(mapper.matches("(?s).*\\bcalcydex_move_set\\b.*"));
     }
 
     private String readClasspathResource(String path) throws IOException {

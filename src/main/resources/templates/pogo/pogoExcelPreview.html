@@ -11,6 +11,7 @@
 
 <div class="toolbar">
     <a class="download" th:href="${preview.downloadPath}">&#50641;&#49472; &#45796;&#50868;&#47196;&#46300;</a>
+    <a th:if="${moveSetsEnabled == true}" id="btnMoveSets" class="download" onclick="runMoveSets()">Move Sets</a>
 </div>
 <div class="preview-wrap">
     <table class="excel-preview">
@@ -31,6 +32,31 @@
     </table>
 </div>
 <script>
+async function runMoveSets() {
+    const button = document.getElementById('btnMoveSets');
+    if (!button || button.classList.contains('disabled')) {
+        return;
+    }
+
+    const originalText = button.textContent;
+    button.classList.add('disabled');
+    button.textContent = 'Move Sets 실행 중...';
+    try {
+        const response = await fetch('/pokedex/update?moveSets=true', { method: 'POST' });
+        const body = await response.json().catch(() => ({}));
+        if (!response.ok) {
+            throw new Error(body.message || 'Move Sets 실행에 실패했습니다.');
+        }
+        const result = body.moveSets || {};
+        alert(`Move Sets 완료: ${result.pokemonCount || 0}마리, ${result.combinationCount || 0}개 조합 계산, ${result.insertedCount || 0}건 적재.`);
+    } catch (error) {
+        alert(`[오류 발생] ${error.message}`);
+    } finally {
+        button.textContent = originalText;
+        button.classList.remove('disabled');
+    }
+}
+
 document.querySelectorAll('td.editable').forEach((cell) => {
     cell.dataset.original = cell.innerText.trim();
 

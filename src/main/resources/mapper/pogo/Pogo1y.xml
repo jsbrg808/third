@@ -57,12 +57,12 @@ SELECT pk.rank_ AS rankNo
      , ts.nrml_move AS tsNrmlMove
      , ts.spcl_move AS tsSpclMove
   FROM pokedex pk
-  LEFT JOIN calcydex_move_set m1 ON m1.no = pk.no AND m1.move_set_no = 1
-  LEFT JOIN calcydex_move_set m2 ON m2.no = pk.no AND m2.move_set_no = 2
-  LEFT JOIN calcydex_move_set m3 ON m3.no = pk.no AND m3.move_set_no = 3
-  LEFT JOIN calcydex_move_set m4 ON m4.no = pk.no AND m4.move_set_no = 4
-  LEFT JOIN calcydex_move_set m5 ON m5.no = pk.no AND m5.move_set_no = 5
-  LEFT JOIN calcydex_move_set m6 ON m6.no = pk.no AND m6.move_set_no = 6
+  LEFT JOIN calcydex_move_sets m1 ON m1.no = pk.no AND m1.move_set_no = 1
+  LEFT JOIN calcydex_move_sets m2 ON m2.no = pk.no AND m2.move_set_no = 2
+  LEFT JOIN calcydex_move_sets m3 ON m3.no = pk.no AND m3.move_set_no = 3
+  LEFT JOIN calcydex_move_sets m4 ON m4.no = pk.no AND m4.move_set_no = 4
+  LEFT JOIN calcydex_move_sets m5 ON m5.no = pk.no AND m5.move_set_no = 5
+  LEFT JOIN calcydex_move_sets m6 ON m6.no = pk.no AND m6.move_set_no = 6
   LEFT JOIN pogo_1y fm ON fm.no = pk.no AND fm.dv = 'FM'
   LEFT JOIN pogo_1y fs ON fs.no = pk.no AND fs.dv = 'FS'
   LEFT JOIN pogo_1y sm ON sm.no = pk.no AND sm.dv = 'SM'

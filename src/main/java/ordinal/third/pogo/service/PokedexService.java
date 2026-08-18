@@ -1,11 +1,11 @@
 package ordinal.third.pogo.service;
 
-import com.fasterxml.jackson.databind.DeserializationFeature;
 import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import lombok.RequiredArgsConstructor;
+import ordinal.third.pogo.mapper.CalcyDexMoveSetMapper;
 import ordinal.third.pogo.mapper.PokedexJsonMapper;
 import ordinal.third.pogo.mapper.PokemonSpeciesCsvMapper;
+import ordinal.third.pogo.vo.CalcyDexMoveSetVO;
 import ordinal.third.pogo.vo.PokedexJsonVO;
 import ordinal.third.pogo.vo.PokemonSpeciesCsvVO;
 import org.springframework.stereotype.Service;
@@ -32,6 +32,9 @@ public class PokedexService {
 
     private final PokedexJsonMapper pokedexJsonMapper;
     private final PokemonSpeciesCsvMapper pokemonSpeciesCsvMapper;
+    private final CalcyDexMoveSetMapper calcyDexMoveSetMapper;
+    private final CalcyDexMoveSetCalculator calcyDexMoveSetCalculator;
+    private final CalcyDexPokemonClient calcyDexPokemonClient;
     private final DataSource dataSource;
     private final ReentrantLock lock = new ReentrantLock();
 
@@ -40,6 +43,7 @@ public class PokedexService {
     private static final String GENDER_RATIO_LOCAL_PATH = "src/main/resources/pokemon_species.csv";
     private static final String GENDER_RATIO_REMOTE_URL = "https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/pokemon_species.csv";
     private static final String STEP4_SCRIPT_PATH = "sql/Script-4.sql";
+    private static final int MOVE_SET_BATCH_SIZE = 500;
 
     @Transactional
     public Map<String, Object> downloadPokedexJson() {
@@ -455,6 +459,63 @@ public class PokedexService {
 
             details.add("Script-4.sql 실행 완료");
             return Map.of("ok", true, "status", "SUCCESS", "details", details);
+        } finally {
+            lock.unlock();
+        }
+    }
+
+    @Transactional
+    public Map<String, Object> processCalcyDexMoveSets() throws Exception {
+        lock.lock();
+        List<String> details = new ArrayList<>();
+        try {
+            details.add("pokedex 테이블에서 rank_ 1~205 대상 조회 중...");
+            List<Integer> targetNos = calcyDexMoveSetMapper.selectTopRankedPokedexNos();
+            if (targetNos == null || targetNos.isEmpty()) {
+                throw new IllegalStateException("pokedex 테이블에 rank_ 1~205 대상이 없습니다.");
+            }
+            details.add(String.format("대상 포켓몬 조회 완료: %d건", targetNos.size()));
+
+            details.add("calcydex_move_sets 테이블의 기존 데이터 삭제 중...");
+            calcyDexMoveSetMapper.deleteAll();
+            details.add("기존 데이터 삭제 완료");
+
+            Map<Integer, JsonNode> normalForms = new HashMap<>();
+            details.add("개별 포켓몬 API에서 최신 노말 폼 데이터 조회 중...");
+            for (Integer no : targetNos) {
+                normalForms.put(no, calcyDexPokemonClient.fetchNormalForm(no));
+            }
+            details.add(String.format("최신 노말 폼 데이터 조회 완료: %d건", normalForms.size()));
+
+            List<CalcyDexMoveSetVO> rows = new ArrayList<>();
+            int totalCombinationCount = 0;
+            for (Integer no : targetNos) {
+                CalcyDexMoveSetCalculator.CalculationResult result =
+                        calcyDexMoveSetCalculator.calculate(no, normalForms.get(no));
+                rows.addAll(result.selectedMoveSets());
+                totalCombinationCount += result.totalCombinationCount();
+                details.add(String.format(
+                        "포켓몬 번호 %d 계산 완료: 전체 %d개 조합, 저장 대상 %d개",
+                        no, result.totalCombinationCount(), result.selectedMoveSets().size()));
+            }
+
+            int insertedCount = 0;
+            for (int i = 0; i < rows.size(); i += MOVE_SET_BATCH_SIZE) {
+                List<CalcyDexMoveSetVO> batch = rows.subList(
+                        i, Math.min(i + MOVE_SET_BATCH_SIZE, rows.size()));
+                calcyDexMoveSetMapper.insertBatch(batch);
+                insertedCount += batch.size();
+            }
+            details.add(String.format("calcydex_move_sets 적재 완료: 총 %d건", insertedCount));
+
+            Map<String, Object> result = new LinkedHashMap<>();
+            result.put("ok", true);
+            result.put("pokemonCount", targetNos.size());
+            result.put("combinationCount", totalCombinationCount);
+            result.put("insertedCount", insertedCount);
+            result.put("status", "SUCCESS");
+            result.put("details", details);
+            return result;
         } finally {
             lock.unlock();
         }
