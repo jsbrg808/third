@@ -19,6 +19,9 @@
             <input type="checkbox" id="chkStep1_5" checked /> 스텝1.5
         </label>
         <label class="checkbox-item">
+            <input type="checkbox" id="chkStep1_6" checked /> 스텝1.6
+        </label>
+        <label class="checkbox-item">
             <input type="checkbox" id="chkStep2" checked /> 스텝2
         </label>
         <label class="checkbox-item">
@@ -28,10 +31,7 @@
             <input type="checkbox" id="chkStep3" checked /> 스텝3
         </label>
         <label class="checkbox-item">
-            <input type="checkbox" id="chkStep3_5" checked /> 스텝3.5
-        </label>
-        <label class="checkbox-item">
-            <input type="checkbox" id="chkStep4" checked /> 스텝4
+            <input type="checkbox" id="chkStep3_1" checked /> 스텝3.1
         </label>
     </div>
     <span class="clear-btn" onclick="clearLogs()">로그 지우기</span>
@@ -62,6 +62,12 @@
       doneMsg:  (d) => `스텝 1.5 완료: 암컷 이미지 반영, 지가르데 스탯 보정 및 Level 50 최대 CP 계산 완료. (업데이트 건수: ${d.updatedCount}건)`
     },
     {
+      key:      'step1_6',
+      chkId:    'chkStep1_6',
+      startMsg: '스텝 1.6 (스텝1.6.sql 실행 및 폼 번호 반영) 시작...',
+      doneMsg:  () => '스텝 1.6 완료: 스텝1.6.sql 실행 및 폼 번호 반영 완료.'
+    },
+    {
       key:      'step2',
       chkId:    'chkStep2',
       startMsg: '스텝 2 (pokemon_species.csv 다운로드 및 적재) 시작...',
@@ -83,17 +89,11 @@
       doneMsg:  (d) => `스텝 3 완료: pokedex 테이블 동기화 완료. (동기화 건수: ${d.upsertedCount}건)`
     },
     {
-      key:      'step3_5',
-      chkId:    'chkStep3_5',
-      startMsg: '스텝 3.5 (포켓몬 성비 정보 반영) 시작...',
+      key:      'step3_1',
+      chkId:    'chkStep3_1',
+      startMsg: '스텝 3.1 (포켓몬 성비 정보 반영) 시작...',
       countKey: 'updatedCount',
-      doneMsg:  (d) => `스텝 3.5 완료: pokedex 테이블 성비 업데이트 완료. (업데이트 건수: ${d.updatedCount}건)`
-    },
-    {
-      key:      'step4',
-      chkId:    'chkStep4',
-      startMsg: '스텝 4 (Script-4.sql 실행 및 폼 번호 반영) 시작...',
-      doneMsg:  () => '스텝 4 완료: Script-4.sql 실행 및 폼 번호 반영 완료.'
+      doneMsg:  (d) => `스텝 3.1 완료: pokedex 테이블 성비 업데이트 완료. (업데이트 건수: ${d.updatedCount}건)`
     }
   ];
 

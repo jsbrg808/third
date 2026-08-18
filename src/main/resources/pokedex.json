@@ -320095,7 +320095,47 @@
             }
         },
         "eliteQuickMoves": [],
-        "eliteCinematicMoves": [],
+        "eliteCinematicMoves": {
+            "ICY_WIND": {
+                "id": "ICY_WIND",
+                "power": 65,
+                "energy": -33,
+                "durationMs": 3500,
+                "type": {
+                    "type": "POKEMON_TYPE_ICE",
+                    "names": {
+                        "English": "Ice",
+                        "German": "Eis",
+                        "French": "Glace",
+                        "Italian": "Ghiaccio",
+                        "Japanese": "\u3053\u304a\u308a",
+                        "Korean": "\uc5bc\uc74c",
+                        "Spanish": "Hielo"
+                    }
+                },
+                "names": {
+                    "English": "Icy Wind",
+                    "German": "Eissturm",
+                    "French": "Vent Glace",
+                    "Italian": "Ventogelato",
+                    "Japanese": "\u3053\u3054\u3048\u308b\u304b\u305c",
+                    "Korean": "\uc5bc\uc5b4\ubd99\uc740\ubc14\ub78c",
+                    "Spanish": "Viento Hielo"
+                },
+                "combat": {
+                    "energy": -45,
+                    "power": 60,
+                    "turns": 1,
+                    "buffs": {
+                        "activationChance": 100,
+                        "attackerAttackStatsChange": null,
+                        "attackerDefenseStatsChange": null,
+                        "targetAttackStatsChange": -1,
+                        "targetDefenseStatsChange": null
+                    }
+                }
+            }
+        },
         "assets": {
             "image": "https://raw.githubusercontent.com/pokemon-go-api/assets/main/Pokemon/pm828.icon.png",
             "shinyImage": "https://raw.githubusercontent.com/pokemon-go-api/assets/main/Pokemon/pm828.s.icon.png"

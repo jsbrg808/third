@@ -16,7 +16,7 @@ public interface PokedexJsonMapper {
                        @Param("dv") String dv,
                        @Param("rankNo") Integer rankNo);
 
-    void updatePokedexStep3_5(@Param("no") Integer no,
+    void updatePokedexStep3_1(@Param("no") Integer no,
                               @Param("baseNo") Integer baseNo,
                               @Param("evl") Integer evl,
                               @Param("gndrRt") String gndrRt);

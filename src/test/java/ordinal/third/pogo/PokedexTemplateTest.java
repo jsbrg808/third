@@ -12,12 +12,21 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 class PokedexTemplateTest {
 
     @Test
-    void step4CheckboxRunsScript4() throws IOException {
+    void renamedStepsUseTheExpectedNamesAndExecutionOrder() throws IOException {
         String template = readClasspathResource("templates/pogo/pokedex.html");
-        String script = readClasspathResource("sql/Script-4.sql");
+        String script = readClasspathResource("sql/스텝1.6.sql");
 
-        assertTrue(template.contains("id=\"chkStep4\""));
-        assertTrue(template.contains("key:      'step4'"));
+        assertTrue(template.contains("id=\"chkStep1_6\""));
+        assertTrue(template.contains("key:      'step1_6'"));
+        assertTrue(template.contains("id=\"chkStep3_1\""));
+        assertTrue(template.contains("key:      'step3_1'"));
+        assertFalse(template.contains("chkStep4"));
+        assertFalse(template.contains("key:      'step4'"));
+        assertFalse(template.contains("chkStep3_5"));
+        assertFalse(template.contains("key:      'step3_5'"));
+        assertTrue(template.indexOf("key:      'step1_5'") < template.indexOf("key:      'step1_6'"));
+        assertTrue(template.indexOf("key:      'step1_6'") < template.indexOf("key:      'step2'"));
+        assertTrue(template.indexOf("key:      'step3'") < template.indexOf("key:      'step3_1'"));
         assertTrue(script.contains("update pokedex_json set dex_form_nr"));
     }
 

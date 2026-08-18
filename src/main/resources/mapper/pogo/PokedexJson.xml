@@ -47,7 +47,7 @@
             RANK_ = #{rankNo}
     </insert>
 
-    <update id="updatePokedexStep3_5">
+    <update id="updatePokedexStep3_1">
         UPDATE pokedex
         SET 
             BASE_NO = #{baseNo},

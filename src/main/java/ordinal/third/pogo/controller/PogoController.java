@@ -144,23 +144,23 @@ public class PogoController {
     public ResponseEntity<Map<String, Object>> updatePokedex(
             @RequestParam(value = "step1", required = false) Boolean runStep1,
             @RequestParam(value = "step1_5", required = false) Boolean runStep1_5,
+            @RequestParam(value = "step1_6", required = false) Boolean runStep1_6,
             @RequestParam(value = "step2", required = false) Boolean runStep2,
             @RequestParam(value = "step2_5", required = false) Boolean runStep2_5,
             @RequestParam(value = "step3", required = false) Boolean runStep3,
-            @RequestParam(value = "step3_5", required = false) Boolean runStep3_5,
-            @RequestParam(value = "step4", required = false) Boolean runStep4,
+            @RequestParam(value = "step3_1", required = false) Boolean runStep3_1,
             @RequestParam(value = "moveSets", required = false) Boolean runMoveSets) {
         
-        boolean noStepSpecified = runStep1 == null && runStep1_5 == null && runStep2 == null
-                && runStep2_5 == null && runStep3 == null && runStep3_5 == null && runStep4 == null
+        boolean noStepSpecified = runStep1 == null && runStep1_5 == null && runStep1_6 == null
+                && runStep2 == null && runStep2_5 == null && runStep3 == null && runStep3_1 == null
                 && runMoveSets == null;
         boolean doStep1 = noStepSpecified || Boolean.TRUE.equals(runStep1);
         boolean doStep1_5 = noStepSpecified || Boolean.TRUE.equals(runStep1_5);
+        boolean doStep1_6 = noStepSpecified || Boolean.TRUE.equals(runStep1_6);
         boolean doStep2 = noStepSpecified || Boolean.TRUE.equals(runStep2);
         boolean doStep2_5 = noStepSpecified || Boolean.TRUE.equals(runStep2_5);
         boolean doStep3 = noStepSpecified || Boolean.TRUE.equals(runStep3);
-        boolean doStep3_5 = noStepSpecified || Boolean.TRUE.equals(runStep3_5);
-        boolean doStep4 = noStepSpecified || Boolean.TRUE.equals(runStep4);
+        boolean doStep3_1 = noStepSpecified || Boolean.TRUE.equals(runStep3_1);
         boolean doMoveSets = Boolean.TRUE.equals(runMoveSets);
         
         Map<String, Object> response = new HashMap<>();
@@ -181,6 +181,15 @@ public class PogoController {
                 if (Boolean.FALSE.equals(step1_5Res.get("ok"))) {
                     response.put("ok", false);
                     response.put("message", step1_5Res.get("message"));
+                    return ResponseEntity.status(500).body(response);
+                }
+            }
+            if (doStep1_6) {
+                Map<String, Object> step1_6Res = pokedexService.processPokedexStep1_6();
+                response.put("step1_6", step1_6Res);
+                if (Boolean.FALSE.equals(step1_6Res.get("ok"))) {
+                    response.put("ok", false);
+                    response.put("message", step1_6Res.get("message"));
                     return ResponseEntity.status(500).body(response);
                 }
             }
@@ -211,21 +220,12 @@ public class PogoController {
                     return ResponseEntity.status(500).body(response);
                 }
             }
-            if (doStep3_5) {
-                Map<String, Object> step3_5Res = pokedexService.processPokedexStep3_5();
-                response.put("step3_5", step3_5Res);
-                if (Boolean.FALSE.equals(step3_5Res.get("ok"))) {
+            if (doStep3_1) {
+                Map<String, Object> step3_1Res = pokedexService.processPokedexStep3_1();
+                response.put("step3_1", step3_1Res);
+                if (Boolean.FALSE.equals(step3_1Res.get("ok"))) {
                     response.put("ok", false);
-                    response.put("message", step3_5Res.get("message"));
-                    return ResponseEntity.status(500).body(response);
-                }
-            }
-            if (doStep4) {
-                Map<String, Object> step4Res = pokedexService.processPokedexStep4();
-                response.put("step4", step4Res);
-                if (Boolean.FALSE.equals(step4Res.get("ok"))) {
-                    response.put("ok", false);
-                    response.put("message", step4Res.get("message"));
+                    response.put("message", step3_1Res.get("message"));
                     return ResponseEntity.status(500).body(response);
                 }
             }

@@ -42,7 +42,7 @@ public class PokedexService {
     private static final String REMOTE_URL = "https://pokemon-go-api.github.io/pokemon-go-api/api/pokedex.json";
     private static final String GENDER_RATIO_LOCAL_PATH = "src/main/resources/pokemon_species.csv";
     private static final String GENDER_RATIO_REMOTE_URL = "https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/pokemon_species.csv";
-    private static final String STEP4_SCRIPT_PATH = "sql/Script-4.sql";
+    private static final String STEP1_6_SCRIPT_PATH = "sql/스텝1.6.sql";
     private static final int MOVE_SET_BATCH_SIZE = 500;
 
     @Transactional
@@ -404,7 +404,7 @@ public class PokedexService {
     }
 
     @Transactional
-    public Map<String, Object> processPokedexStep3_5() throws Exception {
+    public Map<String, Object> processPokedexStep3_1() throws Exception {
         lock.lock();
         List<String> details = new ArrayList<>();
         try {
@@ -434,7 +434,7 @@ public class PokedexService {
                 }
                 String matchedCode = mapGenderRateToCode(vo.getGenderRate());
                 
-                pokedexJsonMapper.updatePokedexStep3_5(vo.getId(), vo.getBaseNo(), vo.getEvl(), matchedCode);
+                pokedexJsonMapper.updatePokedexStep3_1(vo.getId(), vo.getBaseNo(), vo.getEvl(), matchedCode);
                 updatedCount++;
             }
             details.add(String.format("베이스 정보 및 성비 업데이트 완료: 총 %d건", updatedCount));
@@ -446,18 +446,18 @@ public class PokedexService {
     }
 
     @Transactional
-    public Map<String, Object> processPokedexStep4() {
+    public Map<String, Object> processPokedexStep1_6() {
         lock.lock();
         List<String> details = new ArrayList<>();
         try {
-            details.add("Script-4.sql 실행 시작...");
+            details.add("스텝1.6.sql 실행 시작...");
 
             ResourceDatabasePopulator populator = new ResourceDatabasePopulator();
             populator.setSqlScriptEncoding(StandardCharsets.UTF_8.name());
-            populator.addScript(new ClassPathResource(STEP4_SCRIPT_PATH));
+            populator.addScript(new ClassPathResource(STEP1_6_SCRIPT_PATH));
             DatabasePopulatorUtils.execute(populator, dataSource);
 
-            details.add("Script-4.sql 실행 완료");
+            details.add("스텝1.6.sql 실행 완료");
             return Map.of("ok", true, "status", "SUCCESS", "details", details);
         } finally {
             lock.unlock();
