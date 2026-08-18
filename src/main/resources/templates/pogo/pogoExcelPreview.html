@@ -14,7 +14,8 @@
     <a th:if="${moveSetsEnabled == true}" id="btnMoveSets" class="download" onclick="runMoveSets()">Move Sets</a>
 </div>
 <div class="preview-wrap">
-    <table class="excel-preview">
+    <table class="excel-preview"
+           th:style="'width:' + ${preview.tableWidth} + 'px;min-width:' + ${preview.tableWidth} + 'px'">
         <colgroup>
             <col th:each="width : ${preview.columnWidths}" th:style="'width:' + ${width} + 'px'" />
         </colgroup>

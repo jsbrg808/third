@@ -23,9 +23,6 @@ import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 
 final class PogoExcelPreviewBuilder {
 
-    private static final int MIN_COLUMN_WIDTH = 28;
-    private static final int MAX_COLUMN_WIDTH = 140;
-
     private PogoExcelPreviewBuilder() {
     }
 
@@ -40,7 +37,8 @@ final class PogoExcelPreviewBuilder {
         List<Integer> columnWidths = columnWidths(sheet, visibleColumns);
         List<PogoExcelPreview.PreviewRow> rows = rows(
             wb, sheet, visibleColumns, new MergeIndex(sheet, visibleColumns), cellEditorResolver);
-        return new PogoExcelPreview(title, downloadPath, columnWidths, rows);
+        int tableWidth = columnWidths.stream().mapToInt(Integer::intValue).sum();
+        return new PogoExcelPreview(title, downloadPath, columnWidths, tableWidth, rows);
     }
 
     private static List<Integer> visibleColumns(Sheet sheet) {
@@ -65,7 +63,7 @@ final class PogoExcelPreviewBuilder {
         List<Integer> widths = new ArrayList<>();
         for (Integer col : visibleColumns) {
             int width = Math.round(sheet.getColumnWidthInPixels(col));
-            widths.add(Math.max(MIN_COLUMN_WIDTH, Math.min(MAX_COLUMN_WIDTH, width)));
+            widths.add(width);
         }
         return widths;
     }

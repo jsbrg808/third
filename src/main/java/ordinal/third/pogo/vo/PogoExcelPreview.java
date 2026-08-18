@@ -11,6 +11,7 @@ public class PogoExcelPreview {
     private final String title;
     private final String downloadPath;
     private final List<Integer> columnWidths;
+    private final int tableWidth;
     private final List<PreviewRow> rows;
 
     @Getter
