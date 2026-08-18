@@ -43,11 +43,11 @@ class PokedexTemplateTest {
     }
 
     @Test
-    void pogo1yUsesThePluralMoveSetsTable() throws IOException {
+    void pogo1yUsesTheCalcydexTable() throws IOException {
         String mapper = readClasspathResource("mapper/pogo/Pogo1y.xml");
 
-        assertTrue(mapper.contains("LEFT JOIN calcydex_move_sets m1"));
-        assertFalse(mapper.matches("(?s).*\\bcalcydex_move_set\\b.*"));
+        assertTrue(mapper.contains("LEFT JOIN calcydex m1"));
+        assertFalse(mapper.contains("calcydex_move_sets"));
     }
 
     @Test

@@ -476,7 +476,7 @@ public class PokedexService {
             }
             details.add(String.format("대상 포켓몬 조회 완료: %d건", targetNos.size()));
 
-            details.add("calcydex_move_sets 테이블의 기존 데이터 삭제 중...");
+            details.add("calcydex 테이블의 기존 데이터 삭제 중...");
             calcyDexMoveSetMapper.deleteAll();
             details.add("기존 데이터 삭제 완료");
 
@@ -506,7 +506,7 @@ public class PokedexService {
                 calcyDexMoveSetMapper.insertBatch(batch);
                 insertedCount += batch.size();
             }
-            details.add(String.format("calcydex_move_sets 적재 완료: 총 %d건", insertedCount));
+            details.add(String.format("calcydex 적재 완료: 총 %d건", insertedCount));
 
             Map<String, Object> result = new LinkedHashMap<>();
             result.put("ok", true);

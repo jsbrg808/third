@@ -10,11 +10,11 @@
     </select>
 
     <delete id="deleteAll">
-        DELETE FROM calcydex_move_sets
+        DELETE FROM calcydex
     </delete>
 
     <insert id="insertBatch" parameterType="java.util.List">
-        INSERT INTO calcydex_move_sets (
+        INSERT INTO calcydex (
             no, move_set_no, nrml_move, nrml_dv,
             spcl_move, spcl_dv, dps, percent
         ) VALUES
