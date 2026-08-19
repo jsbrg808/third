@@ -7,10 +7,10 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import lombok.RequiredArgsConstructor;
-import ordinal.third.pogo.mapper.Pogo1yMapper;
-import ordinal.third.pogo.vo.Pogo1yCellUpdate;
+import ordinal.third.pogo.mapper.Pogo5yMapper;
+import ordinal.third.pogo.vo.Pogo5yCellUpdate;
 import ordinal.third.pogo.vo.PogoExcelPreview;
-import ordinal.third.pogo.vo.Pogo1yVO;
+import ordinal.third.pogo.vo.Pogo5yVO;
 import org.apache.poi.ss.usermodel.BorderStyle;
 import org.apache.poi.ss.usermodel.Cell;
 import org.apache.poi.ss.usermodel.CellStyle;
@@ -30,14 +30,14 @@ import org.springframework.stereotype.Service;
 
 @Service
 @RequiredArgsConstructor
-public class Pogo1yExcelService {
+public class Pogo5yExcelService {
 
     private static final int LAST_COL = 20;
     private static final float ROW_HEIGHT_POINTS = 16.4f;
     private static final Set<String> EDITABLE_DVS = Set.of("FM", "FS", "SM", "SS", "TM", "TS");
     private static final Set<String> EDITABLE_FIELDS = Set.of("iv", "gndr_lvl", "nrml_move", "spcl_move");
 
-    private final Pogo1yMapper pogo1yMapper;
+    private final Pogo5yMapper pogo5yMapper;
 
     public void write(OutputStream out) throws IOException {
         try (XSSFWorkbook wb = buildWorkbook()) {
@@ -48,11 +48,11 @@ public class Pogo1yExcelService {
     public PogoExcelPreview preview() throws IOException {
         try (XSSFWorkbook wb = buildWorkbook()) {
             return PogoExcelPreviewBuilder.build(
-                "포고 1y", "/pogo/1y/download", wb, this::resolveEditor);
+                "포고 5y", "/pogo/5y/download", wb, this::resolveEditor);
         }
     }
 
-    public void saveCell(Pogo1yCellUpdate update) {
+    public void saveCell(Pogo5yCellUpdate update) {
         if (update == null || update.getNo() == null) {
             throw new IllegalArgumentException("no is required");
         }
@@ -80,7 +80,7 @@ public class Pogo1yExcelService {
         if (("nrml_move".equals(field) || "spcl_move".equals(field)) && value != null && value.length() > 100) {
             throw new IllegalArgumentException("move is too long");
         }
-        pogo1yMapper.upsertPokedex4Cell(update.getNo(), dv, field, value, ivValue);
+        pogo5yMapper.upsertPokedex4Cell(update.getNo(), dv, field, value, ivValue);
     }
 
     private PogoExcelPreviewBuilder.CellEditor resolveEditor(Sheet sheet, int row, int col) {
@@ -105,7 +105,7 @@ public class Pogo1yExcelService {
         String field = row % 2 == 0
             ? (col % 2 == 1 ? "iv" : "nrml_move")
             : (col % 2 == 1 ? "gndr_lvl" : "spcl_move");
-        return new PogoExcelPreviewBuilder.CellEditor(true, "/pogo/1y/cell", no, dv, field);
+        return new PogoExcelPreviewBuilder.CellEditor(true, "/pogo/5y/cell", no, dv, field);
     }
 
     private String cellText(Sheet sheet, int rowNum, int colNum) {
@@ -130,7 +130,7 @@ public class Pogo1yExcelService {
     }
 
     private XSSFWorkbook buildWorkbook() throws IOException {
-        List<Pogo1yVO> list = pogo1yMapper.list();
+        List<Pogo5yVO> list = pogo5yMapper.list();
         XSSFWorkbook wb = new XSSFWorkbook();
         Sheet sheet = setupSheet(wb);
         Styles styles = new Styles(wb);
@@ -163,9 +163,9 @@ public class Pogo1yExcelService {
         return sheet;
     }
 
-    private int fillDataRows(List<Pogo1yVO> list, Sheet sheet, Styles styles, SummaryStats summary) {
+    private int fillDataRows(List<Pogo5yVO> list, Sheet sheet, Styles styles, SummaryStats summary) {
         int rowNum = 0;
-        for (Pogo1yVO vo : list) {
+        for (Pogo5yVO vo : list) {
             Row topRow = createFixedHeightRow(sheet, rowNum);
             Row bottomRow = createFixedHeightRow(sheet, rowNum + 1);
 
@@ -207,7 +207,7 @@ public class Pogo1yExcelService {
     }
 
     private void fillPokedex4(Row topRow, Row bottomRow, Styles styles, SummaryStats summary,
-        XSSFColor fontColor, boolean gray, Pogo1yVO vo, int startCol, String iv, String gndrLvl,
+        XSSFColor fontColor, boolean gray, Pogo5yVO vo, int startCol, String iv, String gndrLvl,
         String nrmlMove, String spclMove) {
         XSSFColor ivBg = invalidIvLvl(iv, gndrLvl, startCol) ? PogoExcelConstants.ORANGE
             : baseBg(startCol, gray);
@@ -355,7 +355,7 @@ public class Pogo1yExcelService {
         return null;
     }
 
-    private XSSFColor moveBg(Pogo1yVO vo, int startCol, boolean gray, String iv, String nrmlMove,
+    private XSSFColor moveBg(Pogo5yVO vo, int startCol, boolean gray, String iv, String nrmlMove,
         String spclMove) {
         if (hasNumericValue(iv) && emptyPair(nrmlMove, spclMove)) {
             return PogoExcelConstants.ORANGE;
@@ -421,7 +421,7 @@ public class Pogo1yExcelService {
         return value == null || value.isEmpty();
     }
 
-    private boolean matchesPokedex3Moves(Pogo1yVO vo, String nrmlMove, String spclMove) {
+    private boolean matchesPokedex3Moves(Pogo5yVO vo, String nrmlMove, String spclMove) {
         for (int i = 1; i <= 6; i++) {
             if (same(nrmlMove, nrmlMove(vo, i)) && same(spclMove, spclMove(vo, i))) {
                 return true;
@@ -463,7 +463,7 @@ public class Pogo1yExcelService {
         }
     }
 
-    private String nrmlMove(Pogo1yVO vo, int moveSetNo) {
+    private String nrmlMove(Pogo5yVO vo, int moveSetNo) {
         return switch (moveSetNo) {
             case 1 -> vo.getNrmlMove1();
             case 2 -> vo.getNrmlMove2();
@@ -475,7 +475,7 @@ public class Pogo1yExcelService {
         };
     }
 
-    private String nrmlDv(Pogo1yVO vo, int moveSetNo) {
+    private String nrmlDv(Pogo5yVO vo, int moveSetNo) {
         return switch (moveSetNo) {
             case 1 -> vo.getNrmlDv1();
             case 2 -> vo.getNrmlDv2();
@@ -487,7 +487,7 @@ public class Pogo1yExcelService {
         };
     }
 
-    private String spclMove(Pogo1yVO vo, int moveSetNo) {
+    private String spclMove(Pogo5yVO vo, int moveSetNo) {
         return switch (moveSetNo) {
             case 1 -> vo.getSpclMove1();
             case 2 -> vo.getSpclMove2();
@@ -499,7 +499,7 @@ public class Pogo1yExcelService {
         };
     }
 
-    private String spclDv(Pogo1yVO vo, int moveSetNo) {
+    private String spclDv(Pogo5yVO vo, int moveSetNo) {
         return switch (moveSetNo) {
             case 1 -> vo.getSpclDv1();
             case 2 -> vo.getSpclDv2();

@@ -51,59 +51,52 @@
     {
       key:      'step1',
       chkId:    'chkStep1',
-      startMsg: '스텝 1 (pokedex.json 다운로드 및 pokedex_json 적재) 시작...',
-      countKey: 'insertedCount',
-      doneMsg:  (d) => d.status === 'LATEST'
-                  ? `스텝 1 완료: 이미 최신 파일입니다. (데이터 유지, 적재 건수: ${d.insertedCount}건)`
-                  : `스텝 1 완료: 최신 버전을 다운로드하고 적재 완료했습니다. (적재 건수: ${d.insertedCount}건)`
+      label:    '스텝 1',
+      summaryMsg: (d) => d.status === 'LATEST'
+                    ? `작업 요약: pokedex.json 최신 상태, pokedex_json ${d.insertedCount || 0}건 유지`
+                    : `작업 요약: pokedex.json 갱신 및 pokedex_json ${d.insertedCount || 0}건 적재`
     },
     {
       key:      'step1_5',
       chkId:    'chkStep1_5',
-      startMsg: '스텝 1.5 (암컷 이미지 반영, 스탯 보정 및 Level 50 최대 CP 계산) 시작...',
-      countKey: 'updatedCount',
-      doneMsg:  (d) => `스텝 1.5 완료: 암컷 이미지 반영, 지가르데 스탯 보정 및 Level 50 최대 CP 계산 완료. (업데이트 건수: ${d.updatedCount}건)`
+      label:    '스텝 1.5',
+      summaryMsg: (d) => `작업 요약: 암컷 이미지·스탯·Level 50 최대 CP ${d.updatedCount || 0}건 업데이트`
     },
     {
       key:      'step1_6',
       chkId:    'chkStep1_6',
-      startMsg: '스텝 1.6 (스텝1.6.sql 실행 및 폼 번호 반영) 시작...',
-      doneMsg:  () => '스텝 1.6 완료: 스텝1.6.sql 실행 및 폼 번호 반영 완료.'
+      label:    '스텝 1.6',
+      summaryMsg: () => '작업 요약: 스텝1.6.sql 실행 및 폼 번호 반영'
     },
     {
       key:      'step2',
       chkId:    'chkStep2',
-      startMsg: '스텝 2 (pokemon_species.csv 다운로드 및 적재) 시작...',
-      countKey: 'insertedCount',
-      doneMsg:  (d) => `스텝 2 완료: pokemon_species.csv 적재 완료. (적재 건수: ${d.insertedCount}건)`
+      label:    '스텝 2',
+      summaryMsg: (d) => `작업 요약: pokemon_species.csv ${d.insertedCount || 0}건 적재`
     },
     {
       key:      'step2_5',
       chkId:    'chkStep2_5',
-      startMsg: '스텝 2.5 (base_no 및 evl 계산 및 반영) 시작...',
-      countKey: 'updatedCount',
-      doneMsg:  (d) => `스텝 2.5 완료: base_no 및 evl 계산 및 반영 완료. (업데이트 건수: ${d.updatedCount}건)`
+      label:    '스텝 2.5',
+      summaryMsg: (d) => `작업 요약: base_no 및 evl ${d.updatedCount || 0}건 업데이트`
     },
     {
       key:      'step3',
       chkId:    'chkStep3',
-      startMsg: '스텝 3 (pokedex 테이블로 데이터 동기화) 시작...',
-      countKey: 'upsertedCount',
-      doneMsg:  (d) => `스텝 3 완료: pokedex 테이블 동기화 완료. (동기화 건수: ${d.upsertedCount}건)`
+      label:    '스텝 3',
+      summaryMsg: (d) => `작업 요약: pokedex 테이블 ${d.upsertedCount || 0}건 동기화`
     },
     {
       key:      'step3_1',
       chkId:    'chkStep3_1',
-      startMsg: '스텝 3.1 (포켓몬 성비 정보 반영) 시작...',
-      countKey: 'updatedCount',
-      doneMsg:  (d) => `스텝 3.1 완료: pokedex 테이블 성비 업데이트 완료. (업데이트 건수: ${d.updatedCount}건)`
+      label:    '스텝 3.1',
+      summaryMsg: (d) => `작업 요약: pokedex 테이블 성비 ${d.updatedCount || 0}건 업데이트`
     },
     {
       key:      'moveSets',
       chkId:    'chkStep4',
-      startMsg: '스텝 4 (Move Sets 계산 및 적재) 시작...',
-      countKey: 'insertedCount',
-      doneMsg:  (d) => `스텝 4 완료: Move Sets 계산 및 적재 완료. (적재 건수: ${d.insertedCount || 0}건)`
+      label:    '스텝 4',
+      summaryMsg: (d) => `작업 요약: Move Sets ${d.insertedCount || 0}건 적재`
     }
   ];
 
@@ -133,17 +126,21 @@
   }
 
   async function runStep(step) {
-    appendLog(step.startMsg, 'info');
-    const res = await fetch(`/pokedex/update?${step.key}=true`, { method: 'POST' });
-    const body = await res.json().catch(() => ({}));
-    const stepData = body[step.key] || {};
-    if (stepData.details) {
-      stepData.details.forEach(line => appendLog('  > ' + line, 'info'));
+    appendLog(`${step.label} 시작`, 'info');
+    try {
+      const res = await fetch(`/pokedex/update?${step.key}=true`, { method: 'POST' });
+      const body = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        throw new Error(body.message || '네트워크 혹은 서버 오류');
+      }
+      const stepData = body[step.key] || {};
+      appendLog(step.summaryMsg(stepData), 'info');
+      appendLog(`${step.label} 종료`, 'success');
+    } catch (err) {
+      appendLog(`오류: ${err.message}`, 'error');
+      appendLog(`${step.label} 실패 종료`, 'error');
+      throw err;
     }
-    if (!res.ok) {
-      throw new Error(`스텝 ${step.key} 실패: ` + (body.message || '네트워크 혹은 서버 오류'));
-    }
-    appendLog(step.doneMsg(stepData), 'success');
   }
 
   async function startUpdate() {
@@ -157,16 +154,15 @@
 
     btn.classList.add('disabled');
     document.querySelectorAll('.checkbox-item input').forEach(el => el.disabled = true);
-    appendLog('=== pokedex 업데이트 프로세스 시작 ===', 'info');
+    appendLog('도감 업데이트 시작', 'info');
 
     try {
       for (const step of selected) {
         await runStep(step);
       }
-      appendLog('=== 모든 선택된 업데이트 작업이 성공적으로 완료되었습니다 ===', 'success');
+      appendLog('도감 업데이트 종료', 'success');
     } catch (err) {
-      appendLog(`[오류 발생] ${err.message}`, 'error');
-      appendLog('업데이트 프로세스가 중단되었습니다.', 'error');
+      console.error(err);
     } finally {
       btn.classList.remove('disabled');
       document.querySelectorAll('.checkbox-item input').forEach(el => el.disabled = false);

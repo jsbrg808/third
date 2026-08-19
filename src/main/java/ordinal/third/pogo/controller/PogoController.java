@@ -14,11 +14,11 @@ import java.util.List;
 import java.util.Map;
 import lombok.RequiredArgsConstructor;
 import ordinal.third.pogo.service.Pogo5pcExcelService;
-import ordinal.third.pogo.service.Pogo1yExcelService;
+import ordinal.third.pogo.service.Pogo5yExcelService;
 import ordinal.third.pogo.service.PogoService;
 import ordinal.third.pogo.service.PokedexService;
 import ordinal.third.pogo.vo.Pogo5TableVO;
-import ordinal.third.pogo.vo.Pogo1yCellUpdate;
+import ordinal.third.pogo.vo.Pogo5yCellUpdate;
 import ordinal.third.pogo.vo.Pogo5deVO;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -37,7 +37,7 @@ public class PogoController {
 
     private final PogoService pogoService;
     private final Pogo5pcExcelService excelService;
-    private final Pogo1yExcelService pogo1yExcelService;
+    private final Pogo5yExcelService pogo5yExcelService;
     private final PokedexService pokedexService;
 
     /* ===== 5f / 5s / 5t (공통) ===== */
@@ -108,29 +108,29 @@ public class PogoController {
         excelService.write(response.getOutputStream());
     }
 
-    @GetMapping("/pogo/1y")
-    public String pogo1yPreview(Model model) throws Exception {
-        model.addAttribute("preview", pogo1yExcelService.preview());
+    @GetMapping("/pogo/5y")
+    public String pogo5yPreview(Model model) throws Exception {
+        model.addAttribute("preview", pogo5yExcelService.preview());
         return "pogo/pogoExcelPreview";
     }
 
-    @PostMapping("/pogo/1y/cell")
+    @PostMapping("/pogo/5y/cell")
     @ResponseBody
-    public ResponseEntity<Map<String, Object>> savePogo1yCell(@RequestBody Pogo1yCellUpdate update) {
+    public ResponseEntity<Map<String, Object>> savePogo5yCell(@RequestBody Pogo5yCellUpdate update) {
         try {
-            pogo1yExcelService.saveCell(update);
+            pogo5yExcelService.saveCell(update);
             return ResponseEntity.ok(Map.of("ok", true));
         } catch (IllegalArgumentException e) {
             return ResponseEntity.badRequest().body(Map.of("ok", false, "message", e.getMessage()));
         }
     }
 
-    @GetMapping("/pogo/1y/download")
-    public void downloadPogo1y(HttpServletResponse response) throws Exception {
+    @GetMapping("/pogo/5y/download")
+    public void downloadPogo5y(HttpServletResponse response) throws Exception {
         response.setContentType("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
         response.setHeader("Content-Disposition", "attachment; filename*=UTF-8''" +
-            URLEncoder.encode("포고 1y.xlsx", StandardCharsets.UTF_8).replace("+", "%20"));
-        pogo1yExcelService.write(response.getOutputStream());
+            URLEncoder.encode("포고 5y.xlsx", StandardCharsets.UTF_8).replace("+", "%20"));
+        pogo5yExcelService.write(response.getOutputStream());
     }
 
     @GetMapping("/pokedex")

@@ -11,7 +11,7 @@ ALTER TABLE coin
     ADD PRIMARY KEY (CONT_NO, CTRY_NO, COIN_NO),
     ADD KEY ix_coin_ctry_no (CTRY_NO);
 
-ALTER TABLE pogo_1y
+ALTER TABLE pogo_5y
     ADD PRIMARY KEY (NO, DV);
 
 ALTER TABLE pogo_5f

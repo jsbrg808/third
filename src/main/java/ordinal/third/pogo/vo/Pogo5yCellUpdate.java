@@ -3,7 +3,7 @@ package ordinal.third.pogo.vo;
 import lombok.Data;
 
 @Data
-public class Pogo1yCellUpdate {
+public class Pogo5yCellUpdate {
 
     private Integer no;
     private String dv;

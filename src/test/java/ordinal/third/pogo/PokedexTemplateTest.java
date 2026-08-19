@@ -44,11 +44,41 @@ class PokedexTemplateTest {
     }
 
     @Test
-    void pogo1yUsesTheCalcydexTable() throws IOException {
-        String mapper = readClasspathResource("mapper/pogo/Pogo1y.xml");
+    void pokedexLogsOnlyStartSummaryAndEndForEachStep() throws IOException {
+        String template = readClasspathResource("templates/pogo/pokedex.html");
+
+        assertFalse(template.contains("stepData.details.forEach"));
+        assertFalse(template.contains("appendLog(step.startMsg"));
+        assertFalse(template.contains("appendLog(step.doneMsg"));
+        assertTrue(template.contains("appendLog(`${step.label} 시작`, 'info')"));
+        assertTrue(template.contains("appendLog(step.summaryMsg(stepData), 'info')"));
+        assertTrue(template.contains("appendLog(`${step.label} 종료`, 'success')"));
+        assertTrue(template.contains("appendLog(`${step.label} 실패 종료`, 'error')"));
+    }
+
+    @Test
+    void pogo5yUsesTheRenamedTableAndCalcydex() throws IOException {
+        String mapper = readClasspathResource("mapper/pogo/Pogo5y.xml");
 
         assertTrue(mapper.contains("LEFT JOIN calcydex m1"));
         assertFalse(mapper.contains("calcydex_move_sets"));
+        assertTrue(mapper.contains("LEFT JOIN pogo_5y fm"));
+        assertTrue(mapper.contains("INSERT INTO pogo_5y"));
+        assertFalse(mapper.contains("pogo_1y"));
+    }
+
+    @Test
+    void pogo5yMenuFollowsPogo5de() throws IOException {
+        String layout = readClasspathResource("templates/layout.html");
+
+        int pogo5de = layout.indexOf("href=\"/pogo/5de\"");
+        int pogo5y = layout.indexOf("href=\"/pogo/5y\"");
+        int pokedex = layout.indexOf("href=\"/pokedex\"");
+        assertTrue(pogo5de >= 0);
+        assertTrue(pogo5de < pogo5y);
+        assertTrue(pogo5y < pokedex);
+        assertTrue(layout.contains(">포고 5y</a>"));
+        assertFalse(layout.contains("/pogo/1y"));
     }
 
     @Test
