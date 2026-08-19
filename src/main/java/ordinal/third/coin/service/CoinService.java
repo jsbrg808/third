@@ -8,8 +8,8 @@ import lombok.RequiredArgsConstructor;
 import ordinal.third.code.mapper.CodeMapper;
 import ordinal.third.coin.mapper.CoinMapper;
 import ordinal.third.code.vo.CodeVO;
-import ordinal.third.coin.vo.CoinCntrVO;
-import ordinal.third.coin.vo.CoinGroupVO;
+import ordinal.third.coin.vo.CoinContVO;
+import ordinal.third.coin.vo.CoinCtryVO;
 import ordinal.third.coin.vo.CoinVO;
 import org.springframework.stereotype.Service;
 
@@ -20,35 +20,35 @@ public class CoinService {
     private final CoinMapper coinMapper;
     private final CodeMapper codeMapper;
 
-    public List<CoinGroupVO> selectCoinList(CoinVO vo) {
-        List<CodeVO> grp2Codes = codeMapper.list();
+    public List<CoinContVO> selectCoinList(CoinVO vo) {
+        List<CodeVO> contCodes = codeMapper.list();
         List<CoinVO> allCoins = coinMapper.list(vo);
 
-        List<CoinGroupVO> groups = new ArrayList<>();
-        for (CodeVO grp2 : grp2Codes) {
-            Map<String, CoinCntrVO> cntrMap = new LinkedHashMap<>();
-            List<CoinCntrVO> cntrs = new ArrayList<>();
+        List<CoinContVO> conts = new ArrayList<>();
+        for (CodeVO cont : contCodes) {
+            Map<String, CoinCtryVO> ctryMap = new LinkedHashMap<>();
+            List<CoinCtryVO> ctrys = new ArrayList<>();
 
             for (CoinVO coin : allCoins) {
-                if (!grp2.getCodeNo().equals(coin.getGrp2No())) {
+                if (!cont.getCodeNo().equals(coin.getContNo())) {
                     continue;
                 }
-                cntrMap.computeIfAbsent(coin.getCntrNo(), k -> {
-                    CoinCntrVO c = new CoinCntrVO();
-                    c.setCntrNo(k);
-                    c.setCntrName(coin.getCntrName());
+                ctryMap.computeIfAbsent(coin.getCtryNo(), k -> {
+                    CoinCtryVO c = new CoinCtryVO();
+                    c.setCtryNo(k);
+                    c.setCtryName(coin.getCtryName());
                     c.setCoins(new ArrayList<>());
-                    cntrs.add(c);
+                    ctrys.add(c);
                     return c;
                 }).getCoins().add(coin);
             }
 
-            CoinGroupVO group = new CoinGroupVO();
-            group.setGrp2No(grp2.getCodeNo());
-            group.setGrp2Name(grp2.getCodeName());
-            group.setCntrs(cntrs);
-            groups.add(group);
+            CoinContVO coinCont = new CoinContVO();
+            coinCont.setContNo(cont.getCodeNo());
+            coinCont.setContName(cont.getCodeName());
+            coinCont.setCtrys(ctrys);
+            conts.add(coinCont);
         }
-        return groups;
+        return conts;
     }
 }

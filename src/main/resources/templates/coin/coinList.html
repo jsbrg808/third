@@ -17,18 +17,18 @@
         <col width="10%" />
     </colgroup>
 
-    <th:block th:each="group : ${coinGroups}">
+    <th:block th:each="cont : ${coinConts}">
         <tr>
-            <th align="center" colspan="6" th:text="${group.grp2Name}"></th>
+            <th align="center" colspan="6" th:text="${cont.contName}"></th>
         </tr>
-        <th:block th:each="cntr : ${group.cntrs}">
-            <th:block th:each="coin, cStat : ${cntr.coins}">
+        <th:block th:each="ctry : ${cont.ctrys}">
+            <th:block th:each="coin, cStat : ${ctry.coins}">
                 <th:block th:each="yearRow, rStat : ${coin.coinYearRows}">
                     <tr>
                         <td th:if="${cStat.first and rStat.first}"
-                            th:attr="rowspan=${cntr.totalYearRowCount}"
+                            th:attr="rowspan=${ctry.totalYearRowCount}"
                             align="left" class="listtd"
-                            th:text="${cntr.cntrName}"></td>
+                            th:text="${ctry.ctryName}"></td>
                         <td th:if="${rStat.first}"
                             th:attr="rowspan=${coin.yearRowCount}"
                             align="left" class="listtd">
@@ -52,9 +52,9 @@
             </th:block>
         </th:block>
         <tr>
-            <td align="center" class="listtd"><b th:text="${group.cntrCount}"></b></td>
-            <td align="center" class="listtd"><b th:text="${group.coinCount}"></b></td>
-            <td align="center" class="listtd" colspan="4"><b th:text="${group.yearCount}"></b></td>
+            <td align="center" class="listtd"><b th:text="${cont.ctryCount}"></b></td>
+            <td align="center" class="listtd"><b th:text="${cont.coinCount}"></b></td>
+            <td align="center" class="listtd" colspan="4"><b th:text="${cont.yearCount}"></b></td>
         </tr>
     </th:block>
 
@@ -62,7 +62,7 @@
         <th align="center" colspan="6">총</th>
     </tr>
     <tr>
-        <td align="center" class="listtd"><b th:text="${totalCntrs}"></b></td>
+        <td align="center" class="listtd"><b th:text="${totalCtrys}"></b></td>
         <td align="center" class="listtd"><b th:text="${totalCoins}"></b></td>
         <td align="center" class="listtd" colspan="4"><b th:text="${totalYears}"></b></td>
     </tr>

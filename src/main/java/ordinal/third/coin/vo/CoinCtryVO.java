@@ -5,9 +5,9 @@ import lombok.Data;
 import java.util.List;
 
 @Data
-public class CoinCntrVO {
-    private String cntrNo;
-    private String cntrName;
+public class CoinCtryVO {
+    private String ctryNo;
+    private String ctryName;
     private List<CoinVO> coins;
 
     public int getCoinCount() {

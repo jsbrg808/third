@@ -9,7 +9,7 @@
              , CODE_NAME AS codeName
              , CODE_ETC  AS codeEtc
           FROM CODE
-         WHERE CODE_DIV = 'GRP2'
+         WHERE CODE_DIV = 'CONT'
          ORDER BY CODE_DIV, CODE_NO
     </select>
 

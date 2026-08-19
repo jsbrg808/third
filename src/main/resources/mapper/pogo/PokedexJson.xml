@@ -37,22 +37,22 @@
 
     <insert id="upsertPokedex">
         INSERT INTO pokedex (
-            NO, NAME, DV, RANK_
+            no, name, dv, rank_
         ) VALUES (
             #{no}, #{name}, #{dv}, #{rankNo}
         )
         ON DUPLICATE KEY UPDATE
-            NAME = #{name},
-            DV = #{dv},
-            RANK_ = #{rankNo}
+            name = #{name},
+            dv = #{dv},
+            rank_ = #{rankNo}
     </insert>
 
     <update id="updatePokedexStep3_1">
         UPDATE pokedex
         SET 
-            BASE_NO = #{baseNo},
-            EVL = #{evl},
-            GNDR_RT = #{gndrRt}
-        WHERE NO = #{no}
+            base_no = #{baseNo},
+            evl = #{evl},
+            gndr_rt = #{gndrRt}
+        WHERE no = #{no}
     </update>
 </mapper>

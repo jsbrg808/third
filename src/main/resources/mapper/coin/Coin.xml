@@ -4,23 +4,22 @@
 <mapper namespace="ordinal.third.coin.mapper.CoinMapper">
 
     <select id="list" parameterType="CoinVO" resultType="CoinVO">
-        SELECT C.COIN_VOL            AS coinVol
-             , C.GRP2_NO             AS grp2No
-             , C.CNTR_NO             AS cntrNo
+        SELECT C.CONT_NO             AS contNo
+             , C.CTRY_NO             AS ctryNo
              , C.COIN_NO             AS coinNo
              , C.COIN_YEARS          AS coinYears
              , C.COIN_YEAR2S         AS coinYear2s
-             , CG.CODE_NAME          AS grp2Name
-             , CC.CODE_NAME          AS cntrName
+             , CONT.CODE_NAME        AS contName
+             , CTRY.CODE_NAME        AS ctryName
              , CN.CODE_NAME          AS coinName
              , CN.CODE_ETC           AS coinEtc
-             , COALESCE(CT.cnt, 0)   AS cntrCnt
+             , COALESCE(CT.cnt, 0)   AS ctryCnt
           FROM COIN C
-          LEFT JOIN CODE CG ON CG.CODE_DIV = 'GRP2' AND CG.CODE_NO = C.GRP2_NO
-          LEFT JOIN CODE CC ON CC.CODE_DIV = 'CNTR' AND CC.CODE_NO = C.CNTR_NO
+          LEFT JOIN CODE CONT ON CONT.CODE_DIV = 'CONT' AND CONT.CODE_NO = C.CONT_NO
+          LEFT JOIN CODE CTRY ON CTRY.CODE_DIV = 'CTRY' AND CTRY.CODE_NO = C.CTRY_NO
           LEFT JOIN CODE CN ON CN.CODE_DIV = 'COIN' AND CN.CODE_NO = C.COIN_NO
-          LEFT JOIN (SELECT CNTR_NO, COUNT(*) AS cnt FROM COIN GROUP BY CNTR_NO) CT ON CT.CNTR_NO = C.CNTR_NO
-         ORDER BY C.COIN_VOL, C.GRP2_NO, C.CNTR_NO, C.COIN_NO
+          LEFT JOIN (SELECT CTRY_NO, COUNT(*) AS cnt FROM COIN GROUP BY CTRY_NO) CT ON CT.CTRY_NO = C.CTRY_NO
+         ORDER BY C.CONT_NO, C.CTRY_NO, C.COIN_NO
     </select>
 
 </mapper>

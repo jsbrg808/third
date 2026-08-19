@@ -7,17 +7,16 @@ import java.util.List;
 
 @Data
 public class CoinVO {
-    private String coinVol;
-    private String grp2No;
-    private String cntrNo;
+    private String contNo;
+    private String ctryNo;
     private String coinNo;
     private String coinYears;
     private String coinYear2s;
-    private String grp2Name;
-    private String cntrName;
+    private String contName;
+    private String ctryName;
     private String coinName;
     private String coinEtc;
-    private String cntrCnt;
+    private String ctryCnt;
 
     public List<String[]> getCoinYearPairs() {
         String[] years = coinYears != null ? coinYears.split("\\|") : new String[0];

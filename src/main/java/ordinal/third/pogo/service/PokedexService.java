@@ -417,7 +417,7 @@ public class PokedexService {
             details.add(String.format("데이터 조회 성공: %d건", speciesList.size()));
 
             // Update database pokedex table for each species entry
-            details.add("pokedex 테이블에 base_no, evl, 성비(GNDR_RT) 컬럼 업데이트 진행 중...");
+            details.add("pokedex 테이블에 base_no, evl, 성비(gndr_rt) 컬럼 업데이트 진행 중...");
             int updatedCount = 0;
             for (PokemonSpeciesCsvVO vo : speciesList) {
                 if (vo.getId() == null) {

@@ -33,9 +33,9 @@
              , CONCAT(NO, '_', FORM_NO, '_', GNDR) AS imgAlt
           FROM ${tableName} P
          WHERE NO IN (
-                   SELECT NO
+                   SELECT no
                      FROM pokedex
-                    WHERE NAME LIKE CONCAT(#{vo.srchNm}, '%')
+                    WHERE name LIKE CONCAT(#{vo.srchNm}, '%')
                )
          ORDER BY SRL_NO DESC
     </select>
@@ -54,12 +54,12 @@
              , CONCAT(NO, '_', FORM_NO, '_', GNDR) AS imgAlt
           FROM ${tableName} P
          WHERE NO IN (
-                   SELECT NO
+                   SELECT no
                      FROM pokedex
-                    WHERE BASE_NO IN (
-                              SELECT BASE_NO
+                    WHERE base_no IN (
+                              SELECT base_no
                                 FROM pokedex
-                               WHERE NAME LIKE CONCAT(#{vo.srchNm}, '%')
+                               WHERE name LIKE CONCAT(#{vo.srchNm}, '%')
                           )
                )
          ORDER BY SRL_NO DESC
@@ -91,7 +91,7 @@
              , IFNULL(NULLIF(#{vo.alph}, ''), 0)
              , #{vo.gender}
              , #{vo.lvl}
-             , (SELECT NO FROM pokedex WHERE NAME = #{vo.name})
+             , (SELECT no FROM pokedex WHERE name = #{vo.name})
              , #{vo.iv}
         )
     </insert>
@@ -103,7 +103,7 @@
              , ALPH    = IFNULL(NULLIF(#{vo.alph}, ''), 0)
              , GNDR    = #{vo.gender}
              , LVL     = #{vo.lvl}
-             , NO      = (SELECT NO FROM pokedex WHERE NAME = #{vo.name})
+             , NO      = (SELECT no FROM pokedex WHERE name = #{vo.name})
              , IV      = #{vo.iv}
          WHERE SRL_NO = #{vo.srlNo}
     </update>
@@ -136,7 +136,7 @@
              , IFNULL(NULLIF(#{vo.alph}, ''), 0)
              , #{vo.gender}
              , #{vo.lvl}
-             , (SELECT NO FROM pokedex WHERE NAME = #{vo.name})
+             , (SELECT no FROM pokedex WHERE name = #{vo.name})
              , #{vo.iv}
         )
     </insert>

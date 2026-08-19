@@ -32,30 +32,30 @@ SELECT pk.rank_ AS rankNo
      , m6.nrml_dv AS nrmlDv6
      , m6.spcl_move AS spclMove6
      , m6.spcl_dv AS spclDv6
-     , fm.iv AS fmIv
-     , fm.gndr_lvl AS fmGndrLvl
-     , fm.nrml_move AS fmNrmlMove
-     , fm.spcl_move AS fmSpclMove
-     , fs.iv AS fsIv
-     , fs.gndr_lvl AS fsGndrLvl
-     , fs.nrml_move AS fsNrmlMove
-     , fs.spcl_move AS fsSpclMove
-     , sm.iv AS smIv
-     , sm.gndr_lvl AS smGndrLvl
-     , sm.nrml_move AS smNrmlMove
-     , sm.spcl_move AS smSpclMove
-     , ss.iv AS ssIv
-     , ss.gndr_lvl AS ssGndrLvl
-     , ss.nrml_move AS ssNrmlMove
-     , ss.spcl_move AS ssSpclMove
-     , tm.iv AS tmIv
-     , tm.gndr_lvl AS tmGndrLvl
-     , tm.nrml_move AS tmNrmlMove
-     , tm.spcl_move AS tmSpclMove
-     , ts.iv AS tsIv
-     , ts.gndr_lvl AS tsGndrLvl
-     , ts.nrml_move AS tsNrmlMove
-     , ts.spcl_move AS tsSpclMove
+     , fm.IV AS fmIv
+     , fm.GNDR_LVL AS fmGndrLvl
+     , fm.NRML_MOVE AS fmNrmlMove
+     , fm.SPCL_MOVE AS fmSpclMove
+     , fs.IV AS fsIv
+     , fs.GNDR_LVL AS fsGndrLvl
+     , fs.NRML_MOVE AS fsNrmlMove
+     , fs.SPCL_MOVE AS fsSpclMove
+     , sm.IV AS smIv
+     , sm.GNDR_LVL AS smGndrLvl
+     , sm.NRML_MOVE AS smNrmlMove
+     , sm.SPCL_MOVE AS smSpclMove
+     , ss.IV AS ssIv
+     , ss.GNDR_LVL AS ssGndrLvl
+     , ss.NRML_MOVE AS ssNrmlMove
+     , ss.SPCL_MOVE AS ssSpclMove
+     , tm.IV AS tmIv
+     , tm.GNDR_LVL AS tmGndrLvl
+     , tm.NRML_MOVE AS tmNrmlMove
+     , tm.SPCL_MOVE AS tmSpclMove
+     , ts.IV AS tsIv
+     , ts.GNDR_LVL AS tsGndrLvl
+     , ts.NRML_MOVE AS tsNrmlMove
+     , ts.SPCL_MOVE AS tsSpclMove
   FROM pokedex pk
   LEFT JOIN calcydex m1 ON m1.no = pk.no AND m1.move_set_no = 1
   LEFT JOIN calcydex m2 ON m2.no = pk.no AND m2.move_set_no = 2
@@ -63,18 +63,18 @@ SELECT pk.rank_ AS rankNo
   LEFT JOIN calcydex m4 ON m4.no = pk.no AND m4.move_set_no = 4
   LEFT JOIN calcydex m5 ON m5.no = pk.no AND m5.move_set_no = 5
   LEFT JOIN calcydex m6 ON m6.no = pk.no AND m6.move_set_no = 6
-  LEFT JOIN pogo_1y fm ON fm.no = pk.no AND fm.dv = 'FM'
-  LEFT JOIN pogo_1y fs ON fs.no = pk.no AND fs.dv = 'FS'
-  LEFT JOIN pogo_1y sm ON sm.no = pk.no AND sm.dv = 'SM'
-  LEFT JOIN pogo_1y ss ON ss.no = pk.no AND ss.dv = 'SS'
-  LEFT JOIN pogo_1y tm ON tm.no = pk.no AND tm.dv = 'TM'
-  LEFT JOIN pogo_1y ts ON ts.no = pk.no AND ts.dv = 'TS'
+  LEFT JOIN pogo_1y fm ON fm.NO = pk.no AND fm.DV = 'FM'
+  LEFT JOIN pogo_1y fs ON fs.NO = pk.no AND fs.DV = 'FS'
+  LEFT JOIN pogo_1y sm ON sm.NO = pk.no AND sm.DV = 'SM'
+  LEFT JOIN pogo_1y ss ON ss.NO = pk.no AND ss.DV = 'SS'
+  LEFT JOIN pogo_1y tm ON tm.NO = pk.no AND tm.DV = 'TM'
+  LEFT JOIN pogo_1y ts ON ts.NO = pk.no AND ts.DV = 'TS'
  WHERE pk.rank_ BETWEEN 1 AND 205
  ORDER BY pk.rank_
     </select>
 
     <insert id="upsertPokedex4Cell">
-INSERT INTO pogo_1y (no, dv, iv, gndr_lvl, nrml_move, spcl_move)
+INSERT INTO pogo_1y (NO, DV, IV, GNDR_LVL, NRML_MOVE, SPCL_MOVE)
 VALUES (
        #{no}
      , #{dv}
@@ -84,10 +84,10 @@ VALUES (
      , CASE WHEN #{field} = 'spcl_move' THEN NULLIF(#{value}, '') ELSE NULL END
 )
 ON DUPLICATE KEY UPDATE
-       iv        = CASE WHEN #{field} = 'iv' THEN #{ivValue} ELSE iv END
-     , gndr_lvl  = CASE WHEN #{field} = 'gndr_lvl' THEN NULLIF(#{value}, '') ELSE gndr_lvl END
-     , nrml_move = CASE WHEN #{field} = 'nrml_move' THEN NULLIF(#{value}, '') ELSE nrml_move END
-     , spcl_move = CASE WHEN #{field} = 'spcl_move' THEN NULLIF(#{value}, '') ELSE spcl_move END
+       IV        = CASE WHEN #{field} = 'iv' THEN #{ivValue} ELSE IV END
+     , GNDR_LVL  = CASE WHEN #{field} = 'gndr_lvl' THEN NULLIF(#{value}, '') ELSE GNDR_LVL END
+     , NRML_MOVE = CASE WHEN #{field} = 'nrml_move' THEN NULLIF(#{value}, '') ELSE NRML_MOVE END
+     , SPCL_MOVE = CASE WHEN #{field} = 'spcl_move' THEN NULLIF(#{value}, '') ELSE SPCL_MOVE END
     </insert>
 
 </mapper>
