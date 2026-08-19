@@ -33,6 +33,9 @@
         <label class="checkbox-item">
             <input type="checkbox" id="chkStep3_1" checked /> 스텝3.1
         </label>
+        <label class="checkbox-item">
+            <input type="checkbox" id="chkStep4" checked /> 스텝4
+        </label>
     </div>
     <span class="clear-btn" onclick="clearLogs()">로그 지우기</span>
 </div>
@@ -94,6 +97,13 @@
       startMsg: '스텝 3.1 (포켓몬 성비 정보 반영) 시작...',
       countKey: 'updatedCount',
       doneMsg:  (d) => `스텝 3.1 완료: pokedex 테이블 성비 업데이트 완료. (업데이트 건수: ${d.updatedCount}건)`
+    },
+    {
+      key:      'moveSets',
+      chkId:    'chkStep4',
+      startMsg: '스텝 4 (Move Sets 계산 및 적재) 시작...',
+      countKey: 'insertedCount',
+      doneMsg:  (d) => `스텝 4 완료: Move Sets 계산 및 적재 완료. (적재 건수: ${d.insertedCount || 0}건)`
     }
   ];
 

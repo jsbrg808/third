@@ -111,7 +111,6 @@ public class PogoController {
     @GetMapping("/pogo/1y")
     public String pogo1yPreview(Model model) throws Exception {
         model.addAttribute("preview", pogo1yExcelService.preview());
-        model.addAttribute("moveSetsEnabled", true);
         return "pogo/pogoExcelPreview";
     }
 

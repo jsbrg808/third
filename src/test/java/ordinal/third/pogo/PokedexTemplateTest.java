@@ -20,26 +20,27 @@ class PokedexTemplateTest {
         assertTrue(template.contains("key:      'step1_6'"));
         assertTrue(template.contains("id=\"chkStep3_1\""));
         assertTrue(template.contains("key:      'step3_1'"));
-        assertFalse(template.contains("chkStep4"));
+        assertTrue(template.contains("id=\"chkStep4\" checked"));
         assertFalse(template.contains("key:      'step4'"));
         assertFalse(template.contains("chkStep3_5"));
         assertFalse(template.contains("key:      'step3_5'"));
         assertTrue(template.indexOf("key:      'step1_5'") < template.indexOf("key:      'step1_6'"));
         assertTrue(template.indexOf("key:      'step1_6'") < template.indexOf("key:      'step2'"));
         assertTrue(template.indexOf("key:      'step3'") < template.indexOf("key:      'step3_1'"));
+        assertTrue(template.indexOf("key:      'step3_1'") < template.indexOf("key:      'moveSets'"));
         assertTrue(script.contains("update pokedex_json set dex_form_nr"));
     }
 
     @Test
-    void moveSetsButtonBelongsOnlyToThePogo1yPreview() throws IOException {
+    void moveSetsBelongsToPokedexAsStep4() throws IOException {
         String pokedex = readClasspathResource("templates/pogo/pokedex.html");
         String preview = readClasspathResource("templates/pogo/pogoExcelPreview.html");
 
-        assertFalse(pokedex.contains("chkMoveSets"));
-        assertFalse(pokedex.contains("key:      'moveSets'"));
-        assertTrue(preview.contains("id=\"btnMoveSets\""));
-        assertTrue(preview.contains("moveSetsEnabled == true"));
-        assertTrue(preview.contains("/pokedex/update?moveSets=true"));
+        assertTrue(pokedex.contains("id=\"chkStep4\" checked"));
+        assertTrue(pokedex.contains("key:      'moveSets'"));
+        assertFalse(preview.contains("id=\"btnMoveSets\""));
+        assertFalse(preview.contains("moveSetsEnabled == true"));
+        assertFalse(preview.contains("/pokedex/update?moveSets=true"));
     }
 
     @Test
