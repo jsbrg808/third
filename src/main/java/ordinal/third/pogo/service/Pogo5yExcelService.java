@@ -10,7 +10,7 @@ import lombok.RequiredArgsConstructor;
 import ordinal.third.pogo.mapper.Pogo5yMapper;
 import ordinal.third.pogo.vo.Pogo5yCellUpdate;
 import ordinal.third.pogo.vo.PogoExcelPreview;
-import ordinal.third.pogo.vo.Pogo5yVO;
+import ordinal.third.pogo.vo.Pogo5yRow;
 import org.apache.poi.ss.usermodel.BorderStyle;
 import org.apache.poi.ss.usermodel.Cell;
 import org.apache.poi.ss.usermodel.CellStyle;
@@ -93,15 +93,7 @@ public class Pogo5yExcelService {
             return PogoExcelPreviewBuilder.CellEditorResolver.NONE;
         }
 
-        String dv = switch (col) {
-            case 9, 10 -> "FM";
-            case 11, 12 -> "FS";
-            case 13, 14 -> "SM";
-            case 15, 16 -> "SS";
-            case 17, 18 -> "TM";
-            case 19, 20 -> "TS";
-            default -> null;
-        };
+        String dv = Pogo5yRow.Slot.fromColumn(col).name();
         String field = row % 2 == 0
             ? (col % 2 == 1 ? "iv" : "nrml_move")
             : (col % 2 == 1 ? "gndr_lvl" : "spcl_move");
@@ -130,7 +122,9 @@ public class Pogo5yExcelService {
     }
 
     private XSSFWorkbook buildWorkbook() throws IOException {
-        List<Pogo5yVO> list = pogo5yMapper.list();
+        List<Pogo5yRow> list = pogo5yMapper.list().stream()
+            .map(Pogo5yRow::from)
+            .toList();
         XSSFWorkbook wb = new XSSFWorkbook();
         Sheet sheet = setupSheet(wb);
         Styles styles = new Styles(wb);
@@ -163,55 +157,52 @@ public class Pogo5yExcelService {
         return sheet;
     }
 
-    private int fillDataRows(List<Pogo5yVO> list, Sheet sheet, Styles styles, SummaryStats summary) {
+    private int fillDataRows(List<Pogo5yRow> list, Sheet sheet, Styles styles, SummaryStats summary) {
         int rowNum = 0;
-        for (Pogo5yVO vo : list) {
+        for (Pogo5yRow row : list) {
             Row topRow = createFixedHeightRow(sheet, rowNum);
             Row bottomRow = createFixedHeightRow(sheet, rowNum + 1);
 
-            boolean gray = vo.getRankNo() != null && vo.getRankNo() % 2 == 0;
-            XSSFColor fontColor = fontColor(vo.getDv());
+            boolean gray = row.rankNo() != null && row.rankNo() % 2 == 0;
+            XSSFColor fontColor = fontColor(row.dv());
             for (int col = 0; col <= LAST_COL; col++) {
                 topRow.createCell(col).setCellStyle(styles.get(fontColor, baseBg(col, gray), false));
                 bottomRow.createCell(col).setCellStyle(styles.get(fontColor, baseBg(col, gray), false));
             }
 
             sheet.addMergedRegion(new CellRangeAddress(rowNum, rowNum + 1, 0, 0));
-            setCell(topRow, 0, vo.getRankNo());
-            setCell(topRow, 1, vo.getNo());
-            setCell(bottomRow, 1, vo.getDv());
-            setCell(topRow, 2, vo.getName());
+            setCell(topRow, 0, row.rankNo());
+            setCell(topRow, 1, row.no());
+            setCell(bottomRow, 1, row.dv());
+            setCell(topRow, 2, row.name());
 
-            for (int i = 1; i <= 6; i++) {
-                int col = 2 + i;
-                setMoveCell(topRow, col, nrmlMove(vo, i),
-                    styles.get(fontColor, baseBg(col, gray), isLost(nrmlDv(vo, i)), true));
-                setMoveCell(bottomRow, col, spclMove(vo, i),
-                    styles.get(fontColor, baseBg(col, gray), isLost(spclDv(vo, i)), true));
+            for (int i = 0; i < row.moveSets().size(); i++) {
+                int col = 3 + i;
+                Pogo5yRow.MoveSet moveSet = row.moveSets().get(i);
+                setMoveCell(topRow, col, moveSet.normalMove(),
+                    styles.get(fontColor, baseBg(col, gray), isLost(moveSet.normalDivision()), true));
+                setMoveCell(bottomRow, col, moveSet.specialMove(),
+                    styles.get(fontColor, baseBg(col, gray), isLost(moveSet.specialDivision()), true));
             }
-            fillPokedex4(topRow, bottomRow, styles, summary, fontColor, gray, vo, 9, vo.getFmIv(),
-                vo.getFmGndrLvl(), vo.getFmNrmlMove(), vo.getFmSpclMove());
-            fillPokedex4(topRow, bottomRow, styles, summary, fontColor, gray, vo, 11, vo.getFsIv(),
-                vo.getFsGndrLvl(), vo.getFsNrmlMove(), vo.getFsSpclMove());
-            fillPokedex4(topRow, bottomRow, styles, summary, fontColor, gray, vo, 13, vo.getSmIv(),
-                vo.getSmGndrLvl(), vo.getSmNrmlMove(), vo.getSmSpclMove());
-            fillPokedex4(topRow, bottomRow, styles, summary, fontColor, gray, vo, 15, vo.getSsIv(),
-                vo.getSsGndrLvl(), vo.getSsNrmlMove(), vo.getSsSpclMove());
-            fillPokedex4(topRow, bottomRow, styles, summary, fontColor, gray, vo, 17, vo.getTmIv(),
-                vo.getTmGndrLvl(), vo.getTmNrmlMove(), vo.getTmSpclMove());
-            fillPokedex4(topRow, bottomRow, styles, summary, fontColor, gray, vo, 19, vo.getTsIv(),
-                vo.getTsGndrLvl(), vo.getTsNrmlMove(), vo.getTsSpclMove());
+            for (Pogo5yRow.OwnedSlot ownedSlot : row.ownedSlots()) {
+                fillPokedex4(
+                    topRow, bottomRow, styles, summary, fontColor, gray, row, ownedSlot);
+            }
             rowNum += 2;
         }
         return rowNum;
     }
 
     private void fillPokedex4(Row topRow, Row bottomRow, Styles styles, SummaryStats summary,
-        XSSFColor fontColor, boolean gray, Pogo5yVO vo, int startCol, String iv, String gndrLvl,
-        String nrmlMove, String spclMove) {
-        XSSFColor ivBg = invalidIvLvl(iv, gndrLvl, startCol) ? PogoExcelConstants.ORANGE
+        XSSFColor fontColor, boolean gray, Pogo5yRow row, Pogo5yRow.OwnedSlot ownedSlot) {
+        int startCol = ownedSlot.slot().startColumn();
+        String iv = ownedSlot.iv();
+        String gndrLvl = ownedSlot.genderLevel();
+        String nrmlMove = ownedSlot.normalMove();
+        String spclMove = ownedSlot.specialMove();
+        XSSFColor ivBg = invalidIvLvl(iv, gndrLvl, ownedSlot.slot()) ? PogoExcelConstants.ORANGE
             : baseBg(startCol, gray);
-        XSSFColor moveBg = moveBg(vo, startCol, gray, iv, nrmlMove, spclMove);
+        XSSFColor moveBg = moveBg(row, startCol, gray, iv, nrmlMove, spclMove);
         summary.countContent(startCol, iv);
         summary.countContent(startCol, gndrLvl);
         summary.countContent(startCol + 1, nrmlMove);
@@ -355,19 +346,19 @@ public class Pogo5yExcelService {
         return null;
     }
 
-    private XSSFColor moveBg(Pogo5yVO vo, int startCol, boolean gray, String iv, String nrmlMove,
+    private XSSFColor moveBg(Pogo5yRow row, int startCol, boolean gray, String iv, String nrmlMove,
         String spclMove) {
         if (hasNumericValue(iv) && emptyPair(nrmlMove, spclMove)) {
             return PogoExcelConstants.ORANGE;
         }
-        if (!emptyPair(nrmlMove, spclMove) && !matchesPokedex3Moves(vo, nrmlMove, spclMove)) {
+        if (!emptyPair(nrmlMove, spclMove) && !row.matchesMoveSet(nrmlMove, spclMove)) {
             return PogoExcelConstants.YELLOW;
         }
         return baseBg(startCol + 1, gray);
     }
 
-    private boolean invalidIvLvl(String iv, String gndrLvl, int startCol) {
-        Integer expectedLvl = expectedLvl(iv, startCol);
+    private boolean invalidIvLvl(String iv, String gndrLvl, Pogo5yRow.Slot slot) {
+        Integer expectedLvl = expectedLvl(iv, slot);
         if (expectedLvl == null) {
             return false;
         }
@@ -377,13 +368,12 @@ public class Pogo5yExcelService {
         return !String.format("%02d", expectedLvl).equals(gndrLvl.substring(gndrLvl.length() - 2));
     }
 
-    private Integer expectedLvl(String iv, int startCol) {
+    private Integer expectedLvl(String iv, Pogo5yRow.Slot slot) {
         if ("100".equals(iv)) {
-            return switch (startCol) {
-                case 9 -> 40;
-                case 13 -> 37;
-                case 11, 15, 17, 19 -> 35;
-                default -> null;
+            return switch (slot) {
+                case FM -> 40;
+                case SM -> 37;
+                case FS, SS, TM, TS -> 35;
             };
         }
         if ("98".equals(iv) || "96".equals(iv)) {
@@ -421,23 +411,6 @@ public class Pogo5yExcelService {
         return value == null || value.isEmpty();
     }
 
-    private boolean matchesPokedex3Moves(Pogo5yVO vo, String nrmlMove, String spclMove) {
-        for (int i = 1; i <= 6; i++) {
-            if (same(nrmlMove, nrmlMove(vo, i)) && same(spclMove, spclMove(vo, i))) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    private boolean same(String left, String right) {
-        return normalize(left).equals(normalize(right));
-    }
-
-    private String normalize(String value) {
-        return value == null ? "" : value;
-    }
-
     private static class SummaryStats {
 
         private final int[] contentCounts = new int[LAST_COL + 1];
@@ -461,54 +434,6 @@ public class Pogo5yExcelService {
                 yellowCounts[col] += 2;
             }
         }
-    }
-
-    private String nrmlMove(Pogo5yVO vo, int moveSetNo) {
-        return switch (moveSetNo) {
-            case 1 -> vo.getNrmlMove1();
-            case 2 -> vo.getNrmlMove2();
-            case 3 -> vo.getNrmlMove3();
-            case 4 -> vo.getNrmlMove4();
-            case 5 -> vo.getNrmlMove5();
-            case 6 -> vo.getNrmlMove6();
-            default -> null;
-        };
-    }
-
-    private String nrmlDv(Pogo5yVO vo, int moveSetNo) {
-        return switch (moveSetNo) {
-            case 1 -> vo.getNrmlDv1();
-            case 2 -> vo.getNrmlDv2();
-            case 3 -> vo.getNrmlDv3();
-            case 4 -> vo.getNrmlDv4();
-            case 5 -> vo.getNrmlDv5();
-            case 6 -> vo.getNrmlDv6();
-            default -> null;
-        };
-    }
-
-    private String spclMove(Pogo5yVO vo, int moveSetNo) {
-        return switch (moveSetNo) {
-            case 1 -> vo.getSpclMove1();
-            case 2 -> vo.getSpclMove2();
-            case 3 -> vo.getSpclMove3();
-            case 4 -> vo.getSpclMove4();
-            case 5 -> vo.getSpclMove5();
-            case 6 -> vo.getSpclMove6();
-            default -> null;
-        };
-    }
-
-    private String spclDv(Pogo5yVO vo, int moveSetNo) {
-        return switch (moveSetNo) {
-            case 1 -> vo.getSpclDv1();
-            case 2 -> vo.getSpclDv2();
-            case 3 -> vo.getSpclDv3();
-            case 4 -> vo.getSpclDv4();
-            case 5 -> vo.getSpclDv5();
-            case 6 -> vo.getSpclDv6();
-            default -> null;
-        };
     }
 
     private static class Styles {

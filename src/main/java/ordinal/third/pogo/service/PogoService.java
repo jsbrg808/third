@@ -7,6 +7,7 @@ import ordinal.third.pogo.mapper.Pogo5deMapper;
 import ordinal.third.pogo.vo.Pogo5TableVO;
 import ordinal.third.pogo.vo.Pogo5deVO;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service
 @RequiredArgsConstructor
@@ -82,21 +83,19 @@ public class PogoService {
         pogo5TableMapper.update(tableName(tbl), vo);
     }
 
+    @Transactional
     public void deletePogo5Table(String tbl, Pogo5TableVO vo) {
-        pogo5TableMapper.delete(tableName(tbl), vo);
+        String resolvedTableName = tableName(tbl);
+        pogo5TableMapper.delete(resolvedTableName, vo);
+        pogo5TableMapper.updateDec(resolvedTableName, vo);
     }
 
-    public void updatePogo5TableDec(String tbl, Pogo5TableVO vo) {
-        pogo5TableMapper.updateDec(tableName(tbl), vo);
-    }
-
-    public void updatePogo5TableInc(String tbl, Pogo5TableVO vo) {
-        pogo5TableMapper.updateInc(tableName(tbl), vo);
-    }
-
+    @Transactional
     public void insertPogo5Table(String tbl, Pogo5TableVO vo) {
         parsePogo5TableVO(vo);
-        pogo5TableMapper.insert(tableName(tbl), vo);
+        String resolvedTableName = tableName(tbl);
+        pogo5TableMapper.updateInc(resolvedTableName, vo);
+        pogo5TableMapper.insert(resolvedTableName, vo);
     }
 
     public List<Pogo5deVO> selectPogo5deList() {

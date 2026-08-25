@@ -13,3 +13,7 @@ mybatis:
   type-aliases-package: ordinal.third.pogo.vo, ordinal.third.coin.vo, ordinal.third.code.vo
   configuration:
     map-underscore-to-camel-case: true
+
+pogo:
+  data:
+    directory: ${THIRD_DATA_DIR:${user.home}/.third/data}

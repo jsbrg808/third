@@ -9,7 +9,6 @@ import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.StandardCopyOption;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import lombok.RequiredArgsConstructor;
@@ -17,11 +16,15 @@ import ordinal.third.pogo.service.Pogo5pcExcelService;
 import ordinal.third.pogo.service.Pogo5yExcelService;
 import ordinal.third.pogo.service.PogoService;
 import ordinal.third.pogo.service.PokedexService;
+import ordinal.third.pogo.service.PokedexUpdateException;
 import ordinal.third.pogo.vo.Pogo5TableVO;
 import ordinal.third.pogo.vo.Pogo5yCellUpdate;
 import ordinal.third.pogo.vo.Pogo5deVO;
+import ordinal.third.pogo.vo.PokedexStepResult;
+import ordinal.third.pogo.vo.PokedexUpdateRequest;
+import ordinal.third.pogo.vo.PokedexUpdateResponse;
+import ordinal.third.pogo.vo.PokedexUpdateStep;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -29,6 +32,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.ResponseBody;
+import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.support.SessionStatus;
 
 @Controller
@@ -70,14 +74,12 @@ public class PogoController {
     @PostMapping("/pogo/{tbl:5[fst]}/delete")
     public String deletePogo5(@PathVariable String tbl, Pogo5TableVO vo, SessionStatus status) {
         pogoService.deletePogo5Table(tbl, vo);
-        pogoService.updatePogo5TableDec(tbl, vo);
         status.setComplete();
         return "redirect:/pogo/" + tbl + "#srlNo" + vo.getSrlNo();
     }
 
     @PostMapping("/pogo/{tbl:5[fst]}/insert")
     public String insertPogo5(@PathVariable String tbl, Pogo5TableVO vo, SessionStatus status) {
-        pogoService.updatePogo5TableInc(tbl, vo);
         pogoService.insertPogo5Table(tbl, vo);
         status.setComplete();
         return "redirect:/pogo/" + tbl + "#srlNo" + vo.getSrlNo();
@@ -140,118 +142,49 @@ public class PogoController {
 
     @PostMapping("/pokedex/update")
     @ResponseBody
-    public ResponseEntity<Map<String, Object>> updatePokedex(
-            @RequestParam(value = "step1", required = false) Boolean runStep1,
-            @RequestParam(value = "step1_5", required = false) Boolean runStep1_5,
-            @RequestParam(value = "step1_6", required = false) Boolean runStep1_6,
-            @RequestParam(value = "step2", required = false) Boolean runStep2,
-            @RequestParam(value = "step2_5", required = false) Boolean runStep2_5,
-            @RequestParam(value = "step3", required = false) Boolean runStep3,
-            @RequestParam(value = "step3_1", required = false) Boolean runStep3_1,
-            @RequestParam(value = "moveSets", required = false) Boolean runMoveSets) {
-        
-        boolean noStepSpecified = runStep1 == null && runStep1_5 == null && runStep1_6 == null
-                && runStep2 == null && runStep2_5 == null && runStep3 == null && runStep3_1 == null
-                && runMoveSets == null;
-        boolean doStep1 = noStepSpecified || Boolean.TRUE.equals(runStep1);
-        boolean doStep1_5 = noStepSpecified || Boolean.TRUE.equals(runStep1_5);
-        boolean doStep1_6 = noStepSpecified || Boolean.TRUE.equals(runStep1_6);
-        boolean doStep2 = noStepSpecified || Boolean.TRUE.equals(runStep2);
-        boolean doStep2_5 = noStepSpecified || Boolean.TRUE.equals(runStep2_5);
-        boolean doStep3 = noStepSpecified || Boolean.TRUE.equals(runStep3);
-        boolean doStep3_1 = noStepSpecified || Boolean.TRUE.equals(runStep3_1);
-        boolean doMoveSets = Boolean.TRUE.equals(runMoveSets);
-        
-        Map<String, Object> response = new HashMap<>();
-        
+    public ResponseEntity<PokedexUpdateResponse> updatePokedex(
+            @ModelAttribute PokedexUpdateRequest request) {
+        PokedexUpdateResponse response = new PokedexUpdateResponse();
         try {
-            if (doStep1) {
-                Map<String, Object> step1Res = pokedexService.downloadPokedexJson();
-                response.put("step1", step1Res);
-                if (Boolean.FALSE.equals(step1Res.get("ok"))) {
-                    response.put("ok", false);
-                    response.put("message", step1Res.get("message"));
+            for (PokedexUpdateStep step : PokedexUpdateStep.values()) {
+                if (!request.selects(step)) {
+                    continue;
+                }
+                PokedexStepResult result = runPokedexStep(step);
+                response.put(step, result);
+                if (!result.isOk()) {
+                    response.fail(result.getMessage());
                     return ResponseEntity.status(500).body(response);
                 }
             }
-            if (doStep1_5) {
-                Map<String, Object> step1_5Res = pokedexService.processPokedexStep1_5();
-                response.put("step1_5", step1_5Res);
-                if (Boolean.FALSE.equals(step1_5Res.get("ok"))) {
-                    response.put("ok", false);
-                    response.put("message", step1_5Res.get("message"));
-                    return ResponseEntity.status(500).body(response);
-                }
+
+            if (request.isUnspecified() && response.getStep1() != null) {
+                response.setStatus(response.getStep1().getStatus());
             }
-            if (doStep1_6) {
-                Map<String, Object> step1_6Res = pokedexService.processPokedexStep1_6();
-                response.put("step1_6", step1_6Res);
-                if (Boolean.FALSE.equals(step1_6Res.get("ok"))) {
-                    response.put("ok", false);
-                    response.put("message", step1_6Res.get("message"));
-                    return ResponseEntity.status(500).body(response);
-                }
-            }
-            if (doStep2) {
-                Map<String, Object> step2Res = pokedexService.processPokedexStep2();
-                response.put("step2", step2Res);
-                if (Boolean.FALSE.equals(step2Res.get("ok"))) {
-                    response.put("ok", false);
-                    response.put("message", step2Res.get("message"));
-                    return ResponseEntity.status(500).body(response);
-                }
-            }
-            if (doStep2_5) {
-                Map<String, Object> step2_5Res = pokedexService.processPokedexStep2_5();
-                response.put("step2_5", step2_5Res);
-                if (Boolean.FALSE.equals(step2_5Res.get("ok"))) {
-                    response.put("ok", false);
-                    response.put("message", step2_5Res.get("message"));
-                    return ResponseEntity.status(500).body(response);
-                }
-            }
-            if (doStep3) {
-                Map<String, Object> step3Res = pokedexService.importPokedexStep3();
-                response.put("step3", step3Res);
-                if (Boolean.FALSE.equals(step3Res.get("ok"))) {
-                    response.put("ok", false);
-                    response.put("message", step3Res.get("message"));
-                    return ResponseEntity.status(500).body(response);
-                }
-            }
-            if (doStep3_1) {
-                Map<String, Object> step3_1Res = pokedexService.processPokedexStep3_1();
-                response.put("step3_1", step3_1Res);
-                if (Boolean.FALSE.equals(step3_1Res.get("ok"))) {
-                    response.put("ok", false);
-                    response.put("message", step3_1Res.get("message"));
-                    return ResponseEntity.status(500).body(response);
-                }
-            }
-            if (doMoveSets) {
-                Map<String, Object> moveSetsRes = pokedexService.processCalcyDexMoveSets();
-                response.put("moveSets", moveSetsRes);
-                if (Boolean.FALSE.equals(moveSetsRes.get("ok"))) {
-                    response.put("ok", false);
-                    response.put("message", moveSetsRes.get("message"));
-                    return ResponseEntity.status(500).body(response);
-                }
-            }
-            
-            // For backward compatibility (so old UI still shows alert with 'LATEST' / 'UPDATED')
-            if (noStepSpecified) {
-                @SuppressWarnings("unchecked")
-                Map<String, Object> step1Res = (Map<String, Object>) response.get("step1");
-                if (step1Res != null) {
-                    response.put("status", step1Res.get("status"));
-                }
-            }
-            
-            response.put("ok", true);
+
+            response.succeed();
             return ResponseEntity.ok(response);
+        } catch (PokedexUpdateException e) {
+            response.put(e.getStep(), e.toStepResult());
+            response.fail(e.getMessage());
+            return ResponseEntity.status(500).body(response);
         } catch (Exception e) {
-            return ResponseEntity.status(500).body(Map.of("ok", false, "message", "오류 발생: " + e.getMessage()));
+            return ResponseEntity.status(500).body(
+                    PokedexUpdateResponse.failure("오류 발생: " + e.getMessage()));
         }
+    }
+
+    private PokedexStepResult runPokedexStep(PokedexUpdateStep step) throws Exception {
+        return switch (step) {
+            case STEP1 -> pokedexService.downloadPokedexJson();
+            case STEP1_5 -> pokedexService.processPokedexStep1_5();
+            case STEP1_6 -> pokedexService.processPokedexStep1_6();
+            case STEP2 -> pokedexService.processPokedexStep2();
+            case STEP2_5 -> pokedexService.processPokedexStep2_5();
+            case STEP3 -> pokedexService.importPokedexStep3();
+            case STEP3_1 -> pokedexService.processPokedexStep3_1();
+            case MOVE_SETS -> pokedexService.processCalcyDexMoveSets();
+        };
     }
 
 }

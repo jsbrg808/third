@@ -15,7 +15,9 @@ import java.util.stream.Stream;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.inOrder;
 import static org.mockito.Mockito.when;
+import org.mockito.InOrder;
 
 class PogoServiceTest {
 
@@ -106,6 +108,35 @@ class PogoServiceTest {
         List<Pogo5TableVO> actual = pogoService.selectPogo5TableList("5f", vo);
 
         assertSame(expected, actual);
+    }
+
+    @Test
+    void deleteCompactsFollowingRowsInOrder() {
+        Pogo5TableVO vo = new Pogo5TableVO();
+        vo.setSrlNo(3);
+
+        pogoService.deletePogo5Table("5f", vo);
+
+        InOrder inOrder = inOrder(pogo5TableMapper);
+        inOrder.verify(pogo5TableMapper).delete("POGO_5F", vo);
+        inOrder.verify(pogo5TableMapper).updateDec("POGO_5F", vo);
+    }
+
+    @Test
+    void insertShiftsFollowingRowsBeforeWritingNewRow() {
+        Pogo5TableVO vo = new Pogo5TableVO();
+        vo.setSrlNo(3);
+        vo.setAls("Xm40피카츄 98");
+
+        pogoService.insertPogo5Table("5s", vo);
+
+        InOrder inOrder = inOrder(pogo5TableMapper);
+        inOrder.verify(pogo5TableMapper).updateInc("POGO_5S", vo);
+        inOrder.verify(pogo5TableMapper).insert("POGO_5S", vo);
+        assertEquals("m", vo.getGender());
+        assertEquals("40", vo.getLvl());
+        assertEquals("피카츄", vo.getName());
+        assertEquals("98", vo.getIv());
     }
 
     static Stream<Arguments> tableNames() {
