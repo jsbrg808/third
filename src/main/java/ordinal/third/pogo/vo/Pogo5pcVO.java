@@ -13,6 +13,5 @@ public class Pogo5pcVO {
     private String pogo5sCat;
     private String pogo5tPow;
     private String pogo5tCat;
-    private String pogoMax;
     private int total;
 }

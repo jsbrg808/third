@@ -10,10 +10,10 @@ spring:
 
 mybatis:
   mapper-locations: classpath:mapper/**/*.xml
-  type-aliases-package: ordinal.third.pogo.vo, ordinal.third.coin.vo, ordinal.third.code.vo
+  type-aliases-package: ordinal.third.pogo.vo, ordinal.third.coin.vo
   configuration:
     map-underscore-to-camel-case: true
 
 pogo:
   data:
-    directory: ${THIRD_DATA_DIR:${user.home}/.third/data}
+    directory: ${THIRD_DATA_DIR:${user.home}/Documents/정진우/data}
