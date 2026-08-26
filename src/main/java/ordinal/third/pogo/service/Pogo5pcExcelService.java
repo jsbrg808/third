@@ -359,21 +359,18 @@ public class Pogo5pcExcelService {
     private List<LevelCount> buildLvlCounts(Map<String, Integer> map) {
         List<LevelCount> levelCounts = new ArrayList<>();
 
-        // ?그룹(특수 포켓몬): 레벨 내림차순
         map.entrySet().stream()
-            .filter(e -> e.getKey().startsWith("?") && e.getValue() > 0)
+            .filter(e -> e.getValue() > 0)
             .sorted(Comparator.comparingInt(
-                (Map.Entry<String, Integer> e) -> parseLevel(e.getKey().substring(1))).reversed())
-            .forEach(e -> levelCounts.add(
-                new LevelCount(e.getKey(), parseLevel(e.getKey().substring(1)), e.getValue())));
-
-        // 일반 그룹: 레벨 내림차순
-        map.entrySet().stream()
-            .filter(e -> !e.getKey().startsWith("?") && e.getValue() > 0)
-            .sorted(Comparator.comparingInt(
-                (Map.Entry<String, Integer> e) -> parseLevel(e.getKey())).reversed())
-            .forEach(e -> levelCounts.add(
-                new LevelCount(e.getKey(), parseLevel(e.getKey()), e.getValue())));
+                (Map.Entry<String, Integer> e) -> parseLevel(
+                    e.getKey().startsWith("?") ? e.getKey().substring(1) : e.getKey()))
+                .reversed()
+                .thenComparingInt(e -> e.getKey().startsWith("?") ? 0 : 1))
+            .forEach(e -> {
+                String key = e.getKey();
+                int level = parseLevel(key.startsWith("?") ? key.substring(1) : key);
+                levelCounts.add(new LevelCount(formatLevelLabel(key), level, e.getValue()));
+            });
 
         return levelCounts;
     }
@@ -384,6 +381,18 @@ public class Pogo5pcExcelService {
         } catch (NumberFormatException e) {
             return -1;
         }
+    }
+
+    private String formatLevelLabel(String value) {
+        int prefixLength = value.startsWith("?") ? 1 : 0;
+        String level = value.substring(prefixLength);
+        return level.length() == 1 && Character.isDigit(level.charAt(0))
+            ? value.substring(0, prefixLength) + "0" + level : value;
+    }
+
+    private String formatPowLabel(String value) {
+        return value.length() == 2 && Character.isDigit(value.charAt(1))
+            ? value.substring(0, 1) + "0" + value.substring(1) : value;
     }
 
     private int rowsNeeded(List<LevelCount> values, int colCount) {
@@ -407,7 +416,7 @@ public class Pogo5pcExcelService {
         String[] parts = value.split("\t", -1);
         for (int i = 0; i < parts.length && i < cnt.length; i++) {
             if (!parts[i].isEmpty()) {
-                row.getCell(startCol + i).setCellValue(parts[i]);
+                row.getCell(startCol + i).setCellValue(formatPowLabel(parts[i]));
                 cnt[i]++;
             }
         }
