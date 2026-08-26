@@ -40,20 +40,24 @@ class PokedexTemplateTest {
         assertTrue(pokedex.contains("key:      'moveSets'"));
         assertFalse(preview.contains("id=\"btnMoveSets\""));
         assertFalse(preview.contains("moveSetsEnabled == true"));
-        assertFalse(preview.contains("/pokedex/update?moveSets=true"));
+        assertFalse(preview.contains("/pogo/dex/update?moveSets=true"));
     }
 
     @Test
-    void pokedexLogsOnlyStartSummaryAndEndForEachStep() throws IOException {
+    void pokedexLogsUseConsistentProcessingDatabaseAndEndMessages() throws IOException {
         String template = readClasspathResource("templates/pogo/pokedex.html");
 
         assertFalse(template.contains("stepData.details.forEach"));
-        assertFalse(template.contains("appendLog(step.startMsg"));
-        assertFalse(template.contains("appendLog(step.doneMsg"));
         assertTrue(template.contains("appendLog(`${step.label} 시작`, 'info')"));
-        assertTrue(template.contains("appendLog(step.summaryMsg(stepData), 'info')"));
-        assertTrue(template.contains("appendLog(`${step.label} 종료`, 'success')"));
+        assertTrue(template.contains("step.logMessages(stepData).forEach(message => appendLog(message, 'info'))"));
+        assertTrue(template.contains("appendLog(`${step.label} 정상 종료`, 'success')"));
         assertTrue(template.contains("appendLog(`${step.label} 실패 종료`, 'error')"));
+        assertTrue(template.contains("원본 처리: pokedex.json"));
+        assertTrue(template.contains("원본 처리: pokemon_species.csv"));
+        assertTrue(template.contains("DB 반영: pokedex_json 테이블"));
+        assertTrue(template.contains("DB 반영: pokemon_species_csv 테이블"));
+        assertTrue(template.contains("pokedex 테이블 기본 정보 및 rank_"));
+        assertTrue(template.contains("pokedex 테이블 base_no·evl·gndr_rt"));
     }
 
     @Test
@@ -73,10 +77,11 @@ class PokedexTemplateTest {
 
         int pogo5de = layout.indexOf("href=\"/pogo/5de\"");
         int pogo5y = layout.indexOf("href=\"/pogo/5y\"");
-        int pokedex = layout.indexOf("href=\"/pokedex\"");
+        int pokedex = layout.indexOf("href=\"/pogo/dex\"");
         assertTrue(pogo5de >= 0);
         assertTrue(pogo5de < pogo5y);
         assertTrue(pogo5y < pokedex);
+        assertTrue(layout.contains(">포고 도감</a>"));
         assertTrue(layout.contains(">포고 5y</a>"));
         assertFalse(layout.contains("/pogo/1y"));
     }

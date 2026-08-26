@@ -135,12 +135,12 @@ public class PogoController {
         pogo5yExcelService.write(response.getOutputStream());
     }
 
-    @GetMapping("/pokedex")
+    @GetMapping("/pogo/dex")
     public String pokedexPage() {
         return "pogo/pokedex";
     }
 
-    @PostMapping("/pokedex/update")
+    @PostMapping("/pogo/dex/update")
     @ResponseBody
     public ResponseEntity<PokedexUpdateResponse> updatePokedex(
             @ModelAttribute PokedexUpdateRequest request) {

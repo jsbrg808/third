@@ -42,7 +42,7 @@
 
 <div class="preview-wrap">
     <div id="logConsole" class="log-console">
-        <div class="log-entry log-info"><span class="log-time">[대기]</span> 작업을 시작하려면 '시작' 버튼을 누르십시오.</div>
+        <div class="log-entry log-info"><span class="log-time">[대기]</span>작업을 시작하려면 '시작' 버튼을 누르십시오.</div>
     </div>
 </div>
 
@@ -52,53 +52,83 @@
       key:      'step1',
       chkId:    'chkStep1',
       label:    '스텝 1',
-      summaryMsg: (d) => d.status === 'LATEST'
-                    ? `작업 요약: pokedex.json 최신 상태, pokedex_json ${d.insertedCount || 0}건 유지`
-                    : `작업 요약: pokedex.json 갱신 및 pokedex_json ${d.insertedCount || 0}건 적재`
+      logMessages: (d) => [
+        d.status === 'LATEST'
+          ? '원본 처리: pokedex.json이 최신 상태이므로 기존 파일 사용'
+          : '원본 처리: pokedex.json 다운로드 완료',
+        `DB 반영: pokedex_json 테이블 기본형·지역 폼 ${formatCount(d.insertedCount)}건 교체 적재`
+      ]
     },
     {
       key:      'step1_5',
       chkId:    'chkStep1_5',
       label:    '스텝 1.5',
-      summaryMsg: (d) => `작업 요약: 암컷 이미지·스탯·Level 50 최대 CP ${d.updatedCount || 0}건 업데이트`
+      logMessages: (d) => [
+        '데이터 처리: 암컷 이미지·스탯·Level 50 최대 CP 계산 완료',
+        `DB 반영: pokedex_json 테이블 ${formatCount(d.updatedCount)}건 업데이트`
+      ]
     },
     {
       key:      'step1_6',
       chkId:    'chkStep1_6',
       label:    '스텝 1.6',
-      summaryMsg: () => '작업 요약: 스텝1.6.sql 실행 및 폼 번호 반영'
+      logMessages: () => [
+        '데이터 처리: 스텝1.6.sql을 사용한 폼 번호 계산 완료',
+        'DB 반영: pokedex_json 테이블 dex_form_nr 반영 완료'
+      ]
     },
     {
       key:      'step2',
       chkId:    'chkStep2',
       label:    '스텝 2',
-      summaryMsg: (d) => `작업 요약: pokemon_species.csv ${d.insertedCount || 0}건 적재`
+      logMessages: (d) => [
+        d.status === 'LATEST'
+          ? '원본 처리: pokemon_species.csv가 최신 상태이므로 기존 파일 사용'
+          : '원본 처리: pokemon_species.csv 다운로드 및 파싱 완료',
+        `DB 반영: pokemon_species_csv 테이블 ${formatCount(d.insertedCount)}건 교체 적재`
+      ]
     },
     {
       key:      'step2_5',
       chkId:    'chkStep2_5',
       label:    '스텝 2.5',
-      summaryMsg: (d) => `작업 요약: base_no 및 evl ${d.updatedCount || 0}건 업데이트`
+      logMessages: (d) => [
+        '데이터 처리: base_no 및 evl 계산 완료',
+        `DB 반영: pokemon_species_csv 테이블 ${formatCount(d.updatedCount)}건 업데이트`
+      ]
     },
     {
       key:      'step3',
       chkId:    'chkStep3',
       label:    '스텝 3',
-      summaryMsg: (d) => `작업 요약: pokedex 테이블 ${d.upsertedCount || 0}건 동기화`
+      logMessages: (d) => [
+        '데이터 처리: 기본형 포켓몬의 이름·분류·최대 CP 순위 계산 완료',
+        `DB 반영: pokedex 테이블 기본 정보 및 rank_ ${formatCount(d.upsertedCount)}건 Upsert`
+      ]
     },
     {
       key:      'step3_1',
       chkId:    'chkStep3_1',
       label:    '스텝 3.1',
-      summaryMsg: (d) => `작업 요약: pokedex 테이블 성비 ${d.updatedCount || 0}건 업데이트`
+      logMessages: (d) => [
+        '데이터 처리: 진화 기준 번호·진화 단계·성비 코드 계산 완료',
+        `DB 반영: pokedex 테이블 base_no·evl·gndr_rt ${formatCount(d.updatedCount)}건 업데이트`
+      ]
     },
     {
       key:      'moveSets',
       chkId:    'chkStep4',
       label:    '스텝 4',
-      summaryMsg: (d) => `작업 요약: Move Sets ${d.insertedCount || 0}건 적재`
+      logMessages: (d) => [
+        `데이터 처리: 상위 ${formatCount(d.pokemonCount)}마리의 Move Sets ${formatCount(d.combinationCount)}개 조합 계산 완료`,
+        `DB 반영: calcydex 테이블 ${formatCount(d.insertedCount)}건 교체 적재`
+      ]
     }
   ];
+
+  function formatCount(value) {
+    return Number(value || 0).toLocaleString('ko-KR');
+  }
 
   function formatTime(date) {
     const h = String(date.getHours()).padStart(2, '0');
@@ -128,14 +158,14 @@
   async function runStep(step) {
     appendLog(`${step.label} 시작`, 'info');
     try {
-      const res = await fetch(`/pokedex/update?${step.key}=true`, { method: 'POST' });
+      const res = await fetch(`/pogo/dex/update?${step.key}=true`, { method: 'POST' });
       const body = await res.json().catch(() => ({}));
       if (!res.ok) {
         throw new Error(body.message || '네트워크 혹은 서버 오류');
       }
       const stepData = body[step.key] || {};
-      appendLog(step.summaryMsg(stepData), 'info');
-      appendLog(`${step.label} 종료`, 'success');
+      step.logMessages(stepData).forEach(message => appendLog(message, 'info'));
+      appendLog(`${step.label} 정상 종료`, 'success');
     } catch (err) {
       appendLog(`오류: ${err.message}`, 'error');
       appendLog(`${step.label} 실패 종료`, 'error');

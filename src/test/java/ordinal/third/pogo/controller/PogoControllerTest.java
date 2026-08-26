@@ -68,7 +68,7 @@ class PogoControllerTest {
                         "SUCCESS", List.of("완료"), "updatedCount", 3));
         MockMvc mockMvc = MockMvcBuilders.standaloneSetup(controller).build();
 
-        mockMvc.perform(post("/pokedex/update").param("step2_5", "true"))
+        mockMvc.perform(post("/pogo/dex/update").param("step2_5", "true"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.ok").value(true))
                 .andExpect(jsonPath("$.step2_5.updatedCount").value(3))

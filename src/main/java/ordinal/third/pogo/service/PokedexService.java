@@ -288,6 +288,7 @@ public class PokedexService {
         List<String> details = new ArrayList<>();
         try {
             PokedexSourceClient.SourceFile source = pokedexSourceClient.refreshSpecies(details);
+            boolean downloadTriggered = source.updated();
             var localFile = source.file();
 
             // 2. CSV 파싱 및 DB 적재
@@ -310,7 +311,10 @@ public class PokedexService {
 
             details.add(String.format("최종 DB 적재 완료: 총 %d건", totalInserted));
             return PokedexStepResult.success(
-                    "SUCCESS", details, "insertedCount", totalInserted);
+                    downloadTriggered ? "UPDATED" : "LATEST",
+                    details,
+                    "insertedCount",
+                    totalInserted);
         } catch (Exception e) {
             details.add("예외 발생: " + e.getMessage());
             throw new PokedexUpdateException(PokedexUpdateStep.STEP2, details, e);
