@@ -42,6 +42,12 @@ public class CalcyDexPokemonClient {
         return pokemon.deepCopy();
     }
 
+    Map<Integer, JsonNode> fetchAllNormalForms() throws IOException {
+        Map<Integer, JsonNode> copy = new LinkedHashMap<>();
+        getNormalForms().forEach((no, pokemon) -> copy.put(no, pokemon.deepCopy()));
+        return copy;
+    }
+
     private Map<Integer, JsonNode> getNormalForms() throws IOException {
         Map<Integer, JsonNode> cached = normalForms;
         if (cached != null) {

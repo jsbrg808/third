@@ -4,6 +4,7 @@ import com.fasterxml.jackson.databind.JsonNode;
 import lombok.RequiredArgsConstructor;
 import ordinal.third.pogo.calcydex.service.CalcyDexMoveSetCalculator;
 import ordinal.third.pogo.calcydex.service.CalcyDexPokemonClient;
+import ordinal.third.pogo.calcydex.service.CalcyDexSourceClient;
 import ordinal.third.pogo.calcydex.mapper.CalcyDexMoveSetMapper;
 import ordinal.third.pogo.pokedex.mapper.PokedexJsonMapper;
 import ordinal.third.pogo.pokedex.mapper.PokemonSpeciesCsvMapper;
@@ -33,6 +34,7 @@ public class PokedexService {
     private final CalcyDexMoveSetMapper calcyDexMoveSetMapper;
     private final CalcyDexMoveSetCalculator calcyDexMoveSetCalculator;
     private final CalcyDexPokemonClient calcyDexPokemonClient;
+    private final CalcyDexSourceClient calcyDexSourceClient;
     private final PokedexJsonParser pokedexJsonParser;
     private final PokemonSpeciesCsvParser pokemonSpeciesCsvParser;
     private final PokedexDataProcessor pokedexDataProcessor;
@@ -244,6 +246,7 @@ public class PokedexService {
         lock.lock();
         List<String> details = new ArrayList<>();
         try {
+            calcyDexSourceClient.refresh(details);
             calcyDexPokemonClient.refresh();
             details.add("pokedex 테이블에서 rank_ 1~205 대상 조회 중...");
             List<Integer> targetNos = calcyDexMoveSetMapper.selectTopRankedPokedexNos();

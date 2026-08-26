@@ -17,6 +17,7 @@ import javax.sql.DataSource;
 import java.util.List;
 import ordinal.third.pogo.calcydex.service.CalcyDexMoveSetCalculator;
 import ordinal.third.pogo.calcydex.service.CalcyDexPokemonClient;
+import ordinal.third.pogo.calcydex.service.CalcyDexSourceClient;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -34,6 +35,7 @@ class PokedexServiceTransactionTest {
     private PokemonSpeciesCsvMapper speciesMapper;
     private CalcyDexMoveSetMapper moveSetMapper;
     private CalcyDexPokemonClient pokemonClient;
+    private CalcyDexSourceClient sourceClient;
     private PokedexImportStore importStore;
     private PlatformTransactionManager transactionManager;
     private TransactionStatus transactionStatus;
@@ -44,6 +46,7 @@ class PokedexServiceTransactionTest {
         speciesMapper = mock(PokemonSpeciesCsvMapper.class);
         moveSetMapper = mock(CalcyDexMoveSetMapper.class);
         pokemonClient = mock(CalcyDexPokemonClient.class);
+        sourceClient = mock(CalcyDexSourceClient.class);
         importStore = mock(PokedexImportStore.class);
         transactionManager = mock(PlatformTransactionManager.class);
         transactionStatus = mock(TransactionStatus.class);
@@ -55,6 +58,7 @@ class PokedexServiceTransactionTest {
                 moveSetMapper,
                 mock(CalcyDexMoveSetCalculator.class),
                 pokemonClient,
+                sourceClient,
                 mock(PokedexJsonParser.class),
                 mock(PokemonSpeciesCsvParser.class),
                 mock(PokedexDataProcessor.class),
@@ -110,6 +114,7 @@ class PokedexServiceTransactionTest {
                 IllegalStateException.class,
                 () -> service.processCalcyDexMoveSets());
 
+        verify(sourceClient).refresh(anyList());
         verify(pokemonClient).refresh();
         verifyNoInteractions(importStore);
         verifyNoInteractions(transactionManager);
