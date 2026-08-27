@@ -35,7 +35,7 @@ class PokedexTemplateTest {
     @Test
     void runtimeFormNumberScriptIsPackaged() throws IOException {
         String script = readClasspathResource(
-            "sql/runtime/pokedex_form_number_update.sql");
+                "sql/runtime/스텝1.6.sql");
 
         assertTrue(script.contains("update pokedex_json set dex_form_nr"));
     }

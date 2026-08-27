@@ -44,7 +44,7 @@ public class PokedexService {
     private final ReentrantLock lock = new ReentrantLock();
 
     private static final String FORM_NUMBER_SCRIPT_PATH =
-        "sql/runtime/pokedex_form_number_update.sql";
+        "sql/runtime/스텝1.6.sql";
 
     public PokedexStepResult downloadPokedexJson() {
         lock.lock();

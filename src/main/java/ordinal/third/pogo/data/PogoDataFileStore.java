@@ -1,22 +1,17 @@
 package ordinal.third.pogo.data;
 
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Component;
+
 import java.io.IOException;
-import java.io.InputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import lombok.RequiredArgsConstructor;
-import org.springframework.core.io.Resource;
-import org.springframework.core.io.ResourceLoader;
-import org.springframework.stereotype.Component;
 
 @Component
 @RequiredArgsConstructor
 public class PogoDataFileStore {
 
-    private static final String CLASSPATH_ROOT = "classpath:data/";
-
     private final PogoDataProperties properties;
-    private final ResourceLoader resourceLoader;
 
     public Path prepare(String relativePath) throws IOException {
         Path relative = safeRelativePath(relativePath);
@@ -29,15 +24,6 @@ public class PogoDataFileStore {
         Path legacy = properties.resolve(relative.getFileName());
         if (!legacy.equals(target) && Files.exists(legacy)) {
             Files.copy(legacy, target);
-            return target;
-        }
-
-        Resource seed = resourceLoader.getResource(
-            CLASSPATH_ROOT + relative.toString().replace('\\', '/'));
-        if (seed.exists()) {
-            try (InputStream input = seed.getInputStream()) {
-                Files.copy(input, target);
-            }
         }
         return target;
     }

@@ -1,21 +1,44 @@
-# 기본 데이터 리소스 구성
+# 외부 데이터 구성
 
-- `pokedex`: 도감 JSON 및 종 정보 CSV의 초기 사본이다.
-- `calcydex`: 기술 조합 계산에 사용하는 CalcyDex 일반 폼 데이터의 초기 사본이다.
+Pokédex와 CalcyDex의 실제 데이터 파일은 소스 및 JAR에 포함하지 않는다.
+애플리케이션은 `pogo.data.directory` 아래의 외부 파일만 사용한다.
 
-두 데이터는 모두 가변 데이터로 취급한다. 애플리케이션은 최초 사용 시 위 리소스를
-`pogo.data.directory` 아래의 `pokedex`, `calcydex` 디렉터리에 복사하고 이후에는 외부 파일을 읽는다.
-기본 경로는 `%USERPROFILE%/Documents/정진우/data`이며, JAR 내부 리소스는 외부 파일이 없을 때만 초기값으로 사용한다.
+기본 경로는 `%USERPROFILE%/Documents/정진우/data`이며 다음과 같이 구성된다.
 
-이전 버전이 루트에 저장한 `pokedex.json`, `pokemon_species.csv`는 새 `pokedex` 디렉터리로 복사한다.
+```text
+data/
+├─ pokedex/
+│  ├─ pokedex.json
+│  ├─ pokedex.json.http.properties
+│  ├─ pokemon_species.csv
+│  └─ pokemon_species.csv.http.properties
+└─ calcydex/
+   ├─ normal-forms-00.tsv ... normal-forms-10.tsv
+   └─ source-calcy.properties
+```
 
-## CalcyDex 데이터 출처와 갱신
+이전 버전이 데이터 루트에 저장한 `pokedex.json`, `pokemon_species.csv`는 각 파일이 새 경로에
+없을 때 `pokedex` 디렉터리로 복사한다.
 
-CalcyDex TSV의 원본은 [Pokemon GO API](https://pokemon-go-api.github.io/pokemon-go-api/)의
-`api/pokedex.json`이다. 이 API는 Pokémon GO GameMaster를 바탕으로 스탯, 타입, PvE 기술과
-한국어 기술명을 제공한다.
+## Pokédex 갱신
 
-기술 조합 갱신 단계에서는 먼저 `api/hashes.json`의 `pokedex.json` SHA-512 값을
-`calcydex/source-pokedex.sha512`와 비교한다. 값이 같으면 다운로드를 생략하고, 다를 때만
-최신 JSON을 내려받아 TSV에 병합한다. 기존 계산 결과의 호환성을 위해 이미 존재하는 기술의
-일반·레거시·엘리트 구분, 기술 식별자와 `damageWindowStartMs`는 유지한다.
+- `pokedex.json`: `https://pokemon-go-api.github.io/pokemon-go-api/api/pokedex.json`
+- `pokemon_species.csv`: `https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/pokemon_species.csv`
+
+로컬 파일과 함께 저장한 `ETag`, `Last-Modified`로 조건부 GET을 수행한다. 원격 응답이
+`304 Not Modified`이면 로컬 파일을 그대로 사용하고, 변경됐거나 로컬 파일이 없으면 다운로드한다.
+원격 연결에 실패했을 때 유효한 로컬 파일이 있으면 이를 사용하고, 로컬 파일도 없으면 실패한다.
+
+## CalcyDex 갱신
+
+CalcyDex TSV는 Calcy IV Android 배포 패키지에 포함된
+`assets/gamestats/gamestats.db`에서 생성한다. 최신 XAPK 확인 주소는 다음과 같다.
+
+`https://d.apkpure.net/b/XAPK/tesmath.calcy?version=latest`
+
+릴리스 식별자가 `calcydex/source-calcy.properties`와 같고 TSV 11개가 모두 존재할 때만
+다운로드를 생략한다. 릴리스가 변경됐거나 TSV가 하나라도 없으면 XAPK를 다운로드하고,
+내부의 `tesmath.calcy.apk`에서 `gamestats.db`를 추출해 TSV 전체를 다시 생성한다.
+
+TSV 생성에는 `BaseMonsters.educatedFormId`가 지정한 일반 폼과 `Monsters`, `Moves`,
+`MonsterMoves`, `MonsterLegacyMoves`, `MonsterEliteTmMoves` 테이블을 사용한다.
