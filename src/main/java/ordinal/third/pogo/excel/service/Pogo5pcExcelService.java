@@ -318,11 +318,11 @@ public class Pogo5pcExcelService {
 
         map.entrySet().stream()
             .filter(e -> e.getValue() > 0)
-            .sorted(Comparator.comparingInt(
-                (Map.Entry<String, Integer> e) -> parseLevel(
-                    e.getKey().startsWith("?") ? e.getKey().substring(1) : e.getKey()))
-                .reversed()
-                .thenComparingInt(e -> e.getKey().startsWith("?") ? 0 : 1))
+            .sorted(Comparator.comparingInt((Map.Entry<String, Integer> e) -> e.getKey().startsWith("?") ? 0 : 1)
+                .thenComparing(
+                    Comparator.comparingInt((Map.Entry<String, Integer> e) -> parseLevel(e.getKey().startsWith("?") ? e.getKey().substring(1) : e.getKey())).reversed()
+                )
+            )
             .forEach(e -> {
                 String key = e.getKey();
                 int level = parseLevel(key.startsWith("?") ? key.substring(1) : key);

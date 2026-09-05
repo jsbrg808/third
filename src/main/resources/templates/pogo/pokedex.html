@@ -3,14 +3,14 @@
       th:replace="~{layout :: layout('도감', ~{::body})}">
 <head>
 <meta charset="utf-8" />
-<title>도감</title>
+<title>포고 도감</title>
 </head>
 <body>
 <link rel="stylesheet" th:href="@{/css/toolbar.css}" />
 <link rel="stylesheet" th:href="@{/css/pokedex.css}" />
 
 <div class="toolbar">
-    <a id="btnStart" class="download" onclick="startUpdate()">시작</a>
+    <a id="btnStart" class="download" onclick="startUpdate()">도감 업데이트</a>
     <div class="checkbox-group">
         <label class="checkbox-item">
             <input type="checkbox" id="chkStep1" checked /> 스텝1
@@ -42,7 +42,7 @@
 
 <div class="preview-wrap">
     <div id="logConsole" class="log-console">
-        <div class="log-entry log-info"><span class="log-time">[대기]</span>작업을 시작하려면 '시작' 버튼을 누르십시오.</div>
+<!--        <div class="log-entry log-info"><span class="log-time">[대기]</span>작업을 시작하려면 '시작' 버튼을 누르십시오.</div>-->
     </div>
 </div>
 
