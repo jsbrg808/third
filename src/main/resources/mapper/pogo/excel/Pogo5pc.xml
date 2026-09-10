@@ -9,6 +9,7 @@
         OR (f.iv IN (93, 91) AND f.lvl &lt;&gt; 30)
         OR (f.iv IN (89, 87) AND f.lvl &lt;&gt; 25)
         OR (f.iv IN (84, 82) AND f.lvl &lt;&gt; 20)
+        OR f.lvl &lt; 20
     </sql>
 
     <select id="list" resultType="Pogo5pcVO">

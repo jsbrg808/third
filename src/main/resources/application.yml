@@ -16,4 +16,5 @@ mybatis:
 
 pogo:
   data:
-    directory: ${THIRD_DATA_DIR:${user.home}/Documents/정진우/data}
+#    directory: ${THIRD_DATA_DIR:${user.home}/Documents/정진우/data}
+    directory: ${THIRD_DATA_DIR:src/main/resources/data}
