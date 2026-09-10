@@ -187,9 +187,9 @@ public class PokedexService {
             details.add("pokemon_species_csv 테이블에서 데이터 조회 중...");
             List<PokemonSpeciesCsvVO> speciesList = pokemonSpeciesCsvMapper.selectAll();
             if (speciesList == null || speciesList.isEmpty()) {
-                details.add("오류: pokemon_species_csv 테이블에 데이터가 없습니다. 스텝 2를 먼저 진행해 주세요.");
+                details.add("오류: pokemon_species_csv 테이블에 데이터가 없습니다. 스텝2를 먼저 진행해 주세요.");
                 return PokedexStepResult.failure(
-                        "데이터가 존재하지 않습니다. 스텝 2를 먼저 실행해 주세요.", details);
+                        "데이터가 존재하지 않습니다. 스텝2를 먼저 실행해 주세요.", details);
             }
             details.add(String.format("데이터 조회 성공: %d건", speciesList.size()));
 
@@ -201,10 +201,10 @@ public class PokedexService {
                     throw new IllegalStateException("pokemon_species_csv 테이블의 데이터에 ID가 누락되었습니다.");
                 }
                 if (vo.getBaseNo() == null) {
-                    throw new IllegalStateException("포켓몬 ID " + vo.getId() + "의 base_no 데이터가 누락되었습니다. 스텝 2.5를 먼저 실행해 주세요.");
+                    throw new IllegalStateException("포켓몬 ID " + vo.getId() + "의 base_no 데이터가 누락되었습니다. 스텝2.5를 먼저 실행해 주세요.");
                 }
                 if (vo.getEvl() == null) {
-                    throw new IllegalStateException("포켓몬 ID " + vo.getId() + "의 evl 데이터가 누락되었습니다. 스텝 2.5를 먼저 실행해 주세요.");
+                    throw new IllegalStateException("포켓몬 ID " + vo.getId() + "의 evl 데이터가 누락되었습니다. 스텝2.5를 먼저 실행해 주세요.");
                 }
                 if (vo.getGenderRate() == null) {
                     throw new IllegalStateException("포켓몬 ID " + vo.getId() + "의 gender_rate 데이터가 누락되었습니다.");
@@ -246,7 +246,7 @@ public class PokedexService {
         lock.lock();
         List<String> details = new ArrayList<>();
         try {
-            calcyDexSourceClient.refresh(details);
+            boolean downloadTriggered = calcyDexSourceClient.refresh(details);
             calcyDexPokemonClient.refresh();
             details.add("pokedex 테이블에서 rank_ 1~205 대상 조회 중...");
             List<Integer> targetNos = calcyDexMoveSetMapper.selectTopRankedPokedexNos();
@@ -279,7 +279,7 @@ public class PokedexService {
             details.add(String.format("calcydex 적재 완료: 총 %d건", insertedCount));
 
             return PokedexStepResult.success(
-                    "SUCCESS",
+                    downloadTriggered ? "UPDATED" : "LATEST",
                     details,
                     Map.of(
                             "pokemonCount", targetNos.size(),
@@ -345,7 +345,7 @@ public class PokedexService {
             List<PokemonSpeciesCsvVO> speciesList = pokemonSpeciesCsvMapper.selectAll();
             if (speciesList == null || speciesList.isEmpty()) {
                 throw new IllegalStateException(
-                        "pokemon_species_csv 테이블에 데이터가 없습니다. 스텝 2를 먼저 진행해 주세요.");
+                        "pokemon_species_csv 테이블에 데이터가 없습니다. 스텝2를 먼저 진행해 주세요.");
             }
 
             pokedexDataProcessor.calculateEvolutionInfo(speciesList);

@@ -53,16 +53,16 @@ class Pogo5pcExcelServiceTest {
             new ByteArrayInputStream(output.toByteArray()))) {
             Sheet sheet = workbook.getSheetAt(0);
             assertEquals("?40", sheet.getRow(7).getCell(4).getStringCellValue());
-            assertEquals("40", sheet.getRow(7).getCell(14).getStringCellValue());
-            assertEquals("?30", sheet.getRow(7).getCell(15).getStringCellValue());
-            assertEquals("30", sheet.getRow(7).getCell(16).getStringCellValue());
-            assertEquals("?20", sheet.getRow(9).getCell(4).getStringCellValue());
+            assertEquals("?30", sheet.getRow(7).getCell(14).getStringCellValue());
+            assertEquals("?20", sheet.getRow(7).getCell(15).getStringCellValue());
+            assertEquals("40", sheet.getRow(7).getCell(16).getStringCellValue());
+            assertEquals("30", sheet.getRow(9).getCell(4).getStringCellValue());
             assertEquals(1, (int) sheet.getRow(10).getCell(4).getNumericCellValue());
         }
     }
 
     @Test
-    void summaryLevelCountsAreSortedByLevelThenType() throws Exception {
+    void summaryLevelCountsAreSortedByTypeThenLevel() throws Exception {
         Pogo5pcMapper mapper = mock(Pogo5pcMapper.class);
         when(mapper.list()).thenReturn(List.of(
             pokemon("special-30", "M", "m30"),
@@ -81,8 +81,8 @@ class Pogo5pcExcelServiceTest {
             Row countRow = sheet.getRow(7);
 
             assertEquals("?40", labelRow.getCell(4).getStringCellValue());
-            assertEquals("40", labelRow.getCell(14).getStringCellValue());
-            assertEquals("?30", labelRow.getCell(15).getStringCellValue());
+            assertEquals("?30", labelRow.getCell(14).getStringCellValue());
+            assertEquals("40", labelRow.getCell(15).getStringCellValue());
             assertEquals("30", labelRow.getCell(16).getStringCellValue());
             assertEquals(1, (int) countRow.getCell(4).getNumericCellValue());
             assertEquals(1, (int) countRow.getCell(14).getNumericCellValue());

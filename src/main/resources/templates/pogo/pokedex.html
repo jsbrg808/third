@@ -51,77 +51,81 @@
     {
       key:      'step1',
       chkId:    'chkStep1',
-      label:    '스텝 1',
+      label:    '스텝1',
       logMessages: (d) => [
         d.status === 'LATEST'
-          ? '원본 처리: pokedex.json이 최신 상태이므로 기존 파일 사용'
-          : '원본 처리: pokedex.json 다운로드 완료',
-        `DB 반영: pokedex_json 테이블 기본형·지역 폼 ${formatCount(d.insertedCount)}건 교체 적재`
+          ? '원본 처리: pokedex.json 최신 상태 확인, 기존 파일 재사용'
+          : '원본 처리: pokedex.json 신규 다운로드 완료',
+        '데이터 처리: 기본형·지역 폼 파싱 및 암컷 이미지(image_g2) 매핑 완료',
+        `결과: pokedex_json 테이블 전체 교체 적재 (${formatCount(d.insertedCount)}건)`
       ]
     },
     {
       key:      'step1_5',
       chkId:    'chkStep1_5',
-      label:    '스텝 1.5',
+      label:    '스텝1.5',
       logMessages: (d) => [
-        '데이터 처리: 암컷 이미지·스탯·Level 50 최대 CP 계산 완료',
-        `DB 반영: pokedex_json 테이블 ${formatCount(d.updatedCount)}건 업데이트`
+        '데이터 처리: 지가르데(Zygarde) 10% 폼 스탯 보정 및 Level 50 최대 CP 계산 완료',
+        `결과: pokedex_json 테이블 evolution·max_cp 컬럼 ${formatCount(d.updatedCount)}건 업데이트`
       ]
     },
     {
       key:      'step1_6',
       chkId:    'chkStep1_6',
-      label:    '스텝 1.6',
+      label:    '스텝1.6',
       logMessages: () => [
-        '데이터 처리: 스텝1.6.sql을 사용한 폼 번호 계산 완료',
-        'DB 반영: pokedex_json 테이블 dex_form_nr 반영 완료'
+        '데이터 처리: 스텝1.6.sql 실행하여 폼 번호(dex_form_nr) 계산 완료',
+        '결과: pokedex_json 테이블 dex_form_nr 컬럼 반영 완료'
       ]
     },
     {
       key:      'step2',
       chkId:    'chkStep2',
-      label:    '스텝 2',
+      label:    '스텝2',
       logMessages: (d) => [
         d.status === 'LATEST'
-          ? '원본 처리: pokemon_species.csv가 최신 상태이므로 기존 파일 사용'
-          : '원본 처리: pokemon_species.csv 다운로드 및 파싱 완료',
-        `DB 반영: pokemon_species_csv 테이블 ${formatCount(d.insertedCount)}건 교체 적재`
+          ? '원본 처리: pokemon_species.csv 최신 상태 확인, 기존 파일 재사용'
+          : '원본 처리: pokemon_species.csv 신규 다운로드 및 파싱 완료',
+        `결과: pokemon_species_csv 테이블 전체 교체 적재 (${formatCount(d.insertedCount)}건)`
       ]
     },
     {
       key:      'step2_5',
       chkId:    'chkStep2_5',
-      label:    '스텝 2.5',
+      label:    '스텝2.5',
       logMessages: (d) => [
-        '데이터 처리: base_no 및 evl 계산 완료',
-        `DB 반영: pokemon_species_csv 테이블 ${formatCount(d.updatedCount)}건 업데이트`
+        '데이터 처리: ID 809/916 예외 데이터 보정 후 base_no·evl(진화 단계) 계산 완료',
+        `결과: pokemon_species_csv 테이블 base_no·evl 컬럼 ${formatCount(d.updatedCount)}건 업데이트`
       ]
     },
     {
       key:      'step3',
       chkId:    'chkStep3',
-      label:    '스텝 3',
+      label:    '스텝3',
       logMessages: (d) => [
-        '데이터 처리: 기본형 포켓몬의 이름·분류·최대 CP 순위 계산 완료',
-        `DB 반영: pokedex 테이블 기본 정보 및 rank_ ${formatCount(d.upsertedCount)}건 Upsert`
+        '데이터 처리: 기본형 포켓몬 필터링 후 최대 CP·도감번호 기준 정렬, 랭킹(rank_) 부여 완료',
+        `결과: pokedex 테이블 이름·분류·rank_ ${formatCount(d.upsertedCount)}건 Upsert`
       ]
     },
     {
       key:      'step3_1',
       chkId:    'chkStep3_1',
-      label:    '스텝 3.1',
+      label:    '스텝3.1',
       logMessages: (d) => [
-        '데이터 처리: 진화 기준 번호·진화 단계·성비 코드 계산 완료',
-        `DB 반영: pokedex 테이블 base_no·evl·gndr_rt ${formatCount(d.updatedCount)}건 업데이트`
+        '데이터 처리: base_no·evl·성비(gndr_rt) 매핑 완료',
+        `결과: pokedex 테이블 base_no·evl·gndr_rt 컬럼 ${formatCount(d.updatedCount)}건 업데이트`
       ]
     },
     {
       key:      'moveSets',
       chkId:    'chkStep4',
-      label:    '스텝 4',
+      label:    '스텝4',
       logMessages: (d) => [
-        `데이터 처리: 상위 ${formatCount(d.pokemonCount)}마리의 Move Sets ${formatCount(d.combinationCount)}개 조합 계산 완료`,
-        `DB 반영: calcydex 테이블 ${formatCount(d.insertedCount)}건 교체 적재`
+        d.status === 'LATEST'
+          ? '원본 처리: CalcyDex(Calcy IV) 최신 상태 확인, 기존 데이터 재사용'
+          : '원본 처리: CalcyDex(Calcy IV) 신규 릴리스 다운로드 및 갱신 완료',
+        `데이터 처리: 상위 랭킹(rank 1~205) ${formatCount(d.pokemonCount)}마리 대상 무브셋 ${formatCount(d.combinationCount)}개 조합 계산 완료`,
+        `결과: calcydex 테이블 전체 교체 적재 (${formatCount(d.insertedCount)}건)`
       ]
     }
   ];
