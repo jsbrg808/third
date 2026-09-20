@@ -335,9 +335,7 @@ public class PokedexService {
         lock.lock();
         List<String> details = new ArrayList<>();
         try {
-            // 0. Update ID 809's evolution_chain_id and ID 916's gender_rate
-            details.add("ID 809의 evolution_chain_id를 ID 808의 값으로 업데이트 중...");
-            pokemonSpeciesCsvMapper.updateEvolutionChainIdFor809();
+            // 0. Update ID 916's gender_rate
             details.add("ID 916의 gender_rate를 ID 915의 값으로 업데이트 중...");
             pokemonSpeciesCsvMapper.updateGenderRateFor916();
 

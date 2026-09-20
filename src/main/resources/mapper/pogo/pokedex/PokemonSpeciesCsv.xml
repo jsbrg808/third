@@ -42,17 +42,6 @@
         </foreach>
     </update>
 
-    <update id="updateEvolutionChainIdFor809">
-        UPDATE pokemon_species_csv t809
-        CROSS JOIN (
-            SELECT evolution_chain_id 
-            FROM pokemon_species_csv 
-            WHERE id = 808
-        ) t808
-        SET t809.evolution_chain_id = t808.evolution_chain_id
-        WHERE t809.id = 809
-    </update>
-
     <update id="updateGenderRateFor916">
         UPDATE pokemon_species_csv t916
         CROSS JOIN (

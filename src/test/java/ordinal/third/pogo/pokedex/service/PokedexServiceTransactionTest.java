@@ -106,7 +106,6 @@ class PokedexServiceTransactionTest {
         assertEquals(
                 "오류 발생: pokemon_species_csv 테이블에 데이터가 없습니다. 스텝2를 먼저 진행해 주세요.",
                 exception.getMessage());
-        verify(speciesMapper).updateEvolutionChainIdFor809();
         verify(speciesMapper).updateGenderRateFor916();
         verify(transactionManager).rollback(transactionStatus);
     }

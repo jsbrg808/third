@@ -11,6 +11,5 @@ public interface PokemonSpeciesCsvMapper {
     void insertBatch(@Param("list") List<PokemonSpeciesCsvVO> list);
     List<PokemonSpeciesCsvVO> selectAll();
     void updateBaseNoAndEvlBatch(@Param("list") List<PokemonSpeciesCsvVO> list);
-    void updateEvolutionChainIdFor809();
     void updateGenderRateFor916();
 }

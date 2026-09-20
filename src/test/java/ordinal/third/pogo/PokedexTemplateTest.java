@@ -53,7 +53,7 @@ class PokedexTemplateTest {
             "결과: pokemon_species_csv 테이블 전체 교체 적재");
 
         assertStepBlockContains(template, "step2_5", "step3",
-            "데이터 처리: ID 809/916 예외 데이터 보정 후 base_no·evl(진화 단계) 계산 완료",
+            "데이터 처리: ID 916 예외 데이터 보정 후 base_no·evl(진화 단계) 계산 완료",
             "결과: pokemon_species_csv 테이블 base_no·evl 컬럼");
 
         assertStepBlockContains(template, "step3", "step3_1",
