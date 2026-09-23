@@ -7,16 +7,13 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - Write all Markdown documents, design docs, specs, and implementation plans in Korean. Code, commands, file paths, API names, identifiers, and proper nouns that would lose meaning in translation may stay in their original language.
 - Never commit automatically, even after finishing a requested task (design, implementation, tests, etc.). Only commit when the user has reviewed the result and explicitly asks for a commit.
 
-## Build, run, test
+## Build, run
 
 - Run the app: `mvn spring-boot:run`, or double-click/run `third.bat` (sets UTF-8 code page first).
-- Run all tests: `mvn test`
-- Run a single test class: `mvn test -Dtest=PokedexServiceTransactionTest`
-- Run a single test method: `mvn test -Dtest=PokedexServiceTransactionTest#methodName`
 - Package: `mvn package` (produces `target/third.jar`; Lombok is excluded from the fat jar via the `spring-boot-maven-plugin` config in `pom.xml`)
 - Java 21, Spring Boot 3.3.4, MyBatis (via `mybatis-spring-boot-starter`), Lombok. No frontend build step — Thymeleaf templates and static CSS are served directly from `src/main/resources`.
-- **All tests are plain unit tests** — none use `@SpringBootTest`/`@WebMvcTest`/a real Spring context. Mappers and other collaborators are mocked with Mockito; transactional behavior (`@Transactional` rollback) is tested by wrapping the real service in a Spring AOP `ProxyFactory` + `TransactionInterceptor` with a mocked `PlatformTransactionManager` (see `PogoServiceTransactionTest`, `PokedexServiceTransactionTest`). This means `mvn test` does **not** require a live MariaDB instance.
-- Running the app for real, however, needs a MariaDB instance reachable at the URL in `application.yml` (`jdbc:mariadb://localhost:3306/third`, user `scott`/`tiger`) with the `third` schema and MyBatis tables already created — there is no embedded/test DB and no schema migration tool in this repo.
+- There are currently no tests in this repo (`src/test` was removed).
+- Running the app needs a MariaDB instance reachable at the URL in `application.yml` (`jdbc:mariadb://localhost:3306/third`, user `scott`/`tiger`) with the `third` schema and MyBatis tables already created — there is no embedded/test DB and no schema migration tool in this repo.
 
 ## Architecture
 
@@ -50,6 +47,6 @@ Real Pokédex/CalcyDex source files are resolved through `PogoDataFileStore`, no
 
 ### MyBatis wiring
 
-- Mapper interfaces live under `ordinal.third.**.mapper`; their XML lives under `src/main/resources/mapper/**` with a parallel path structure (`mapper-locations: classpath:mapper/**/*.xml` in `application.yml`). `MapperResourceContractTest` enforces that every mapper XML's `namespace` resolves to an existing interface — keep that test's map updated when adding a new mapper.
+- Mapper interfaces live under `ordinal.third.**.mapper`; their XML lives under `src/main/resources/mapper/**` with a parallel path structure (`mapper-locations: classpath:mapper/**/*.xml` in `application.yml`). Each mapper XML's `namespace` must match its interface's fully qualified name.
 - `SqlLogInterceptor` (a MyBatis `Interceptor` bean) logs every executed statement with bound parameters inlined and timing, under the `QUERY_LOG` logger — useful for debugging mapper SQL without a separate profiler.
 - `src/main/resources/sql/` splits into `runtime` (executed by the app itself, e.g. the STEP1_6 script — renaming/moving these requires updating the Java reference) and `manual` (DB-admin/one-off scripts never auto-run; see `sql/README.md`).

@@ -8354,6 +8354,48 @@
                 "shinyImage": "https://raw.githubusercontent.com/pokemon-go-api/assets/main/Pokemon/pm25.fGOTOUR_2025_B_02.s.icon.png"
             },
             {
+                "form": "GOTOUR_2026_A",
+                "costume": null,
+                "isFemale": false,
+                "image": "https://raw.githubusercontent.com/pokemon-go-api/assets/main/Pokemon/pm25.fGOTOUR_2026_A.icon.png",
+                "shinyImage": "https://raw.githubusercontent.com/pokemon-go-api/assets/main/Pokemon/pm25.fGOTOUR_2026_A.s.icon.png"
+            },
+            {
+                "form": "GOTOUR_2026_A_02",
+                "costume": null,
+                "isFemale": false,
+                "image": "https://raw.githubusercontent.com/pokemon-go-api/assets/main/Pokemon/pm25.fGOTOUR_2026_A_02.icon.png",
+                "shinyImage": "https://raw.githubusercontent.com/pokemon-go-api/assets/main/Pokemon/pm25.fGOTOUR_2026_A_02.s.icon.png"
+            },
+            {
+                "form": "GOTOUR_2026_B",
+                "costume": null,
+                "isFemale": false,
+                "image": "https://raw.githubusercontent.com/pokemon-go-api/assets/main/Pokemon/pm25.fGOTOUR_2026_B.icon.png",
+                "shinyImage": "https://raw.githubusercontent.com/pokemon-go-api/assets/main/Pokemon/pm25.fGOTOUR_2026_B.s.icon.png"
+            },
+            {
+                "form": "GOTOUR_2026_B_02",
+                "costume": null,
+                "isFemale": false,
+                "image": "https://raw.githubusercontent.com/pokemon-go-api/assets/main/Pokemon/pm25.fGOTOUR_2026_B_02.icon.png",
+                "shinyImage": "https://raw.githubusercontent.com/pokemon-go-api/assets/main/Pokemon/pm25.fGOTOUR_2026_B_02.s.icon.png"
+            },
+            {
+                "form": "GOTOUR_2026_C",
+                "costume": null,
+                "isFemale": false,
+                "image": "https://raw.githubusercontent.com/pokemon-go-api/assets/main/Pokemon/pm25.fGOTOUR_2026_C.icon.png",
+                "shinyImage": "https://raw.githubusercontent.com/pokemon-go-api/assets/main/Pokemon/pm25.fGOTOUR_2026_C.s.icon.png"
+            },
+            {
+                "form": "GOTOUR_2026_C_02",
+                "costume": null,
+                "isFemale": false,
+                "image": "https://raw.githubusercontent.com/pokemon-go-api/assets/main/Pokemon/pm25.fGOTOUR_2026_C_02.icon.png",
+                "shinyImage": "https://raw.githubusercontent.com/pokemon-go-api/assets/main/Pokemon/pm25.fGOTOUR_2026_C_02.s.icon.png"
+            },
+            {
                 "form": "HORIZONS",
                 "costume": null,
                 "isFemale": false,
@@ -8912,6 +8954,48 @@
                 "isFemale": true,
                 "image": "https://raw.githubusercontent.com/pokemon-go-api/assets/main/Pokemon/pm25.fGOTOUR_2025_B_02.g2.icon.png",
                 "shinyImage": "https://raw.githubusercontent.com/pokemon-go-api/assets/main/Pokemon/pm25.fGOTOUR_2025_B_02.g2.s.icon.png"
+            },
+            {
+                "form": "GOTOUR_2026_A",
+                "costume": null,
+                "isFemale": true,
+                "image": "https://raw.githubusercontent.com/pokemon-go-api/assets/main/Pokemon/pm25.fGOTOUR_2026_A.g2.icon.png",
+                "shinyImage": "https://raw.githubusercontent.com/pokemon-go-api/assets/main/Pokemon/pm25.fGOTOUR_2026_A.g2.s.icon.png"
+            },
+            {
+                "form": "GOTOUR_2026_A_02",
+                "costume": null,
+                "isFemale": true,
+                "image": "https://raw.githubusercontent.com/pokemon-go-api/assets/main/Pokemon/pm25.fGOTOUR_2026_A_02.g2.icon.png",
+                "shinyImage": "https://raw.githubusercontent.com/pokemon-go-api/assets/main/Pokemon/pm25.fGOTOUR_2026_A_02.g2.s.icon.png"
+            },
+            {
+                "form": "GOTOUR_2026_B",
+                "costume": null,
+                "isFemale": true,
+                "image": "https://raw.githubusercontent.com/pokemon-go-api/assets/main/Pokemon/pm25.fGOTOUR_2026_B.g2.icon.png",
+                "shinyImage": "https://raw.githubusercontent.com/pokemon-go-api/assets/main/Pokemon/pm25.fGOTOUR_2026_B.g2.s.icon.png"
+            },
+            {
+                "form": "GOTOUR_2026_B_02",
+                "costume": null,
+                "isFemale": true,
+                "image": "https://raw.githubusercontent.com/pokemon-go-api/assets/main/Pokemon/pm25.fGOTOUR_2026_B_02.g2.icon.png",
+                "shinyImage": "https://raw.githubusercontent.com/pokemon-go-api/assets/main/Pokemon/pm25.fGOTOUR_2026_B_02.g2.s.icon.png"
+            },
+            {
+                "form": "GOTOUR_2026_C",
+                "costume": null,
+                "isFemale": true,
+                "image": "https://raw.githubusercontent.com/pokemon-go-api/assets/main/Pokemon/pm25.fGOTOUR_2026_C.g2.icon.png",
+                "shinyImage": "https://raw.githubusercontent.com/pokemon-go-api/assets/main/Pokemon/pm25.fGOTOUR_2026_C.g2.s.icon.png"
+            },
+            {
+                "form": "GOTOUR_2026_C_02",
+                "costume": null,
+                "isFemale": true,
+                "image": "https://raw.githubusercontent.com/pokemon-go-api/assets/main/Pokemon/pm25.fGOTOUR_2026_C_02.g2.icon.png",
+                "shinyImage": "https://raw.githubusercontent.com/pokemon-go-api/assets/main/Pokemon/pm25.fGOTOUR_2026_C_02.g2.s.icon.png"
             },
             {
                 "form": "HORIZONS",
@@ -20365,7 +20449,7 @@
                 ],
                 "hasMegaEvolution": false,
                 "megaEvolutions": [],
-                "hasGigantamaxEvolution": false
+                "hasGigantamaxEvolution": true
             },
             "MEOWTH_GALARIAN": {
                 "id": "MEOWTH",
@@ -20665,7 +20749,7 @@
                 ],
                 "hasMegaEvolution": false,
                 "megaEvolutions": [],
-                "hasGigantamaxEvolution": false
+                "hasGigantamaxEvolution": true
             }
         },
         "evolutions": [
@@ -20679,7 +20763,7 @@
         ],
         "hasMegaEvolution": false,
         "megaEvolutions": [],
-        "hasGigantamaxEvolution": false,
+        "hasGigantamaxEvolution": true,
         "assetForms": [
             {
                 "form": "ALOLA",
@@ -20694,6 +20778,13 @@
                 "isFemale": false,
                 "image": "https://raw.githubusercontent.com/pokemon-go-api/assets/main/Pokemon/pm52.fGALARIAN.icon.png",
                 "shinyImage": "https://raw.githubusercontent.com/pokemon-go-api/assets/main/Pokemon/pm52.fGALARIAN.s.icon.png"
+            },
+            {
+                "form": "GIGANTAMAX",
+                "costume": null,
+                "isFemale": false,
+                "image": "https://raw.githubusercontent.com/pokemon-go-api/assets/main/Pokemon/pm52.fGIGANTAMAX.icon.png",
+                "shinyImage": "https://raw.githubusercontent.com/pokemon-go-api/assets/main/Pokemon/pm52.fGIGANTAMAX.s.icon.png"
             },
             {
                 "form": null,
@@ -27579,13 +27670,20 @@
                 },
                 "energyCost": 300,
                 "assets": {
-                    "image": "https://raw.githubusercontent.com/pokemon-go-api/assets/main/Pokemon/pm71.icon.png",
-                    "shinyImage": "https://raw.githubusercontent.com/pokemon-go-api/assets/main/Pokemon/pm71.s.icon.png"
+                    "image": "https://raw.githubusercontent.com/pokemon-go-api/assets/main/Pokemon/pm71.fMEGA.icon.png",
+                    "shinyImage": "https://raw.githubusercontent.com/pokemon-go-api/assets/main/Pokemon/pm71.fMEGA.s.icon.png"
                 }
             }
         },
         "hasGigantamaxEvolution": false,
         "assetForms": [
+            {
+                "form": "MEGA",
+                "costume": null,
+                "isFemale": false,
+                "image": "https://raw.githubusercontent.com/pokemon-go-api/assets/main/Pokemon/pm71.fMEGA.icon.png",
+                "shinyImage": "https://raw.githubusercontent.com/pokemon-go-api/assets/main/Pokemon/pm71.fMEGA.s.icon.png"
+            },
             {
                 "form": null,
                 "costume": null,
@@ -59311,8 +59409,8 @@
                 },
                 "energyCost": 300,
                 "assets": {
-                    "image": "https://raw.githubusercontent.com/pokemon-go-api/assets/main/Pokemon/pm149.icon.png",
-                    "shinyImage": "https://raw.githubusercontent.com/pokemon-go-api/assets/main/Pokemon/pm149.s.icon.png"
+                    "image": "https://raw.githubusercontent.com/pokemon-go-api/assets/main/Pokemon/pm149.fMEGA.icon.png",
+                    "shinyImage": "https://raw.githubusercontent.com/pokemon-go-api/assets/main/Pokemon/pm149.fMEGA.s.icon.png"
                 }
             }
         },
@@ -59324,6 +59422,13 @@
                 "isFemale": false,
                 "image": "https://raw.githubusercontent.com/pokemon-go-api/assets/main/Pokemon/pm149.cFALL_2023.icon.png",
                 "shinyImage": "https://raw.githubusercontent.com/pokemon-go-api/assets/main/Pokemon/pm149.cFALL_2023.s.icon.png"
+            },
+            {
+                "form": "MEGA",
+                "costume": null,
+                "isFemale": false,
+                "image": "https://raw.githubusercontent.com/pokemon-go-api/assets/main/Pokemon/pm149.fMEGA.icon.png",
+                "shinyImage": "https://raw.githubusercontent.com/pokemon-go-api/assets/main/Pokemon/pm149.fMEGA.s.icon.png"
             },
             {
                 "form": null,
@@ -59794,8 +59899,8 @@
                 },
                 "energyCost": 7500,
                 "assets": {
-                    "image": "https://raw.githubusercontent.com/pokemon-go-api/assets/main/Pokemon/pm150.icon.png",
-                    "shinyImage": "https://raw.githubusercontent.com/pokemon-go-api/assets/main/Pokemon/pm150.s.icon.png"
+                    "image": "https://raw.githubusercontent.com/pokemon-go-api/assets/main/Pokemon/pm150.fMEGA_X.icon.png",
+                    "shinyImage": "https://raw.githubusercontent.com/pokemon-go-api/assets/main/Pokemon/pm150.fMEGA_X.s.icon.png"
                 }
             },
             "MEWTWO_MEGA_Y": {
@@ -59829,8 +59934,8 @@
                 "secondaryType": null,
                 "energyCost": 7500,
                 "assets": {
-                    "image": "https://raw.githubusercontent.com/pokemon-go-api/assets/main/Pokemon/pm150.icon.png",
-                    "shinyImage": "https://raw.githubusercontent.com/pokemon-go-api/assets/main/Pokemon/pm150.s.icon.png"
+                    "image": "https://raw.githubusercontent.com/pokemon-go-api/assets/main/Pokemon/pm150.fMEGA_Y.icon.png",
+                    "shinyImage": "https://raw.githubusercontent.com/pokemon-go-api/assets/main/Pokemon/pm150.fMEGA_Y.s.icon.png"
                 }
             }
         },
@@ -59849,6 +59954,20 @@
                 "isFemale": false,
                 "image": "https://raw.githubusercontent.com/pokemon-go-api/assets/main/Pokemon/pm150.fA.icon.png",
                 "shinyImage": "https://raw.githubusercontent.com/pokemon-go-api/assets/main/Pokemon/pm150.fA.s.icon.png"
+            },
+            {
+                "form": "MEGA_X",
+                "costume": null,
+                "isFemale": false,
+                "image": "https://raw.githubusercontent.com/pokemon-go-api/assets/main/Pokemon/pm150.fMEGA_X.icon.png",
+                "shinyImage": "https://raw.githubusercontent.com/pokemon-go-api/assets/main/Pokemon/pm150.fMEGA_X.s.icon.png"
+            },
+            {
+                "form": "MEGA_Y",
+                "costume": null,
+                "isFemale": false,
+                "image": "https://raw.githubusercontent.com/pokemon-go-api/assets/main/Pokemon/pm150.fMEGA_Y.icon.png",
+                "shinyImage": "https://raw.githubusercontent.com/pokemon-go-api/assets/main/Pokemon/pm150.fMEGA_Y.s.icon.png"
             },
             {
                 "form": null,
@@ -267059,13 +267178,20 @@
                 },
                 "energyCost": 300,
                 "assets": {
-                    "image": "https://raw.githubusercontent.com/pokemon-go-api/assets/main/Pokemon/pm687.icon.png",
-                    "shinyImage": "https://raw.githubusercontent.com/pokemon-go-api/assets/main/Pokemon/pm687.s.icon.png"
+                    "image": "https://raw.githubusercontent.com/pokemon-go-api/assets/main/Pokemon/pm687.fMEGA.icon.png",
+                    "shinyImage": "https://raw.githubusercontent.com/pokemon-go-api/assets/main/Pokemon/pm687.fMEGA.s.icon.png"
                 }
             }
         },
         "hasGigantamaxEvolution": false,
         "assetForms": [
+            {
+                "form": "MEGA",
+                "costume": null,
+                "isFemale": false,
+                "image": "https://raw.githubusercontent.com/pokemon-go-api/assets/main/Pokemon/pm687.fMEGA.icon.png",
+                "shinyImage": "https://raw.githubusercontent.com/pokemon-go-api/assets/main/Pokemon/pm687.fMEGA.s.icon.png"
+            },
             {
                 "form": null,
                 "costume": null,
@@ -306938,7 +307064,10 @@
         },
         "eliteQuickMoves": [],
         "eliteCinematicMoves": [],
-        "assets": null,
+        "assets": {
+            "image": "https://raw.githubusercontent.com/pokemon-go-api/assets/main/Pokemon/pm778.fDISGUISED.icon.png",
+            "shinyImage": "https://raw.githubusercontent.com/pokemon-go-api/assets/main/Pokemon/pm778.fDISGUISED.s.icon.png"
+        },
         "regionForms": {
             "MIMIKYU_BUSTED": {
                 "id": "MIMIKYU",
@@ -307155,7 +307284,10 @@
                 },
                 "eliteQuickMoves": [],
                 "eliteCinematicMoves": [],
-                "assets": null,
+                "assets": {
+                    "image": "https://raw.githubusercontent.com/pokemon-go-api/assets/main/Pokemon/pm778.fBUSTED.icon.png",
+                    "shinyImage": "https://raw.githubusercontent.com/pokemon-go-api/assets/main/Pokemon/pm778.fBUSTED.s.icon.png"
+                },
                 "regionForms": [],
                 "evolutions": [],
                 "hasMegaEvolution": false,
@@ -307377,7 +307509,10 @@
                 },
                 "eliteQuickMoves": [],
                 "eliteCinematicMoves": [],
-                "assets": null,
+                "assets": {
+                    "image": "https://raw.githubusercontent.com/pokemon-go-api/assets/main/Pokemon/pm778.fDISGUISED.icon.png",
+                    "shinyImage": "https://raw.githubusercontent.com/pokemon-go-api/assets/main/Pokemon/pm778.fDISGUISED.s.icon.png"
+                },
                 "regionForms": [],
                 "evolutions": [],
                 "hasMegaEvolution": false,
@@ -307389,7 +307524,22 @@
         "hasMegaEvolution": false,
         "megaEvolutions": [],
         "hasGigantamaxEvolution": false,
-        "assetForms": []
+        "assetForms": [
+            {
+                "form": "BUSTED",
+                "costume": null,
+                "isFemale": false,
+                "image": "https://raw.githubusercontent.com/pokemon-go-api/assets/main/Pokemon/pm778.fBUSTED.icon.png",
+                "shinyImage": "https://raw.githubusercontent.com/pokemon-go-api/assets/main/Pokemon/pm778.fBUSTED.s.icon.png"
+            },
+            {
+                "form": "DISGUISED",
+                "costume": null,
+                "isFemale": false,
+                "image": "https://raw.githubusercontent.com/pokemon-go-api/assets/main/Pokemon/pm778.fDISGUISED.icon.png",
+                "shinyImage": "https://raw.githubusercontent.com/pokemon-go-api/assets/main/Pokemon/pm778.fDISGUISED.s.icon.png"
+            }
+        ]
     },
     {
         "id": "BRUXISH",
@@ -316406,13 +316556,24 @@
         },
         "eliteQuickMoves": [],
         "eliteCinematicMoves": [],
-        "assets": null,
+        "assets": {
+            "image": "https://raw.githubusercontent.com/pokemon-go-api/assets/main/Pokemon/pm807.icon.png",
+            "shinyImage": "https://raw.githubusercontent.com/pokemon-go-api/assets/main/Pokemon/pm807.s.icon.png"
+        },
         "regionForms": [],
         "evolutions": [],
         "hasMegaEvolution": false,
         "megaEvolutions": [],
         "hasGigantamaxEvolution": false,
-        "assetForms": []
+        "assetForms": [
+            {
+                "form": null,
+                "costume": null,
+                "isFemale": false,
+                "image": "https://raw.githubusercontent.com/pokemon-go-api/assets/main/Pokemon/pm807.icon.png",
+                "shinyImage": "https://raw.githubusercontent.com/pokemon-go-api/assets/main/Pokemon/pm807.s.icon.png"
+            }
+        ]
     },
     {
         "id": "MELTAN",
@@ -367759,13 +367920,24 @@
         },
         "eliteQuickMoves": [],
         "eliteCinematicMoves": [],
-        "assets": null,
+        "assets": {
+            "image": "https://raw.githubusercontent.com/pokemon-go-api/assets/main/Pokemon/pm973.icon.png",
+            "shinyImage": "https://raw.githubusercontent.com/pokemon-go-api/assets/main/Pokemon/pm973.s.icon.png"
+        },
         "regionForms": [],
         "evolutions": [],
         "hasMegaEvolution": false,
         "megaEvolutions": [],
         "hasGigantamaxEvolution": false,
-        "assetForms": []
+        "assetForms": [
+            {
+                "form": null,
+                "costume": null,
+                "isFemale": false,
+                "image": "https://raw.githubusercontent.com/pokemon-go-api/assets/main/Pokemon/pm973.icon.png",
+                "shinyImage": "https://raw.githubusercontent.com/pokemon-go-api/assets/main/Pokemon/pm973.s.icon.png"
+            }
+        ]
     },
     {
         "id": "CETODDLE",
