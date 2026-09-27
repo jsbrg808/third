@@ -23,6 +23,8 @@ import org.springframework.stereotype.Service;
 @RequiredArgsConstructor
 public class Pogo5pcExcelService {
 
+    private static final float ROW_HEIGHT_POINTS = 16.4f;
+
     private final Pogo5pcMapper pogo5pcMapper;
 
     public void write(OutputStream out) throws IOException {
@@ -263,15 +265,6 @@ public class Pogo5pcExcelService {
             fillLvlCountRows(labelRow, countRow, secondCols, secondLvlCounts, i);
             fillLvlCountRows(labelRow, countRow, thirdCols, thirdLvlCounts, i);
         }
-
-        int totalRows = dc + 2 + (summaryCountPairs * 2);
-        int padRows = (((totalRows + 3) / 4) * 4) - totalRows;
-        for (int i = 0; i < padRows; i++) {
-            Row r = createRow(sheet, totalRows + i);
-            for (int col = 0; col <= 42; col++) {
-                r.createCell(col).setCellStyle(st.base[0][0]);
-            }
-        }
     }
 
     /* ===== 헬퍼 ===== */
@@ -281,7 +274,9 @@ public class Pogo5pcExcelService {
     }
 
     private Row createRow(Sheet sheet, int rowNum) {
-        return sheet.createRow(rowNum);
+        Row row = sheet.createRow(rowNum);
+        row.setHeightInPoints(ROW_HEIGHT_POINTS);
+        return row;
     }
 
     private boolean effectivelyEmpty(String s) {
