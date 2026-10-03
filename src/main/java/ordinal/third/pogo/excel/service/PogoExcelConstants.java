@@ -22,6 +22,7 @@ final class PogoExcelConstants {
     static final XSSFColor ORANGE = rgb(0xFFC000);
     static final XSSFColor YELLOW = rgb(0xFFFF00);
     static final XSSFColor GRAY = rgb(0xBFBFBF);
+    static final XSSFColor BLUE = rgb(0x00B0F0);
     static final XSSFColor GREEN = rgb(0x92D050);
 
     private PogoExcelConstants() {

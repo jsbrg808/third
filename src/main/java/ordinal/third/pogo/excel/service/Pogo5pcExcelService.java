@@ -23,7 +23,7 @@ import org.springframework.stereotype.Service;
 @RequiredArgsConstructor
 public class Pogo5pcExcelService {
 
-    private static final float ROW_HEIGHT_POINTS = 16.4f;
+    private static final float ROW_HEIGHT_POINTS = 17.1f;
 
     private final Pogo5pcMapper pogo5pcMapper;
 
@@ -114,14 +114,33 @@ public class Pogo5pcExcelService {
                 && fCatVals[1] == sCatVals[1] && sCatVals[1] == tCatVals[1]
                 && fCatVals[2] == sCatVals[2] && sCatVals[2] == tCatVals[2];
 
+            int fPowCnt = countFilled(vo.getPogo5fPow());
+            int sPowCnt = countFilled(vo.getPogo5sPow());
+            int tPowCnt = countFilled(vo.getPogo5tPow());
+            boolean isBlueCaseA = fPowCnt <= 1 && sPowCnt <= 1 && tPowCnt <= 1
+                && effectivelyEmpty(vo.getPogo5fCat()) && effectivelyEmpty(vo.getPogo5sCat())
+                && effectivelyEmpty(vo.getPogo5tCat());
+            int maxCatVal = 0;
+            int activePositions = 0;
+            for (int i = 0; i < 3; i++) {
+                maxCatVal = Math.max(maxCatVal,
+                    Math.max(fCatVals[i], Math.max(sCatVals[i], tCatVals[i])));
+                if (fCatVals[i] != 0 || sCatVals[i] != 0 || tCatVals[i] != 0) {
+                    activePositions++;
+                }
+            }
+            boolean isBlueCaseB = allPowEmpty && maxCatVal <= 1 && activePositions <= 1;
+            boolean isBlue = isBlueCaseA || isBlueCaseB;
+
             for (int col = 0; col <= 42; col++) {
                 CellStyle cs = isRed ? st.red[ft]
                     : isOrange ? st.orange[ft]
                         : isYellow ? st.yellow[ft]
                             : isGray ? st.gray[ft]
-                                : st.base[ft][(col >= 4 && col <= 13) ? 1
-                                    : (col >= 17 && col <= 26) ? 2
-                                        : (col >= 30 && col <= 39) ? 3 : 0];
+                                : isBlue ? st.blue[ft]
+                                    : st.base[ft][(col >= 4 && col <= 13) ? 1
+                                        : (col >= 17 && col <= 26) ? 2
+                                            : (col >= 30 && col <= 39) ? 3 : 0];
                 row.createCell(col).setCellStyle(cs);
             }
 
@@ -289,6 +308,19 @@ public class Pogo5pcExcelService {
             }
         }
         return true;
+    }
+
+    private int countFilled(String pow) {
+        if (empty(pow)) {
+            return 0;
+        }
+        int cnt = 0;
+        for (String p : pow.split("\t", -1)) {
+            if (!p.isEmpty()) {
+                cnt++;
+            }
+        }
+        return cnt;
     }
 
     private void countLvl(String pow, String div, Map<String, Integer> map) {

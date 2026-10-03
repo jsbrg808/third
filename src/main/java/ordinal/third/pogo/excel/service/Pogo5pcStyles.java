@@ -16,6 +16,7 @@ final class Pogo5pcStyles {
     final CellStyle[] orange;
     final CellStyle[] red;
     final CellStyle[] yellow;
+    final CellStyle[] blue;
     final CellStyle[] gray;
     final CellStyle[] noBorder;
     final CellStyle green;
@@ -43,6 +44,7 @@ final class Pogo5pcStyles {
         orange = colored(workbook, fonts, PogoExcelConstants.ORANGE);
         red = colored(workbook, fonts, PogoExcelConstants.FONT_RED);
         yellow = colored(workbook, fonts, PogoExcelConstants.YELLOW);
+        blue = colored(workbook, fonts, PogoExcelConstants.BLUE);
         gray = colored(workbook, fonts, PogoExcelConstants.GRAY);
         noBorder = new CellStyle[backgrounds.length];
         for (int background = 0; background < backgrounds.length; background++) {
