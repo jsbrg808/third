@@ -24,14 +24,14 @@ final class Pogo5pcStyles {
     Pogo5pcStyles(XSSFWorkbook workbook) {
         XSSFFont[] fonts = {
             font(workbook, null),
-            font(workbook, PogoExcelConstants.FONT_BLUE),
-            font(workbook, PogoExcelConstants.FONT_RED)
+            font(workbook, PogoExcelConstants.BLUE),
+            font(workbook, PogoExcelConstants.RED)
         };
         XSSFColor[] backgrounds = {
             null,
-            PogoExcelConstants.LIGHT_BLUE,
-            PogoExcelConstants.LIGHT_RED,
-            PogoExcelConstants.LIGHT_YELLOW
+            PogoExcelConstants.SLIGHT_BLUE,
+            PogoExcelConstants.SLIGHT_RED,
+            PogoExcelConstants.SLIGHT_YELLOW
         };
 
         base = new CellStyle[fonts.length][backgrounds.length];
@@ -41,16 +41,16 @@ final class Pogo5pcStyles {
             }
         }
 
-        orange = colored(workbook, fonts, PogoExcelConstants.ORANGE);
-        red = colored(workbook, fonts, PogoExcelConstants.FONT_RED);
-        yellow = colored(workbook, fonts, PogoExcelConstants.YELLOW);
-        blue = colored(workbook, fonts, PogoExcelConstants.BLUE);
-        gray = colored(workbook, fonts, PogoExcelConstants.GRAY);
+        red = colored(workbook, fonts, PogoExcelConstants.LIGHT_RED);
+        orange = colored(workbook, fonts, PogoExcelConstants.LIGHT_ORANGE);
+        yellow = colored(workbook, fonts, PogoExcelConstants.LIGHT_YELLOW);
+        gray = colored(workbook, fonts, PogoExcelConstants.LIGHT_GRAY);
+        blue = colored(workbook, fonts, PogoExcelConstants.LIGHT_BLUE);
         noBorder = new CellStyle[backgrounds.length];
         for (int background = 0; background < backgrounds.length; background++) {
             noBorder[background] = baseStyle(workbook, fonts[0], backgrounds[background]);
         }
-        green = bordered(workbook, font(workbook, null), PogoExcelConstants.GREEN);
+        green = bordered(workbook, font(workbook, null), PogoExcelConstants.LIGHT_GREEN);
     }
 
     private static XSSFFont font(XSSFWorkbook workbook, XSSFColor color) {

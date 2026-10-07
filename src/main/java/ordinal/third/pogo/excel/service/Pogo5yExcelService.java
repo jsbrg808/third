@@ -193,19 +193,19 @@ public class Pogo5yExcelService {
         String gndrLvl = ownedSlot.genderLevel();
         String nrmlMove = ownedSlot.normalMove();
         String spclMove = ownedSlot.specialMove();
-        XSSFColor ivBg = invalidIvLvl(iv, gndrLvl, ownedSlot.slot()) ? PogoExcelConstants.ORANGE
+        XSSFColor ivBg = invalidIvLvl(iv, gndrLvl, ownedSlot.slot()) ? PogoExcelConstants.LIGHT_ORANGE
             : baseBg(startCol, gray);
         XSSFColor moveBg = moveBg(row, startCol, gray, iv, nrmlMove, spclMove);
         summary.countContent(startCol, iv);
         summary.countContent(startCol, gndrLvl);
         summary.countContent(startCol + 1, nrmlMove);
         summary.countContent(startCol + 1, spclMove);
-        if (ivBg == PogoExcelConstants.ORANGE) {
+        if (ivBg == PogoExcelConstants.LIGHT_ORANGE) {
             summary.addOrangePair(startCol);
         }
-        if (moveBg == PogoExcelConstants.ORANGE) {
+        if (moveBg == PogoExcelConstants.LIGHT_ORANGE) {
             summary.addOrangePair(startCol + 1);
-        } else if (moveBg == PogoExcelConstants.YELLOW) {
+        } else if (moveBg == PogoExcelConstants.LIGHT_YELLOW) {
             summary.addYellowPair(startCol + 1);
         }
         topRow.getCell(startCol).setCellStyle(styles.get(fontColor, ivBg, false));
@@ -299,10 +299,10 @@ public class Pogo5yExcelService {
 
     private XSSFColor fontColor(String dv) {
         if ("L".equals(dv) || "U".equals(dv)) {
-            return PogoExcelConstants.FONT_BLUE;
+            return PogoExcelConstants.BLUE;
         }
         if ("M".equals(dv)) {
-            return PogoExcelConstants.FONT_RED;
+            return PogoExcelConstants.RED;
         }
         return null;
     }
@@ -313,29 +313,29 @@ public class Pogo5yExcelService {
 
     private XSSFColor baseBg(int col, boolean gray) {
         if (gray) {
-            return PogoExcelConstants.GRAY;
+            return PogoExcelConstants.LIGHT_GRAY;
         }
         if (col >= 9 && col <= 12) {
-            return PogoExcelConstants.LIGHT_BLUE;
+            return PogoExcelConstants.SLIGHT_BLUE;
         }
         if (col >= 13 && col <= 16) {
-            return PogoExcelConstants.LIGHT_RED;
+            return PogoExcelConstants.SLIGHT_RED;
         }
         if (col >= 17 && col <= 20) {
-            return PogoExcelConstants.LIGHT_YELLOW;
+            return PogoExcelConstants.SLIGHT_YELLOW;
         }
         return null;
     }
 
     private XSSFColor summaryBg(int col) {
         if (col >= 9 && col <= 12) {
-            return PogoExcelConstants.LIGHT_BLUE;
+            return PogoExcelConstants.SLIGHT_BLUE;
         }
         if (col >= 13 && col <= 16) {
-            return PogoExcelConstants.LIGHT_RED;
+            return PogoExcelConstants.SLIGHT_RED;
         }
         if (col >= 17 && col <= 20) {
-            return PogoExcelConstants.LIGHT_YELLOW;
+            return PogoExcelConstants.SLIGHT_YELLOW;
         }
         return null;
     }
@@ -343,10 +343,10 @@ public class Pogo5yExcelService {
     private XSSFColor moveBg(Pogo5yRow row, int startCol, boolean gray, String iv, String nrmlMove,
         String spclMove) {
         if (hasNumericValue(iv) && emptyPair(nrmlMove, spclMove)) {
-            return PogoExcelConstants.ORANGE;
+            return PogoExcelConstants.LIGHT_ORANGE;
         }
         if (!emptyPair(nrmlMove, spclMove) && !row.matchesMoveSet(nrmlMove, spclMove)) {
-            return PogoExcelConstants.YELLOW;
+            return PogoExcelConstants.LIGHT_YELLOW;
         }
         return baseBg(startCol + 1, gray);
     }

@@ -26,7 +26,7 @@ final class Pogo5yStyles {
     }
 
     CellStyle green() {
-        return get(null, PogoExcelConstants.GREEN, false);
+        return get(null, PogoExcelConstants.LIGHT_GREEN, false);
     }
 
     CellStyle noBorder(XSSFColor background) {
