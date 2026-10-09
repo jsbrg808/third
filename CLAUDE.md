@@ -2,7 +2,7 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-## Repository policy (from AGENTS.md)
+## Repository policy
 
 - Write all Markdown documents, design docs, specs, and implementation plans in Korean. Code, commands, file paths, API names, identifiers, and proper nouns that would lose meaning in translation may stay in their original language.
 - Never commit automatically, even after finishing a requested task (design, implementation, tests, etc.). Only commit when the user has reviewed the result and explicitly asks for a commit.
@@ -12,7 +12,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - Run the app: `mvn spring-boot:run`, or double-click/run `third.bat` (sets UTF-8 code page first).
 - Package: `mvn package` (produces `target/third.jar`; Lombok is excluded from the fat jar via the `spring-boot-maven-plugin` config in `pom.xml`)
 - Java 21, Spring Boot 3.3.4, MyBatis (via `mybatis-spring-boot-starter`), Lombok. No frontend build step — Thymeleaf templates and static CSS are served directly from `src/main/resources`.
-- There are currently no tests in this repo (`src/test` was removed).
+- There are currently no tests in this repo (`src/test` is empty).
 - Running the app needs a MariaDB instance reachable at the URL in `application.yml` (`jdbc:mariadb://localhost:3306/third`, user `scott`/`tiger`) with the `third` schema and MyBatis tables already created — there is no embedded/test DB and no schema migration tool in this repo.
 
 ## Architecture
@@ -42,8 +42,8 @@ Package root: `ordinal.third`. Two independent feature domains live side by side
 
 ### External data files (`pogo.data.directory`)
 
-Real Pokédex/CalcyDex source files are resolved through `PogoDataFileStore`, not hardcoded paths — the root directory comes from `pogo.data.directory` (currently `src/main/resources/data`, overridable via env var `THIRD_DATA_DIR`; `application.yml` also has a commented-out `Documents/정진우/data` default from before data files were moved into the repo — see `src/main/resources/data/README.md` for the historical/manual-refresh version of this doc, which is now partly stale since the files it describes as external are currently tracked in-repo). `PogoDataFileStore#prepare` auto-migrates a legacy flat-layout file (same filename, no subdirectory) into the new nested path (`pokedex/…`, `calcydex/…`) the first time it's requested.
-- CalcyDex TSVs (`calcydex/normal-forms-00.tsv` … `-10.tsv`) are regenerated from the Calcy IV Android app's bundled `gamestats.db` (SQLite) — see `CalcyDexTsvUpdater`/`CalcyDexSourceClient` for the XAPK download/version-check flow and `src/main/resources/data/README.md` for the source URLs.
+Real Pokédex/CalcyDex source files are resolved through `PogoDataFileStore`, not hardcoded paths — the root directory comes from `pogo.data.directory`, which defaults to `~/Documents/정진우/data` (outside the repo) and is overridable via env var `THIRD_DATA_DIR`. `PogoDataFileStore#prepare` auto-migrates a legacy flat-layout file (same filename, no subdirectory) into the new nested path (`pokedex/…`, `calcydex/…`) the first time it's requested.
+- CalcyDex TSVs (`calcydex/normal-forms-00.tsv` … `-10.tsv`) are regenerated from the Calcy IV Android app's bundled `gamestats.db` (SQLite) — see `CalcyDexTsvUpdater`/`CalcyDexSourceClient` for the XAPK download/version-check flow.
 
 ### MyBatis wiring
 
