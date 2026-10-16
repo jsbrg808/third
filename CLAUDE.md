@@ -7,6 +7,12 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - Write all Markdown documents, design docs, specs, and implementation plans in Korean. Code, commands, file paths, API names, identifiers, and proper nouns that would lose meaning in translation may stay in their original language.
 - Never commit automatically, even after finishing a requested task (design, implementation, tests, etc.). Only commit when the user has reviewed the result and explicitly asks for a commit.
 
+## Testing policy
+
+- Whenever source code is modified, tests must be updated or added together (`src/test/java/...`). Fixing a bug means adding a regression test that fails without the fix; adding/changing behavior means updating the tests that cover it; deleting code means deleting its tests.
+- New logic (services, VOs, helpers) must come with unit tests. DB-dependent code is tested with mocked mapper interfaces (Mockito, included in `spring-boot-starter-test`) — there is no test database.
+- Verify with `mvn test` before delivering the change; it must pass.
+
 ## Build, run
 
 - Run the app: `mvn spring-boot:run`, or double-click/run `third.bat` (sets UTF-8 code page first).
