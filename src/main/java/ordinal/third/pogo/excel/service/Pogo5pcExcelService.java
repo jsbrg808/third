@@ -273,16 +273,12 @@ public class Pogo5pcExcelService {
             Row labelRow = createRow(sheet, dc + 2 + (i * 2));
             Row countRow = createRow(sheet, dc + 3 + (i * 2));
             for (int col = 0; col <= 42; col++) {
-                int bg = i > 0 ? 0
-                    : (col >= 4 && col <= 16) ? 1
-                        : (col >= 17 && col <= 29) ? 2
-                            : (col >= 30) ? 3 : 0;
-                labelRow.createCell(col).setCellStyle(st.noBorder[bg]);
-                countRow.createCell(col).setCellStyle(st.noBorder[bg]);
+                labelRow.createCell(col).setCellStyle(st.noBorder[0]);
+                countRow.createCell(col).setCellStyle(st.noBorder[0]);
             }
-            fillLvlCountRows(labelRow, countRow, firstCols, firstLvlCounts, i);
-            fillLvlCountRows(labelRow, countRow, secondCols, secondLvlCounts, i);
-            fillLvlCountRows(labelRow, countRow, thirdCols, thirdLvlCounts, i);
+            fillLvlCountRows(labelRow, countRow, firstCols, firstLvlCounts, i, st);
+            fillLvlCountRows(labelRow, countRow, secondCols, secondLvlCounts, i, st);
+            fillLvlCountRows(labelRow, countRow, thirdCols, thirdLvlCounts, i, st);
         }
     }
 
@@ -384,13 +380,30 @@ public class Pogo5pcExcelService {
     }
 
     private void fillLvlCountRows(Row labelRow, Row countRow, int[] cols, List<LevelCount> values,
-        int rowOffset) {
+        int rowOffset, Pogo5pcStyles st) {
         int start = rowOffset * cols.length;
         for (int i = 0; i < cols.length && start + i < values.size(); i++) {
             LevelCount value = values.get(start + i);
-            labelRow.getCell(cols[i]).setCellValue(value.label());
-            countRow.getCell(cols[i]).setCellValue(value.count());
+            int col = cols[i];
+            labelRow.getCell(col).setCellValue(value.label());
+            countRow.getCell(col).setCellValue(value.count());
+            int bg = summaryBackground(value.label(), col);
+            labelRow.getCell(col).setCellStyle(st.noBorder[bg]);
+            countRow.getCell(col).setCellStyle(st.noBorder[bg]);
         }
+    }
+
+    static int summaryBackground(String label, int col) {
+        if (label == null || !label.startsWith("?")) {
+            return 0;
+        }
+        if (col >= 4 && col <= 16) {
+            return 1;
+        }
+        if (col >= 17 && col <= 29) {
+            return 2;
+        }
+        return col >= 30 ? 3 : 0;
     }
 
     private void fillPow(Row row, int startCol, String value, int[] cnt) {

@@ -201,6 +201,14 @@ update pokedex_json set dex_form_nr = 3 where id = 'TATSUGIRI' and form_id = 'TA
 update pokedex_json set dex_form_nr = 2 where id = 'DUDUNSPARCE' and form_id = 'DUDUNSPARCE_THREE';
 update pokedex_json set dex_form_nr = 2 where id = 'POLTCHAGEIST' and form_id = 'POLTCHAGEIST_ARTISAN';
 update pokedex_json set dex_form_nr = 2 where id = 'SINISTCHA' and form_id = 'SINISTCHA_MASTERPIECE';
+update pokedex_json set dex_form_nr = 0 where id = 'MINIOR' and form_id = 'MINIOR';
+update pokedex_json set dex_form_nr = 1 where id = 'MINIOR' and form_id = 'MINIOR_RED';
+update pokedex_json set dex_form_nr = 2 where id = 'MINIOR' and form_id = 'MINIOR_ORANGE';
+update pokedex_json set dex_form_nr = 3 where id = 'MINIOR' and form_id = 'MINIOR_YELLOW';
+update pokedex_json set dex_form_nr = 4 where id = 'MINIOR' and form_id = 'MINIOR_GREEN';
+update pokedex_json set dex_form_nr = 5 where id = 'MINIOR' and form_id = 'MINIOR_BLUE';
+update pokedex_json set dex_form_nr = 6 where id = 'MINIOR' and form_id = 'MINIOR_INDIGO';
+update pokedex_json set dex_form_nr = 7 where id = 'MINIOR' and form_id = 'MINIOR_VIOLET';
 
 update pokedex_json set image = 'https://images.gameinfo.io/pokemon/256/p201f798.webp' where image is null and dex_nr = 201 and dex_form_nr = 1;
 update pokedex_json set image = 'https://images.gameinfo.io/pokemon/256/p201f799.webp' where image is null and dex_nr = 201 and dex_form_nr = 2;
@@ -236,9 +244,13 @@ update pokedex_json set image = 'https://images.gameinfo.io/pokemon/256/p412f84.
 update pokedex_json set image = 'https://images.gameinfo.io/pokemon/256/p413f45.webp' where image is null and dex_nr = 413 and dex_form_nr = 1;
 update pokedex_json set image = 'https://images.gameinfo.io/pokemon/256/p413f46.webp' where image is null and dex_nr = 413 and dex_form_nr = 2;
 update pokedex_json set image = 'https://images.gameinfo.io/pokemon/256/p413f47.webp' where image is null and dex_nr = 413 and dex_form_nr = 3;
-update pokedex_json set image = 'https://images.gameinfo.io/pokemon/256/p778f655.webp' where image is null and dex_nr = 778 and dex_form_nr = 1;
-update pokedex_json set image = 'https://images.gameinfo.io/pokemon/256/p778f654.webp' where image is null and dex_nr = 778 and dex_form_nr = 2;
-update pokedex_json set image = 'https://images.gameinfo.io/pokemon/256/p807f1380.webp' where image is null and dex_nr = 807 and dex_form_nr = 1;
+update pokedex_json set image = 'https://images.gameinfo.io/pokemon/256/p774f651.webp' where image is null and dex_nr = 774 and dex_form_nr = 1;
+update pokedex_json set image = 'https://images.gameinfo.io/pokemon/256/p774f650.webp' where image is null and dex_nr = 774 and dex_form_nr = 2;
+update pokedex_json set image = 'https://images.gameinfo.io/pokemon/256/p774f653.webp' where image is null and dex_nr = 774 and dex_form_nr = 3;
+update pokedex_json set image = 'https://images.gameinfo.io/pokemon/256/p774f647.webp' where image is null and dex_nr = 774 and dex_form_nr = 4;
+update pokedex_json set image = 'https://images.gameinfo.io/pokemon/256/p774f646.webp' where image is null and dex_nr = 774 and dex_form_nr = 5;
+update pokedex_json set image = 'https://images.gameinfo.io/pokemon/256/p774f648.webp' where image is null and dex_nr = 774 and dex_form_nr = 6;
+update pokedex_json set image = 'https://images.gameinfo.io/pokemon/256/p774f652.webp' where image is null and dex_nr = 774 and dex_form_nr = 7;
 update pokedex_json set image = 'https://images.gameinfo.io/pokemon/256/p824f1397.webp' where image is null and dex_nr = 824 and dex_form_nr = 1;
 update pokedex_json set image = 'https://images.gameinfo.io/pokemon/256/p825f1398.webp' where image is null and dex_nr = 825 and dex_form_nr = 1;
 update pokedex_json set image = 'https://images.gameinfo.io/pokemon/256/p826f1399.webp' where image is null and dex_nr = 826 and dex_form_nr = 1;
@@ -248,4 +260,3 @@ update pokedex_json set image = 'https://images.gameinfo.io/pokemon/256/p931f871
 update pokedex_json set image = 'https://images.gameinfo.io/pokemon/256/p931f870.webp' where image is null and dex_nr = 931 and dex_form_nr = 2;
 update pokedex_json set image = 'https://images.gameinfo.io/pokemon/256/p931f873.webp' where image is null and dex_nr = 931 and dex_form_nr = 3;
 update pokedex_json set image = 'https://images.gameinfo.io/pokemon/256/p931f872.webp' where image is null and dex_nr = 931 and dex_form_nr = 4;
-update pokedex_json set image = 'https://images.gameinfo.io/pokemon/256/p973f1525.webp' where image is null and dex_nr = 973 and dex_form_nr = 1;
