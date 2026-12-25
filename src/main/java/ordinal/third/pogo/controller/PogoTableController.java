@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.support.SessionStatus;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 @Controller
 @RequiredArgsConstructor
@@ -37,24 +38,26 @@ public class PogoTableController {
     }
 
     @PostMapping("/pogo/{tbl:5[fst]}/update")
-    public String update(@PathVariable String tbl, Pogo5TableVO vo, SessionStatus status) {
+    public String update(@PathVariable String tbl, Pogo5TableVO vo, SessionStatus status,
+                         RedirectAttributes redirectAttributes) {
         pogoService.updatePogo5Table(tbl, vo);
         status.setComplete();
-        return redirectToRow(tbl, vo);
+        return redirectToRow(tbl, vo, redirectAttributes);
     }
 
     @PostMapping("/pogo/{tbl:5[fst]}/delete")
-    public String delete(@PathVariable String tbl, Pogo5TableVO vo, SessionStatus status) {
+    public String delete(@PathVariable String tbl, Pogo5TableVO vo, SessionStatus status,
+                         RedirectAttributes redirectAttributes) {
         pogoService.deletePogo5Table(tbl, vo);
         status.setComplete();
-        return redirectToRow(tbl, vo);
+        return redirectToRow(tbl, vo, redirectAttributes);
     }
 
     @PostMapping("/pogo/{tbl:5[fst]}/insert")
     public String insert(@PathVariable String tbl, Pogo5TableVO vo, SessionStatus status) {
         pogoService.insertPogo5Table(tbl, vo);
         status.setComplete();
-        return redirectToRow(tbl, vo);
+        return redirectToRow(tbl, vo, null);
     }
 
     @GetMapping("/pogo/5de")
@@ -64,7 +67,10 @@ public class PogoTableController {
         return "pogo/pogo5deList";
     }
 
-    private String redirectToRow(String table, Pogo5TableVO vo) {
+    private String redirectToRow(String table, Pogo5TableVO vo, RedirectAttributes redirectAttributes) {
+        if (redirectAttributes != null && vo.getSrchNm() != null && !vo.getSrchNm().isBlank()) {
+            redirectAttributes.addAttribute("srchNm", vo.getSrchNm());
+        }
         return "redirect:/pogo/" + table + "#srlNo" + vo.getSrlNo();
     }
 }

@@ -19,18 +19,30 @@
       <tr>
         <th>
           <input type="text" name="srchNm" th:value="${srchNm}" class="inp-srch"
-                 onkeydown="if(event.keyCode==13){fnSrch();}" />
+                 onkeydown="if(event.keyCode==13){event.preventDefault();fnSrch();}" />
           <br/>
           <a onclick="fnSrch();">확인</a>
         </th>
         <th>
-          <input type="text" id="inpDefault" class="inp-als" />
-          / <input type="text" id="inpFor" class="inp-for" />
-          / <input type="text" id="inpAlp" class="inp-alp" />
+          <input type="text" id="inpDefault" class="inp-als"
+                 onkeydown="if(event.keyCode==13){event.preventDefault();fnUpdate();}" />
+          / <input type="text" id="inpFor" class="inp-for"
+                   onkeydown="if(event.keyCode==13){event.preventDefault();fnUpdate();}" />
+          / <input type="text" id="inpAlp" class="inp-alp"
+                   onkeydown="if(event.keyCode==13){event.preventDefault();fnUpdate();}" />
           <br/>
-          <a onclick="fnAppend();">추가</a> / <a onclick="fnUpdate();">변경</a>
+          <a onclick="fnUpdate();">변경</a>
         </th>
-        <th></th>
+        <th>
+          <input type="text" id="inpAddDefault" class="inp-als"
+                 onkeydown="if(event.keyCode==13){event.preventDefault();fnAppend();}" />
+          / <input type="text" id="inpAddFor" class="inp-for"
+                   onkeydown="if(event.keyCode==13){event.preventDefault();fnAppend();}" />
+          / <input type="text" id="inpAddAlp" class="inp-alp"
+                   onkeydown="if(event.keyCode==13){event.preventDefault();fnAppend();}" />
+          <br/>
+          <a th:classappend="${#strings.isEmpty(srchNm)} ? '' : 'link-disabled'" onclick="fnAppend();">추가</a>
+        </th>
         <th></th>
         <th></th>
         <th></th>
@@ -62,7 +74,7 @@
                 / <input type="text" th:id="'formNo' + ${pogo5Table.srlNo}" class="inp-for" />
                 / <input type="text" th:id="'alph' + ${pogo5Table.srlNo}" class="inp-alp" />
                 <br/>
-                <a th:onclick="|fnInsert(${pogo5Table.srlNo})|">삽입</a>
+                <a th:classappend="${#strings.isEmpty(srchNm)} ? '' : 'link-disabled'" th:onclick="|fnInsert(${pogo5Table.srlNo})|">삽입</a>
               </td>
             </th:block>
             <th:block th:unless="${idx < pogo5TableList.size()}">
@@ -83,10 +95,12 @@ const form = document.listForm;
 
 // als 포맷: X<gender(1)><lvl(2)><name>[ <iv>]
 function fnSrch()   { form.method = 'get'; form.action = base; form.submit(); }
+function hasSearch() { return !!form.querySelector('[name=srchNm]').value.trim(); }
 function fnAppend() {
-  form.querySelector('[name=als]').value    = document.getElementById('inpDefault').value;
-  form.querySelector('[name=formNo]').value = document.getElementById('inpFor').value;
-  form.querySelector('[name=alph]').value   = document.getElementById('inpAlp').value;
+  if (hasSearch()) return;
+  form.querySelector('[name=als]').value    = document.getElementById('inpAddDefault').value;
+  form.querySelector('[name=formNo]').value = document.getElementById('inpAddFor').value;
+  form.querySelector('[name=alph]').value   = document.getElementById('inpAddAlp').value;
   form.action = base + '/append'; form.submit();
 }
 function fnUpdate() {
@@ -100,6 +114,7 @@ function fnDelete(srlNo) {
   form.action = base + '/delete'; form.submit();
 }
 function fnInsert(srlNo) {
+  if (hasSearch()) return;
   form.querySelector('[name=srlNo]').value  = srlNo;
   form.querySelector('[name=als]').value    = document.getElementById('als'    + srlNo).value;
   form.querySelector('[name=formNo]').value = document.getElementById('formNo' + srlNo).value;
@@ -108,9 +123,15 @@ function fnInsert(srlNo) {
 }
 function fnSelect(srlNo, el) {
   form.querySelector('[name=srlNo]').value      = srlNo;
-  document.getElementById('inpDefault').value  = el.getAttribute('data-default') || '';
-  document.getElementById('inpFor').value      = el.getAttribute('data-for')     || '';
-  document.getElementById('inpAlp').value      = el.getAttribute('data-alp')     || '';
+  const als = el.getAttribute('data-default') || '';
+  const fr  = el.getAttribute('data-for')     || '';
+  const alp = el.getAttribute('data-alp')     || '';
+  document.getElementById('inpDefault').value    = als;
+  document.getElementById('inpFor').value        = fr;
+  document.getElementById('inpAlp').value        = alp;
+  document.getElementById('inpAddDefault').value = als;
+  document.getElementById('inpAddFor').value     = fr;
+  document.getElementById('inpAddAlp').value     = alp;
   document.getElementById('inpDefault').focus();
 }
 </script>
